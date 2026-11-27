@@ -13,8 +13,17 @@
   "real_model_training_completed": false,
   "GGUF_export_qualified": "Tiny synthetic pipeline only; corrected semantic mask, real tokenizer, merge/F16/Q6_K verified. No real useful trained checkpoint.",
   "mimo_public_q6_download_SHA256_verified": true,
-  "mimo_native_Hermes_coding_result": null,
-  "next": "Run fresh native MiMo selected-checkout/Gitea case and retained baseline; curate independently correct real traces and qualify the actual training PC.",
+  "mimo_native_Hermes_coding_result": {
+    "whole_workflow_pass": false,
+    "coding_minutes": 39.4884,
+    "requests_completed": 82,
+    "forge_publication_completed": true,
+    "real_core_checks_passed": false,
+    "training_positive_eligible": false,
+    "evaluation_commit": "5411cd7",
+    "scope": "One development workflow with three dependent tasks. Invented buddy API and mixed-case configured trigger defect; original services/profile/source/models and full Hermes-Codex state preserved."
+  },
+  "next": "Finish retained Vibe Q4 comparison under the same registered local-development/Gitea workflow; curate independently correct real traces and qualify the actual training PC.",
   "mimo_public_q6_capacity": "98,304 context,33/33 GPU,8,350MiB peak; both short template-history probes and official-reference16k/60k/80k markers pass.",
   "training_mask_qualification": "Exact inference rendering and excluded role/reasoning tokens verified; older macro mask rejected before real training."
 }
