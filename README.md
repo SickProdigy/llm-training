@@ -44,7 +44,7 @@ Use a capable teacher or successful reviewed agent trace, subject to the source/
 
 Each record follows `examples/illustrative.jsonl`: stable ID, task family, source kind and permission/license, conversation, tool schemas, approval bound to the ID, source/permission metadata, task family, conversation and tools SHA-256, and review-check evidence hashes. Compute the approval hash with `hermes_training.data.digest(payload(record))` only **after** reviewing that payload. The validator verifies the attestation format and binding; it does not independently verify the external evidence contents or guarantee privacy. Secret screening rejects common patterns and is not automatic anonymization.
 
-The example tool schemas are illustrative, not an export of the installed Hermes tool registry. Real data must use the actual pinned registry and profile for that trace. Arguments must be decoded JSON objects, not strings. Complete call/result linkage, declared tools, argument schemas and final completion are checked. Synthetic records require explicit opt-in and label resulting prepared data as smoke-only.
+The example tool schemas are illustrative, not an export of the installed Hermes tool registry. Real data must use the actual pinned registry and profile for that trace. Arguments must be decoded JSON objects, not strings. Complete call/result linkage, declared tools, argument schemas and final completion are checked. Nonempty reasoning fields and assistant reasoning delimiters are rejected; review must also exclude reasoning that is not explicitly marked. Synthetic records require explicit opt-in and label resulting prepared data as smoke-only.
 
 ## Held-out evaluation
 

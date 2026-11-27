@@ -94,8 +94,13 @@ def validate(record, *, allow_synthetic=False):
         role = message.get("role")
         if role not in ("system", "user", "assistant", "tool"):
             raise DataError("Unsupported message role")
+        if any(message.get(key) not in (None, "", []) for key in
+               ("reasoning_content", "reasoning", "reasoning_details", "thinking", "analysis")):
+            raise DataError("Hidden reasoning must be excluded from training trajectories")
         if message.get("content") is not None and not isinstance(message["content"], str):
             raise DataError("Only text-only trajectories are supported")
+        if role == "assistant" and re.search(r"</?(?:think|analysis)>", message.get("content") or "", re.I):
+            raise DataError("Assistant reasoning delimiters must be excluded from training trajectories")
         if role == "system" and index != 0:
             raise DataError("System message must be first")
         if pending and role != "tool":

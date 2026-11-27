@@ -44,6 +44,16 @@ class DataTests(unittest.TestCase):
         row = self.record(); row["messages"][2]["tool_call_id"] = "wrong"
         self.check_bad(row)
 
+    def test_hidden_reasoning_fields_rejected(self):
+        for key in ("reasoning_content", "reasoning", "reasoning_details", "thinking", "analysis"):
+            with self.subTest(field=key):
+                row = self.record(); row["messages"][1][key] = "Private reasoning"
+                self.check_bad(row)
+
+    def test_assistant_reasoning_tags_rejected(self):
+        row = self.record(); row["messages"][-1]["content"] = "<think>Private reasoning</think>Done."
+        self.check_bad(row)
+
     def test_missing_result(self):
         row = self.record(); del row["messages"][2]
         self.check_bad(row)
