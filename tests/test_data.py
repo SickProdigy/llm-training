@@ -34,6 +34,12 @@ class DataTests(unittest.TestCase):
         with self.assertRaisesRegex(DataError, "Approval"):
             validate(row, allow_synthetic=True)
 
+    def test_synthetic_cannot_be_reclassified_under_existing_approval(self):
+        row = self.record()
+        row["source"]["kind"] = "reviewed_trajectory"
+        with self.assertRaisesRegex(DataError, "Approval"):
+            validate(row)
+
     def test_wrong_call_id(self):
         row = self.record(); row["messages"][2]["tool_call_id"] = "wrong"
         self.check_bad(row)
@@ -86,6 +92,7 @@ class DataTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory)/"source.jsonl"
             row = self.record(); duplicate = copy.deepcopy(row); duplicate["id"] = "other"
+            self.seal(duplicate)
             file.write_text(json.dumps(row)+"\n"+json.dumps(duplicate)+"\n")
             with self.assertRaisesRegex(DataError, "Duplicate"):
                 load_records(file, allow_synthetic=True)

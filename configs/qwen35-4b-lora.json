@@ -7,7 +7,7 @@
   "max_steps": 100,
   "rank": 16,
   "seed": 3407,
-  "minimum_free_GiB": 100,
+  "minimum_free_GiB": 140,
   "save_steps": 10,
   "gradient_accumulation_steps": 4,
   "target_modules": [

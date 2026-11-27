@@ -1,7 +1,7 @@
 {
   "goal_status": "active",
   "date": "2026-11-27",
-  "data_and_evaluation_unit_checks_passed": 29,
+  "data_and_evaluation_unit_checks_passed": 30,
   "cpu_optimizer_checkpoint_resume_smokes_passed": [
     "tiny GPT-2",
     "tiny Qwen3.5 hybrid",

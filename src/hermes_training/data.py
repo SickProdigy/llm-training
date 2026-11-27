@@ -22,7 +22,7 @@ def digest(value):
 
 
 def payload(record):
-    return {key: record[key] for key in ("task_group", "messages", "tools")}
+    return {key: record[key] for key in ("id", "task_group", "source", "messages", "tools")}
 
 
 def reject_secrets(value):

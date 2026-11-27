@@ -7,3 +7,5 @@ Use native local checkout tools for code/tests and configured Gitea for forge op
 Run `uv run --frozen python -m unittest discover -s tests -v` after relevant changes. Distinguish validator tests, CPU optimizer smokes, actual GPU training, GGUF export and native Hermes quality results. Dependency resolution alone does not qualify training. The included synthetic examples are pipeline fixtures, not real training data or evidence of model correctness.
 
 Pin original checkpoints and dependency/model/tokenizer revisions. Keep the primary shared checkout on main; preserve pending work. For new claims use new independent tasks and honest before/after comparisons. Do not redownload retired models without a specific new rationale.
+
+MiMo training masks must be verified with actual tokenizer offsets and byte-identical inference rendering. Generation blocks inside macros with untracked prefix text can mislabel headers. The qualified template inlines the assistant block and masks role/reasoning delimiters. Standard Qwen3.5 training loaders omit MTP draft heads; use the pinned converter's `--no-mtp` for normal text-decoder exports, then qualify the artifact separately.
