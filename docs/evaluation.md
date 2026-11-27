@@ -1,0 +1,21 @@
+# Before/after qualification
+
+Declare the dataset/model revisions, adapter checksum, tokenizer/template, llama.cpp image/source, quantization, sampler, reasoning mode, output caps, tool registry/profile, context, GPU placement and memory budget before the scored run. Keep the same configuration for baseline and adapted comparisons except the declared weight/adapter change. A model plus new tool surface is a configuration comparison, not a weight-only win.
+
+Use selected writable Git checkouts for local edits and tests. Infer the configured forge from Git remotes and persistent project context. Use Gitea MCP for upstream issue, authenticated personal fork, feature branch publication and upstream PR; never open benchmark issues on unrelated real projects. The existing scoped workspace publisher can publish local changes without giving the actor a broad forge token. Its output proves remote blob identity, not correctness or that tests passed.
+
+Tasks must include ordinary local bug repair, recovery from a real tool error, a multi-turn dependent change and a full issue/fork/commit/PR workflow. Use multiple independent task families and repeat fresh sessions for promising configurations. Preserve long/overnight outcomes with their actual time; do not relabel a timeout as wrong code or a slow correct result as a failure. Retest only when the new configuration or unresolved uncertainty justifies it.
+
+For every task, independently record:
+
+- Original tests and meaningful regressions, plus public behavior that the authored tests could miss.
+- Complete local and remote source diff; preserved unrelated behavior and files.
+- Actual issue/fork/branch/commit/PR direction and verified final remote bytes.
+- Whether the final answer accurately reports tests, remaining limits and links.
+- First call, coding time, total wall time, retries, compression, intervention and maximum input/output.
+- Actual GPU layers/VRAM, CPU model buffers, aggregate host memory/cache and swap.
+
+Keep operator setup and transport preflights separate from model successes. Do not automatically recycle old failed conversations as training positives. Development tasks used to choose the checkpoint are not held-out tests. Freeze held-out grading/evidence outside the actor checkout and training input. Close benchmark-created issues after their outcome is preserved; retain unmerged PR evidence. Capture fresh owner/model/settings and full Hermes-Codex baselines before a GPU experiment and verify exact restoration/cleanup afterward.
+
+Promotion requires improvement on these outcomes without unacceptable regressions. A lower held-out token loss or syntactically valid tool call is not sufficient.
+

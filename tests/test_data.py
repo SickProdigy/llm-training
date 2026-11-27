@@ -1,0 +1,151 @@
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from hermes_training.data import DataError, digest, load_records, payload, prepare, validate, verify_prepared
+from hermes_training.training import assistant_turns, config
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "examples/illustrative.jsonl"
+
+
+class DataTests(unittest.TestCase):
+    def record(self):
+        return json.loads(EXAMPLES.read_text().splitlines()[0])
+
+    def seal(self, record):
+        record["review"]["content_sha256"] = digest(payload(record))
+        return record
+
+    def check_bad(self, record):
+        with self.assertRaises(DataError):
+            validate(self.seal(record), allow_synthetic=True)
+
+    def test_examples_require_opt_in(self):
+        with self.assertRaises(DataError):
+            load_records(EXAMPLES)
+        self.assertEqual(len(load_records(EXAMPLES, allow_synthetic=True)), 3)
+
+    def test_changed_call_invalidates_approval(self):
+        row = self.record()
+        row["messages"][1]["tool_calls"][0]["function"]["arguments"]["query"] = "changed"
+        with self.assertRaisesRegex(DataError, "Approval"):
+            validate(row, allow_synthetic=True)
+
+    def test_wrong_call_id(self):
+        row = self.record(); row["messages"][2]["tool_call_id"] = "wrong"
+        self.check_bad(row)
+
+    def test_missing_result(self):
+        row = self.record(); del row["messages"][2]
+        self.check_bad(row)
+
+    def test_duplicate_result(self):
+        row = self.record(); row["messages"].insert(3, copy.deepcopy(row["messages"][2]))
+        self.check_bad(row)
+
+    def test_undeclared_tool(self):
+        row = self.record(); row["messages"][1]["tool_calls"][0]["function"]["name"] = "github_search"
+        self.check_bad(row)
+
+    def test_required_arguments(self):
+        row = self.record(); row["messages"][1]["tool_calls"][0]["function"]["arguments"] = {}
+        self.check_bad(row)
+
+    def test_json_string_arguments_rejected(self):
+        row = self.record(); row["messages"][1]["tool_calls"][0]["function"]["arguments"] = '{"query":"x"}'
+        self.check_bad(row)
+
+    def test_wrong_result_name(self):
+        row = self.record(); row["messages"][2]["name"] = "different"
+        self.check_bad(row)
+
+    def test_secret_rejected(self):
+        row = self.record(); row["messages"][-1]["content"] = "Bearer " + "X"*24
+        self.check_bad(row)
+
+    def test_remote_schema_reference_rejected(self):
+        row = self.record(); row["tools"][0]["function"]["parameters"]["$ref"] = "https://example.test/private"
+        self.check_bad(row)
+
+    def test_failed_review_rejected(self):
+        row = self.record(); row["review"]["checks"][0]["passed"] = False
+        self.check_bad(row)
+
+    def test_evidence_hash_required(self):
+        row = self.record(); row["review"]["checks"][0]["evidence_sha256"] = "no-proof"
+        self.check_bad(row)
+
+    def test_tool_result_errors_can_recover(self):
+        rows = load_records(EXAMPLES, allow_synthetic=True)
+        self.assertEqual(rows[1]["messages"][2]["content"], '{"error":"temporary service failure"}')
+
+    def test_duplicate_conversations_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory)/"source.jsonl"
+            row = self.record(); duplicate = copy.deepcopy(row); duplicate["id"] = "other"
+            file.write_text(json.dumps(row)+"\n"+json.dumps(duplicate)+"\n")
+            with self.assertRaisesRegex(DataError, "Duplicate"):
+                load_records(file, allow_synthetic=True)
+
+    def test_same_task_cannot_cross_groups(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory)/"source.jsonl"
+            row = self.record(); duplicate = copy.deepcopy(row); duplicate["id"] = "other"
+            duplicate["task_group"] = "another-group"; duplicate["messages"][-1]["content"] += " Revised answer."
+            self.seal(duplicate)
+            file.write_text(json.dumps(row)+"\n"+json.dumps(duplicate)+"\n")
+            with self.assertRaisesRegex(DataError, "different task groups"):
+                load_records(file, allow_synthetic=True)
+
+    def test_split_integrity_and_tamper_detection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)/"prepared"
+            manifest = prepare(EXAMPLES, output, ["example-heldout"], allow_synthetic=True)
+            self.assertFalse(set(manifest["train_groups"]) & set(manifest["eval_groups"]))
+            self.assertEqual(len(manifest["train_ids"]), 2)
+            self.assertEqual(len(manifest["eval_ids"]), 1)
+            verify_prepared(output)
+            with (output/"train.jsonl").open("a") as file:
+                file.write("{}\n")
+            with self.assertRaisesRegex(DataError, "changed"):
+                verify_prepared(output)
+
+    def test_output_cannot_be_overwritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(DataError, "overwrite"):
+                prepare(EXAMPLES, directory, ["example-heldout"], allow_synthetic=True)
+
+    def test_unknown_holdout_rejected_before_output_creation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)/"new"
+            with self.assertRaises(DataError):
+                prepare(EXAMPLES, output, ["missing"], allow_synthetic=True)
+            self.assertFalse(output.exists())
+
+    def test_turn_expansion_preserves_tool_history(self):
+        row = self.record()
+        turns = assistant_turns([row])
+        self.assertEqual(len(turns), 2)
+        self.assertEqual(turns[0]["prompt"], row["messages"][:1])
+        self.assertEqual(turns[1]["prompt"][-1]["role"], "tool")
+        self.assertEqual(len(turns[1]["completion"]), 1)
+        self.assertEqual(turns[1]["completion"][0]["role"], "assistant")
+
+    def test_training_configs_are_pinned(self):
+        for path in (ROOT/"configs").glob("*.json"):
+            self.assertEqual(len(config(path)["revision"]), 40)
+
+    def test_quantized_training_not_silently_enabled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            row = json.loads((ROOT/"configs/qwen35-4b-lora.json").read_text())
+            row["quantization"] = "4bit"
+            file = Path(directory)/"config.json"; file.write_text(json.dumps(row))
+            with self.assertRaisesRegex(DataError, "QLoRA"):
+                config(file)
+
+
+if __name__ == "__main__":
+    unittest.main()

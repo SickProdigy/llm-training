@@ -1,0 +1,183 @@
+"""Optional training imports stay out of data/hardware commands."""
+from __future__ import annotations
+
+import hashlib
+import importlib.metadata
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from .data import DataError, canonical, digest, verify_prepared
+
+
+def hardware():
+    report = {"os": platform.system(), "python": platform.python_version(), "gpus": [],
+              "training_hardware_qualified": False}
+    try:
+        result = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader,nounits"],
+                                capture_output=True, text=True, timeout=15, check=True)
+        for row in result.stdout.splitlines():
+            name, memory, driver = [x.strip() for x in row.split(",")]
+            report["gpus"].append({"name": name, "vram_MiB": int(memory), "driver": driver})
+    except (OSError, subprocess.SubprocessError, ValueError):
+        report["gpu_probe"] = "Unavailable here; run this command on the actual training PC."
+    try:
+        report["system_RAM_GiB"] = round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024**3, 2)
+    except (ValueError, AttributeError):
+        pass
+    report["note"] = "Inventory only. Actual CUDA kernels, dtype, loader and a bounded optimizer smoke must pass before qualification."
+    return report
+
+
+def config(path):
+    c = json.loads(Path(path).read_text())
+    required = {"model_id", "revision", "loader", "dtype", "max_length", "max_steps", "rank", "seed", "minimum_free_GiB"}
+    if not required <= c.keys() or not re.fullmatch(r"[0-9a-f]{40}", c["revision"]):
+        raise DataError("Config requires a pinned full model revision and all training fields")
+    if c["loader"] not in ("causal", "image_text") or c["dtype"] not in ("bf16", "fp16", "fp32"):
+        raise DataError("Unsupported loader or dtype")
+    if any(type(c[k]) is not int or c[k] <= 0 for k in ("max_length", "max_steps", "rank", "minimum_free_GiB")):
+        raise DataError("Lengths, steps, rank and reserve must be positive integers")
+    if c.get("quantization") is not None:
+        raise DataError("This first pipeline uses unquantized LoRA; QLoRA needs separate qualification")
+    return c
+
+
+def plan(config_path, data_path):
+    c = config(config_path)
+    manifest = verify_prepared(data_path)
+    return {"config": c, "dataset_manifest_sha256": digest(manifest),
+            "train_conversations": len(manifest["train_ids"]), "eval_conversations": len(manifest["eval_ids"]),
+            "synthetic_only_smoke": manifest["synthetic_only_smoke"], "hardware": hardware(),
+            "starts_training": False, "downloads_weights": False,
+            "training_context_is_not_inference_context": True}
+
+
+def assistant_turns(rows):
+    """Prompt/completion loss excludes user inputs, tool responses, prior turns.
+
+    Split whole task groups BEFORE this expansion. Each assistant completion gets
+    its real preceding tool history, with the same tools as the full trajectory.
+    """
+    turns = []
+    for row in rows:
+        for index, message in enumerate(row["messages"]):
+            if message["role"] == "assistant":
+                turns.append({"prompt": row["messages"][:index], "completion": [message], "tools": row["tools"]})
+    return turns
+
+
+def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
+    c = config(config_path)
+    manifest = verify_prepared(data_path)
+    if manifest["synthetic_only_smoke"] and not allow_synthetic:
+        raise DataError("Synthetic data may only be used in an explicitly labeled smoke run")
+    output = Path(output).resolve()
+    parent = output.parent
+    parent.mkdir(parents=True, exist_ok=True)
+    # Account for the HF cache separately when it lives on another filesystem.
+    cache = Path(os.environ.get("HF_HOME", parent / "hf-cache")).resolve()
+    cache.mkdir(parents=True, exist_ok=True)
+    for path in (parent, cache):
+        if shutil.disk_usage(path).free < c["minimum_free_GiB"] * 1024**3:
+            raise DataError("Training output/cache free-space floor not met")
+    os.environ.setdefault("HF_HOME", str(cache))
+    os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    import torch
+    from datasets import Dataset
+    from peft import LoraConfig
+    from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
+    from trl import SFTConfig, SFTTrainer
+
+    cpu = bool(c.get("cpu_smoke", False))
+    if cpu and not allow_synthetic:
+        raise DataError("CPU execution is reserved for an explicitly labeled pipeline smoke")
+    if not cpu and not torch.cuda.is_available():
+        raise DataError("CUDA is unavailable; no implicit CPU spillover for training")
+    if c["dtype"] == "bf16" and (cpu or not torch.cuda.is_bf16_supported()):
+        raise DataError("The selected training device does not support BF16")
+    dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[c["dtype"]]
+    packages = {n: importlib.metadata.version(n) for n in ("torch", "transformers", "trl", "peft", "datasets", "accelerate")}
+    contract = {"config": c, "dataset_manifest_sha256": digest(manifest), "packages": packages,
+                "training_scope": "assistant completions only; tool results and prompts masked"}
+    if resume:
+        if not output.is_dir() or json.loads((output / "run-contract.json").read_text()) != contract:
+            raise DataError("Resume requires exactly matching config, dataset and package versions")
+        checkpoint = Path(resume).resolve()
+        if checkpoint.parent != output or not checkpoint.name.startswith("checkpoint-") or not (checkpoint / "trainer_state.json").is_file():
+            raise DataError("Resume must point to a trainer checkpoint inside the same run")
+    else:
+        if output.exists():
+            raise DataError("Output already exists: use a verified checkpoint to resume, or choose a new run")
+        output.mkdir()
+        (output / "run-contract.json").write_text(json.dumps(contract, indent=2) + "\n")
+    tokenizer = AutoTokenizer.from_pretrained(c["model_id"], revision=c["revision"], trust_remote_code=False)
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
+    model = loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype,
+                                   attn_implementation="eager", trust_remote_code=False)
+    model.config.use_cache = False
+    datasets = {}
+    for split in ("train", "eval"):
+        rows = [json.loads(line) for line in (Path(data_path) / f"{split}.jsonl").read_text().splitlines() if line.strip()]
+        turns = assistant_turns(rows)
+        # Never silently truncate away the tool result or target completion.
+        for turn in turns:
+            tokens = tokenizer.apply_chat_template(turn["prompt"] + turn["completion"], tools=turn["tools"], tokenize=True)
+            if len(tokens) > c["max_length"]:
+                raise DataError("Conversation exceeds training context; curate shorter complete tasks or choose a larger context")
+        datasets[split] = Dataset.from_list(turns)
+    lora = LoraConfig(r=c["rank"], lora_alpha=2*c["rank"], lora_dropout=0.0,
+                      target_modules=c.get("target_modules", ["q_proj", "k_proj", "v_proj", "o_proj"]),
+                      exclude_modules=c.get("exclude_modules"), bias="none", task_type="CAUSAL_LM")
+    args = SFTConfig(output_dir=str(output), max_length=c["max_length"], max_steps=c["max_steps"],
+                     per_device_train_batch_size=1, per_device_eval_batch_size=1,
+                     gradient_accumulation_steps=c.get("gradient_accumulation_steps", 4),
+                     learning_rate=c.get("learning_rate", 0.0001), seed=c["seed"], data_seed=c["seed"],
+                     bf16=c["dtype"] == "bf16", fp16=c["dtype"] == "fp16", use_cpu=cpu,
+                     gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
+                     packing=False, completion_only_loss=True, save_strategy="steps",
+                     save_steps=c.get("save_steps", 10), save_total_limit=2, save_only_model=False,
+                     eval_strategy="steps", eval_steps=c.get("save_steps", 10), logging_steps=1,
+                     report_to="none", dataloader_num_workers=0, optim="adamw_torch")
+    trainer = SFTTrainer(model=model, args=args, train_dataset=datasets["train"],
+                         eval_dataset=datasets["eval"], processing_class=tokenizer, peft_config=lora)
+    # Inspect the actual collated data before the first optimizer step.
+    batch = next(iter(trainer.get_train_dataloader()))
+    if "labels" not in batch or not (batch["labels"] == -100).any() or not (batch["labels"] != -100).any():
+        raise DataError("Prompt masking or supervised completion labels are missing")
+    trainer.train(resume_from_checkpoint=str(resume) if resume else None)
+    trainer.save_model(str(output / "adapter"))
+    tokenizer.save_pretrained(output / "adapter")
+    metrics = trainer.evaluate()
+    report = {"completed": True, "metrics": metrics, "global_step": trainer.state.global_step,
+              "synthetic_pipeline_smoke": manifest["synthetic_only_smoke"],
+              "real_Hermes_improvement_tested": False, "hardware": hardware()}
+    (output / "training-result.json").write_text(json.dumps(report, indent=2) + "\n")
+    return report
+
+
+def export_plan(run_dir, llama_root, output_dir, quant="Q6_K"):
+    run_dir = Path(run_dir).resolve()
+    contract = json.loads((run_dir / "run-contract.json").read_text())
+    if not (run_dir / "adapter/adapter_config.json").is_file():
+        raise DataError("A completed adapter export is required")
+    if quant not in ("Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0"):
+        raise DataError("Unsupported export quant")
+    llama = Path(llama_root).resolve()
+    if not (llama / "convert_hf_to_gguf.py").is_file():
+        raise DataError("Select an existing compatible llama.cpp source checkout")
+    revision = subprocess.check_output(["git", "-C", str(llama), "rev-parse", "HEAD"], text=True).strip()
+    output = Path(output_dir).resolve()
+    # Return argv arrays only; do not invoke a shell or silently build/update llama.cpp.
+    return {"base_model": contract["config"]["model_id"], "base_revision": contract["config"]["revision"],
+            "llama_cpp_revision": revision, "quant": quant,
+            "steps": ["Merge the adapter into its exact original BF16/FP16 training checkpoint using PEFT merge_and_unload(safe_merge=True). Save tokenizer/chat template alongside merged weights.",
+                      ["python", str(llama / "convert_hf_to_gguf.py"), str(output / "merged"), "--outfile", str(output / "model-f16.gguf"), "--outtype", "f16"],
+                      [str(llama / "build/bin/llama-quantize"), str(output / "model-f16.gguf"), str(output / f"model-{quant}.gguf"), quant]],
+            "execution_performed": False, "qualification_required": "Full hashes, template/tool-history probes, measured P100 fit and held-out native Hermes tasks. Keep production unchanged."}

@@ -1,0 +1,9 @@
+# Working on Hermes tool training
+
+Keep this project separate from the owner's production Hermes/llama.cpp and Hermes-Codex. Never start a training job on the production GPU alongside inference. Qualify the actual training PC before a real run. Preserve the owner's 100 GiB storage floor.
+
+Use native local checkout tools for code/tests and configured Gitea for forge operations. Keep raw/private traces, credentials, weights, adapters, caches and checkpoints out of Git. Use the ignored artifact/data directories. Never train on hidden reasoning, failed outcomes mislabeled as successes, or held-out grading answers.
+
+Run `uv run --frozen python -m unittest discover -s tests -v` after relevant changes. Distinguish validator tests, CPU optimizer smokes, actual GPU training, GGUF export and native Hermes quality results. Dependency resolution alone does not qualify training. The included synthetic examples are pipeline fixtures, not real training data or evidence of model correctness.
+
+Pin original checkpoints and dependency/model/tokenizer revisions. Keep the primary shared checkout on main; preserve pending work. For new claims use new independent tasks and honest before/after comparisons. Do not redownload retired models without a specific new rationale.

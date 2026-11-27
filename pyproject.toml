@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-tool-training"
+version = "0.1.0"
+description = "Reviewed tool-use data, reproducible LoRA jobs, and held-out Hermes evaluations"
+requires-python = ">=3.11,<3.14"
+dependencies = ["jsonschema==4.26.0"]
+
+[project.optional-dependencies]
+train = ["torch==2.15.0", "transformers==5.24.1", "trl==1.19.0", "peft==0.22.0", "accelerate==1.16.0", "datasets==5.2.0"]
+
+[project.scripts]
+hermes-train = "hermes_training.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

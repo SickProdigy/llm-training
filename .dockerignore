@@ -1,0 +1,12 @@
+.git
+.venv
+.cache
+data
+artifacts
+models
+checkpoints
+runs
+.env
+reports/private
+__pycache__
+

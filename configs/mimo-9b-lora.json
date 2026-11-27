@@ -1,0 +1,20 @@
+{
+  "model_id": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+  "revision": "4ebd5043501b335f24e4968767f3995ab43e60a4",
+  "loader": "image_text",
+  "dtype": "bf16",
+  "max_length": 4096,
+  "max_steps": 100,
+  "rank": 16,
+  "seed": 3407,
+  "minimum_free_GiB": 100,
+  "save_steps": 10,
+  "gradient_accumulation_steps": 4,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "exclude_modules": ".*visual.*"
+}

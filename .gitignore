@@ -1,0 +1,14 @@
+.venv/
+.cache/
+__pycache__/
+*.egg-info/
+*.pyc
+.env
+data/private/
+data/prepared/
+artifacts/
+models/
+checkpoints/
+runs/
+reports/private/
+

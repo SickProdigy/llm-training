@@ -1,0 +1,20 @@
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "loader": "image_text",
+  "dtype": "bf16",
+  "max_length": 4096,
+  "max_steps": 100,
+  "rank": 16,
+  "seed": 3407,
+  "minimum_free_GiB": 100,
+  "save_steps": 10,
+  "gradient_accumulation_steps": 4,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "exclude_modules": ".*visual.*"
+}
