@@ -16,5 +16,6 @@
     "v_proj",
     "o_proj"
   ],
-  "exclude_modules": ".*visual.*"
+  "exclude_modules": ".*visual.*",
+  "loss_mode": "assistant_mask"
 }

@@ -8,4 +8,3 @@
 6. **Pilot and export:** train, interrupt/resume, merge exact base plus adapter, convert/quantize with pinned llama.cpp, then compare the unchanged checkpoint against the adapter and final GGUF on unseen Hermes tasks. Keep a useful adapter only if its measured benefits survive quantization.
 
 No guarantee of GPT-level general coding ability is made. The concrete target is more consistent tool routing, correct arguments, local development, error recovery and truthful completion for the owner's workflows.
-

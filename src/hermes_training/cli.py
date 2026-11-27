@@ -4,13 +4,18 @@ import sys
 from pathlib import Path
 
 from .data import DataError, load_records, prepare
-from .training import export_plan, hardware, plan, run
+from .evaluation import compare
+from .training import export_plan, hardware, merge, plan, run
 
 
 def main():
     parser = argparse.ArgumentParser(description="Reviewed Hermes tool-use training and qualification")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("hardware")
+    comparison = sub.add_parser("compare")
+    comparison.add_argument("before"); comparison.add_argument("after")
+    merging = sub.add_parser("merge")
+    merging.add_argument("run"); merging.add_argument("output")
     validate = sub.add_parser("validate")
     validate.add_argument("source")
     validate.add_argument("--allow-synthetic", action="store_true")
@@ -30,6 +35,10 @@ def main():
     try:
         if args.command == "hardware":
             result = hardware()
+        elif args.command == "compare":
+            result = compare(args.before, args.after)
+        elif args.command == "merge":
+            result = merge(args.run, args.output)
         elif args.command == "validate":
             result = {"valid_records": len(load_records(args.source, allow_synthetic=args.allow_synthetic)), "synthetic_allowed": args.allow_synthetic}
         elif args.command == "prepare":

@@ -11,6 +11,7 @@ dependencies = ["jsonschema==4.26.0"]
 
 [project.optional-dependencies]
 train = ["torch==2.15.0", "transformers==5.24.1", "trl==1.19.0", "peft==0.22.0", "accelerate==1.16.0", "datasets==5.2.0"]
+cpu-smoke = ["torch==2.15.0", "transformers==5.24.1", "trl==1.19.0", "peft==0.22.0", "accelerate==1.16.0", "datasets==5.2.0"]
 
 [project.scripts]
 hermes-train = "hermes_training.cli:main"
@@ -18,3 +19,18 @@ hermes-train = "hermes_training.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.uv]
+conflicts = [[{extra = "train"}, {extra = "cpu-smoke"}]]
+
+[tool.uv.sources]
+torch = [{index = "pytorch-cpu", extra = "cpu-smoke"}, {index = "pytorch-cu132", extra = "train", marker = "sys_platform == 'linux' or sys_platform == 'win32'"}]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Tiny random Qwen3.5 hybrid fixture, pinned real MiMo tokenizer, corrected assistant loss mask. No useful trained agent or real GPU training claim.",
+  "llama_cpp_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "optimizer_checkpoint_resume_passed": true,
+  "semantic_mask_preflight_passed": true,
+  "adapter_template_hash_matches_selected_mask": true,
+  "trainer_source_sha256": "651b748e9b2ed352bcda4522f247197ca036c433dc29bf31eaa3fe6cdac40599",
+  "dependency_lock_sha256": "cbd8f27af29f1be3ef84a3e106eee593f15d09c5fb1d0b67b318c4ce45c52e45",
+  "adapter_merge_passed": true,
+  "conversion_outtype": "f16",
+  "conversion_no_mtp": true,
+  "quantization_requested": "Q6_K",
+  "tensor_types": {
+    "Q6_K": 14,
+    "F32": 11,
+    "Q8_0": 1
+  },
+  "tensor_count": 26,
+  "files": {
+    "model-f16.gguf": {
+      "bytes": 267139968,
+      "sha256": "8eb9bcbc2531be9485ea07483a52fe34e76a1d825d01898917838e7006b6965e"
+    },
+    "model-Q6_K.gguf": {
+      "bytes": 116025440,
+      "sha256": "5fd400fb09949f901620fc862b1d47775fd6cc2db74eb2e931cd4fd711a78911"
+    }
+  },
+  "real_GPU_training_qualified": false,
+  "real_agent_improvement_measured": false
+}

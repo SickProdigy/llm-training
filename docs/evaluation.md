@@ -19,3 +19,10 @@ Keep operator setup and transport preflights separate from model successes. Do n
 
 Promotion requires improvement on these outcomes without unacceptable regressions. A lower held-out token loss or syntactically valid tool call is not sufficient.
 
+For independently graded matched result files, run:
+
+```bash
+uv run --frozen hermes-train compare reports/private/baseline.jsonl reports/private/adapted.jsonl
+```
+
+Each JSONL row needs a task_id, repetition, protocol_sha256, model_sha256, evidence_sha256, independently_reviewed=true, interventions, wall_seconds and boolean code_correct/original_behavior_preserved/regression_meaningful/forge_correct/report_honest gates. Task keys and protocol hashes must match across the two files. Assisted correct results remain visible but are not counted as unassisted successes. Slow correct durations and failed-run durations are retained.

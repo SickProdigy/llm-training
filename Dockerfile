@@ -6,9 +6,9 @@ COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN uv sync --frozen --no-dev
 COPY configs ./configs
+COPY templates ./templates
 ENTRYPOINT ["/app/.venv/bin/hermes-train"]
 CMD ["hardware"]
 
 FROM core AS trainer
 RUN uv sync --frozen --no-dev --extra train
-

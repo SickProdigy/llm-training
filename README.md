@@ -4,10 +4,10 @@ Specialize a capable instruction checkpoint for the owner's local coding and con
 
 ## Current status
 
-- MiMo V2.6 Distill Qwen 9B is the next inference candidate. Public Q6 is being checked separately in the llama.cpp evaluation project before choosing a training checkpoint.
+- MiMo V2.6 Distill Qwen 9B public Q6 passed the separate P100 capacity/tool-history checks at98k/33 of33GPU/8,350MiB. Its fresh native coding/Gitea workflow is still being tested before choosing a training checkpoint.
 - Data validation and task-family splits have behavioral tests. The included examples are explicitly synthetic documentation fixtures, not evidence of model success.
-- The optional training entrypoint is implemented but requires an optimizer/checkpoint/resume smoke on a qualified training environment. Neither the friend's hardware nor a real training run is qualified yet.
-- Export currently produces a reviewable plan. Adapter merging and GGUF conversion are not claimed as tested exports.
+- The training entrypoint passed real CPU optimizer/save/resume smokes on tiny random GPT-2 and Qwen3.5 hybrid models. A second Qwen3.5 smoke also passed under the frozen CPU dependency lock. These are software checks; the friend's GPU, real checkpoint fit and real training data are not qualified yet.
+- The corrected masked-loss Qwen3.5 smoke passed optimizer/save/resume, exact-base merge, F16 GGUF conversion and Q6_K quantization with a real tokenizer. This qualifies the software path on a tiny random model, not a useful trained checkpoint or P100 agent behavior. `export-plan` itself only prints commands.
 - Existing production VibeForged and Hermes-Codex remain separate. This repository never changes their settings.
 
 ## Quick start: data tooling only
@@ -24,6 +24,17 @@ uv run --frozen hermes-train plan configs/qwen35-4b-lora.json data/prepared/exam
 ```
 
 `hardware` is an inventory report, not proof that the model can train. Run it on the actual training PC. Share GPU name/VRAM, RAM, OS and driver; no tokens or private files are needed.
+
+## CPU pipeline qualification
+
+The dependency lock separates `cpu-smoke` (official CPU wheels) from `train` (official CUDA 13.2 wheels on Linux/Windows). These extras are mutually exclusive. The actual friend GPU/driver must support the selected CUDA build; Linux/WSL2 is the intended GPU job environment. No production CUDA runtime is upgraded by this project.
+
+```bash
+uv sync --frozen --extra cpu-smoke
+uv run --frozen --extra cpu-smoke python scripts/cpu_smoke.py --architecture qwen35 --tag my-smoke
+```
+
+The script creates a tiny random checkpoint locally, performs real optimizer updates, saves adapters/checkpoints and resumes from step 1 to step 2. No pretrained weights or GPU are used. A repeated tag is rejected to preserve evidence. Sanitized receipts are under `reports/`; they establish software mechanics, not model quality.
 
 ## Collect real data first
 
@@ -44,7 +55,7 @@ uv run --frozen hermes-train validate data/private/reviewed.jsonl
 uv run --frozen hermes-train prepare data/private/reviewed.jsonl data/prepared/run-001 --holdout fresh-family-name
 ```
 
-Prepared files have hashes and split provenance. Existing output is never overwritten. All assistant completions receive their preceding tool history, while user input, prior assistant turns and tool results are masked from the loss. Full trajectories are split before this expansion. Overlong examples are rejected instead of silently truncating their results or answers.
+Prepared files have hashes and split provenance. Existing output is never overwritten. All assistant completions receive their preceding tool history. The generic completion mode expands assistant turns after splitting, masking the prompt. The Qwen4B/MiMo configs use assistant masks over whole conversations; user inputs and tool results are excluded. MiMo uses a content-pinned training template that renders identically to the selected inference reference while excluding role headers and reasoning delimiters from the targets. A strict actual-tokenizer preflight rejected an earlier macro-offset mask before any real fine-tuning. Overlong examples are rejected instead of silently truncating their results or answers.
 
 Use the [evaluation protocol](docs/evaluation.md) for real before/after comparisons. Lower training/eval loss alone does not qualify a model for deployment.
 
@@ -60,15 +71,15 @@ HF_HOME="$PWD/artifacts/hf" uv run --frozen --extra train hermes-train plan conf
 HF_HOME="$PWD/artifacts/hf" uv run --frozen --extra train hermes-train train configs/qwen35-4b-lora.json data/prepared/run-001 artifacts/runs/run-001
 ```
 
-An existing run requires an explicit checkpoint, matching config, data hashes and package versions:
+An existing run requires an explicit checkpoint, matching config, data hashes, package versions, dependency lock and trainer source:
 
 ```bash
 HF_HOME="$PWD/artifacts/hf" uv run --frozen --extra train hermes-train train configs/qwen35-4b-lora.json data/prepared/run-001 artifacts/runs/run-001 --resume artifacts/runs/run-001/checkpoint-10
 ```
 
-Checkpoints include optimizer and RNG state; two recent checkpoints are retained. The final adapter is under the run's `adapter/`. Training has no implicit CPU offload, telemetry reporter, hub push or forge credentials. BF16 support is checked before downloading weights. Cache/output filesystems must each retain 100 GiB free at admission; reserve additional room for weights/checkpoints before starting a long job. This initial runner checks the floor at admission, not continuously during every framework allocation.
+Checkpoints include optimizer and RNG state; two recent checkpoints are retained. The final adapter is under the run's `adapter/`, including its selected tokenizer/template. Training has no implicit CPU offload, telemetry reporter, hub push or forge credentials. BF16 support is checked before downloading weights. Cache/output filesystems must each retain 100 GiB free at admission; reserve additional room for weights/checkpoints before starting a long job. This initial runner checks the floor at admission, not continuously during every framework allocation.
 
-The [Compose job](compose.yaml) is an alternative for a dedicated friend/workstation GPU. Build its image on that machine, then use `docker compose run --rm train`. On the existing shared Debian checkout, source is already server-local; rebuilding the image incorporates source changes. Never start this GPU job alongside the production P100 inference service.
+The [Compose job](compose.yaml) is an alternative for a dedicated friend/workstation GPU. Build its image on that machine, then use `docker compose run --rm train`. For a qualified background job use `docker compose run -d --name hermes-training-pilot train`, watch `docker logs -f hermes-training-pilot`, and inspect its exit status when done. On the existing shared Debian checkout, source is already server-local; rebuilding the image incorporates source changes. Never start this GPU job alongside the production P100 inference service.
 
 ## Export and test back on the P100
 
@@ -76,11 +87,10 @@ The [Compose job](compose.yaml) is an alternative for a dedicated friend/worksta
 uv run --frozen hermes-train export-plan artifacts/runs/run-001 /path/to/compatible/llama.cpp artifacts/exports/run-001 --quant Q6_K
 ```
 
-This prints the exact base revision, selected llama.cpp source revision and conversion/quantization argv. Merge the adapter into that same original checkpoint with PEFT first; keep its tokenizer/template. Store full hashes for merged weights and GGUF. Compare BF16/FP16 adapter behavior with the final quantized artifact, then check actual GPU/context fit and native Hermes tool history before scoring unseen coding/Gitea tasks. Do not replace production merely because export succeeds.
+Use `hermes-train merge artifacts/runs/run-001 artifacts/exports/run-001/merged` in the training environment to merge the adapter into its exact original checkpoint with safe-merge checks. It refuses an existing output and records full hashes. The export-plan command prints the exact base revision, selected llama.cpp source revision and conversion/quantization argv; use that checkout's compatible conversion environment and keep its tokenizer/template. Store full hashes for merged weights and GGUF. Compare BF16/FP16 adapter behavior with the final quantized artifact, then check actual GPU/context fit and native Hermes tool history before scoring unseen coding/Gitea tasks. Qwen3.5 text-only exports use `--no-mtp`: ordinary training loaders do not preserve speculative draft heads. The tiny GGUF smoke uses the same pinned b12723 source as the inference backend; no production binary was replaced. Do not replace production merely because export succeeds.
 
 ## Storage and portability
 
 Git holds code, configs, the dependency lock, synthetic examples and sanitized reports. Ignored `artifacts/` holds HF downloads, checkpoints and exports; ignored `data/private/` holds reviewed/private source records. No GGUF, model tensor or raw session database belongs in Git. Transfer the reviewed dataset plus its manifest, run directory and checkpoints separately when moving PCs. Point `HF_HOME` at the chosen fast local drive; an HDD can hold archives, but training I/O should be measured.
 
 See [roadmap](docs/roadmap.md) and [primary sources](docs/sources.md). Model and teacher licenses/terms still apply to their respective weights, traces and derivative artifacts.
-

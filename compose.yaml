@@ -7,6 +7,7 @@ services:
     tmpfs: [/tmp]
     command: [hardware]
   train:
+    profiles: [training]
     build:
       context: .
       target: trainer
@@ -17,6 +18,11 @@ services:
       HF_HOME: /artifacts/hf
       HF_HUB_DISABLE_TELEMETRY: "1"
     volumes:
-      - ./data/prepared/current:/data:ro
+      - type: bind
+        source: ./data/prepared/run-001
+        target: /data
+        read_only: true
+        bind:
+          create_host_path: false
       - ./artifacts:/artifacts
     command: [train, /app/configs/qwen35-4b-lora.json, /data, /artifacts/runs/run-001]

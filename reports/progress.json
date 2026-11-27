@@ -1,0 +1,20 @@
+{
+  "goal_status": "active",
+  "date": "2026-11-27",
+  "data_and_evaluation_unit_checks_passed": 29,
+  "cpu_optimizer_checkpoint_resume_smokes_passed": [
+    "tiny GPT-2",
+    "tiny Qwen3.5 hybrid",
+    "tiny Qwen3.5 hybrid under frozen CPU lock"
+  ],
+  "exact_base_adapter_merge_smoke_passed": true,
+  "real_training_dataset_records_approved": 0,
+  "real_GPU_training_qualified": false,
+  "real_model_training_completed": false,
+  "GGUF_export_qualified": "Tiny synthetic pipeline only; corrected semantic mask, real tokenizer, merge/F16/Q6_K verified. No real useful trained checkpoint.",
+  "mimo_public_q6_download_SHA256_verified": true,
+  "mimo_native_Hermes_coding_result": null,
+  "next": "Run fresh native MiMo selected-checkout/Gitea case and retained baseline; curate independently correct real traces and qualify the actual training PC.",
+  "mimo_public_q6_capacity": "98,304 context,33/33 GPU,8,350MiB peak; both short template-history probes and official-reference16k/60k/80k markers pass.",
+  "training_mask_qualification": "Exact inference rendering and excluded role/reasoning tokens verified; older macro mask rejected before real training."
+}

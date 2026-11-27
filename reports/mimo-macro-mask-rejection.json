@@ -1,0 +1,6 @@
+{
+  "rejected": true,
+  "reason": "A generation block inside a macro with untracked prefix text labeled a role-header token in the strict actual-tokenizer check.",
+  "earlier_cpu_smokes_scope": "Optimizer/save/resume mechanics only; do not use those early template masks as training qualification.",
+  "fix": "Inline assistant rendering with generation markers around only visible content, tool calls and end-of-turn; keep serialized conversation identical to reference."
+}

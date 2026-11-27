@@ -9,4 +9,4 @@
 - [Unsloth Qwen3.5 training](https://unsloth.ai/docs/models/qwen3.5/fine-tune): implementation-specific BF16 memory estimates and QLoRA caution. This repository currently implements a plain TRL/PEFT runner, not a qualified Unsloth backend.
 
 Package versions and transitive wheels are pinned in `uv.lock`. Resolution proves dependency compatibility according to package metadata; it does not prove CUDA/kernel compatibility or model quality.
-
+- [uv PyTorch integration](https://docs.astral.sh/uv/guides/integration/pytorch/): distinct CPU/CUDA indexes and mutually exclusive extras. The selected 2.15.0 CUDA artifact is in the cu132 index; CPU and GPU variants are separate lock entries.

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "reference_template_sha256": "d2365d1a768f61a6e46156c7dc5a7e08fe95f6bd0a9ce5cf606e908b3489a840",
+  "training_template_sha256": "b63472790ccdb2a1701ad844000afe113226b47cc1e8966f827b98cdb75837f1",
+  "fixtures": [
+    {
+      "fixture": "synthetic-example-0",
+      "rendering_equal": true,
+      "tokens": 187,
+      "supervised_tokens": 39,
+      "headers_and_reasoning_delimiters_excluded": true
+    },
+    {
+      "fixture": "synthetic-example-1",
+      "rendering_equal": true,
+      "tokens": 206,
+      "supervised_tokens": 51,
+      "headers_and_reasoning_delimiters_excluded": true
+    },
+    {
+      "fixture": "synthetic-example-2",
+      "rendering_equal": true,
+      "tokens": 191,
+      "supervised_tokens": 41,
+      "headers_and_reasoning_delimiters_excluded": true
+    }
+  ],
+  "real_quality_result": false
+}

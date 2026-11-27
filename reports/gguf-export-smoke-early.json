@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "Tiny randomly initialized Qwen3.5 hybrid pipeline fixture, not a trained useful agent or inference quality result.",
+  "real_tokenizer_source": {
+    "model": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "revision": "4ebd5043501b335f24e4968767f3995ab43e60a4",
+    "tokenizer_files_only": true,
+    "files": {
+      "tokenizer.json": {
+        "bytes": 19989325,
+        "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1165,
+        "sha256": "792fa3f0cb88b111e54ef3134c873531008c4df471d108da17903426e308aa7b"
+      },
+      "chat_template.jinja": {
+        "bytes": 3916,
+        "sha256": "59a64ebb4df6d1489d09a91267cf3ceb106162d4a893c4f84833cfb8c897ff63"
+      }
+    }
+  },
+  "llama_cpp_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "adapter_merge_passed": true,
+  "conversion_outtype": "f16",
+  "conversion_no_mtp": true,
+  "mtp_scope": "The standard training loader does not preserve draft heads; export the normal decoder without MTP.",
+  "quantization_requested": "Q6_K",
+  "tensor_types": {
+    "Q6_K": 14,
+    "F32": 11,
+    "Q8_0": 1
+  },
+  "tensor_count": 26,
+  "files": {
+    "model-f16.gguf": {
+      "bytes": 267139360,
+      "sha256": "214b510a709df37cccbfd3c7d69255b18d5ba8a6e8e0d0ad4788b5774ed051eb"
+    },
+    "model-Q6_K.gguf": {
+      "bytes": 116024832,
+      "sha256": "2457629894ada4e53678a948287368e6ffa049d48ee0661ce9a13d14ca4ee477"
+    }
+  },
+  "fallback_tensor_count": 1,
+  "earlier_wordlevel_fixture_not_convertible": true,
+  "real_GPU_training_qualified": false,
+  "real_agent_improvement_measured": false
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "random_tiny_model_only": true,
+  "no_weights_downloaded": true,
+  "architecture": "qwen35",
+  "GPU_training_qualified": false,
+  "real_Hermes_quality_tested": false,
+  "optimizer_steps_initial": 2,
+  "resumed_from_step": 1,
+  "global_step_after_resume": 2,
+  "prompt_masking_guard_passed": true,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  }
+}

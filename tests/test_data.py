@@ -146,6 +146,14 @@ class DataTests(unittest.TestCase):
             with self.assertRaisesRegex(DataError, "QLoRA"):
                 config(file)
 
+    def test_template_override_is_content_pinned(self):
+        with tempfile.TemporaryDirectory() as directory:
+            row = json.loads((ROOT/"configs/mimo-9b-lora.json").read_text())
+            row["chat_template_sha256"] = "0"*64
+            file = Path(directory)/"config.json"; file.write_text(json.dumps(row))
+            with self.assertRaisesRegex(DataError, "template changed"):
+                config(file)
+
 
 if __name__ == "__main__":
     unittest.main()

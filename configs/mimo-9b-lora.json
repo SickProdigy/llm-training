@@ -16,5 +16,8 @@
     "v_proj",
     "o_proj"
   ],
-  "exclude_modules": ".*visual.*"
+  "exclude_modules": ".*visual.*",
+  "chat_template_file": "templates/mimo-assistant-loss.jinja",
+  "chat_template_sha256": "b63472790ccdb2a1701ad844000afe113226b47cc1e8966f827b98cdb75837f1",
+  "loss_mode": "assistant_mask"
 }

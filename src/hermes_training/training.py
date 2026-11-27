@@ -40,10 +40,22 @@ def config(path):
         raise DataError("Config requires a pinned full model revision and all training fields")
     if c["loader"] not in ("causal", "image_text") or c["dtype"] not in ("bf16", "fp16", "fp32"):
         raise DataError("Unsupported loader or dtype")
+    if c.get("loss_mode", "completion") not in ("completion", "assistant_mask"):
+        raise DataError("Unsupported loss mode")
     if any(type(c[k]) is not int or c[k] <= 0 for k in ("max_length", "max_steps", "rank", "minimum_free_GiB")):
         raise DataError("Lengths, steps, rank and reserve must be positive integers")
     if c.get("quantization") is not None:
         raise DataError("This first pipeline uses unquantized LoRA; QLoRA needs separate qualification")
+    if c.get("chat_template_file"):
+        template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_bytes()
+        if hashlib.sha256(template).hexdigest() != c.get("chat_template_sha256"):
+            raise DataError("Selected training/inference template changed after selection")
+    local = Path(c["model_id"])
+    if local.is_dir():
+        files = {str(p.relative_to(local)): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted(local.rglob("*")) if p.is_file()}
+        if c.get("local_source_sha256") != digest(files):
+            raise DataError("Local checkpoint files do not match the pinned source manifest")
     return c
 
 
@@ -103,6 +115,8 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[c["dtype"]]
     packages = {n: importlib.metadata.version(n) for n in ("torch", "transformers", "trl", "peft", "datasets", "accelerate")}
     contract = {"config": c, "dataset_manifest_sha256": digest(manifest), "packages": packages,
+                "dependency_lock_sha256": hashlib.sha256((Path(__file__).resolve().parents[2] / "uv.lock").read_bytes()).hexdigest(),
+                "trainer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "training_scope": "assistant completions only; tool results and prompts masked"}
     if resume:
         if not output.is_dir() or json.loads((output / "run-contract.json").read_text()) != contract:
@@ -116,6 +130,8 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
         output.mkdir()
         (output / "run-contract.json").write_text(json.dumps(contract, indent=2) + "\n")
     tokenizer = AutoTokenizer.from_pretrained(c["model_id"], revision=c["revision"], trust_remote_code=False)
+    if c.get("chat_template_file"):
+        tokenizer.chat_template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_text()
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
@@ -125,10 +141,12 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     datasets = {}
     for split in ("train", "eval"):
         rows = [json.loads(line) for line in (Path(data_path) / f"{split}.jsonl").read_text().splitlines() if line.strip()]
-        turns = assistant_turns(rows)
+        masked = c.get("loss_mode") == "assistant_mask"
+        turns = rows if masked else assistant_turns(rows)
         # Never silently truncate away the tool result or target completion.
         for turn in turns:
-            tokens = tokenizer.apply_chat_template(turn["prompt"] + turn["completion"], tools=turn["tools"], tokenize=True)
+            messages = turn["messages"] if masked else turn["prompt"] + turn["completion"]
+            tokens = tokenizer.apply_chat_template(messages, tools=turn["tools"], tokenize=True)
             if len(tokens) > c["max_length"]:
                 raise DataError("Conversation exceeds training context; curate shorter complete tasks or choose a larger context")
         datasets[split] = Dataset.from_list(turns)
@@ -141,7 +159,8 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
                      learning_rate=c.get("learning_rate", 0.0001), seed=c["seed"], data_seed=c["seed"],
                      bf16=c["dtype"] == "bf16", fp16=c["dtype"] == "fp16", use_cpu=cpu,
                      gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
-                     packing=False, completion_only_loss=True, save_strategy="steps",
+                     packing=False, completion_only_loss=None if masked else True,
+                     assistant_only_loss=masked, save_strategy="steps",
                      save_steps=c.get("save_steps", 10), save_total_limit=2, save_only_model=False,
                      eval_strategy="steps", eval_steps=c.get("save_steps", 10), logging_steps=1,
                      report_to="none", dataloader_num_workers=0, optim="adamw_torch")
@@ -174,10 +193,55 @@ def export_plan(run_dir, llama_root, output_dir, quant="Q6_K"):
         raise DataError("Select an existing compatible llama.cpp source checkout")
     revision = subprocess.check_output(["git", "-C", str(llama), "rev-parse", "HEAD"], text=True).strip()
     output = Path(output_dir).resolve()
+    conversion = ["python", str(llama / "convert_hf_to_gguf.py"), str(output / "merged"), "--outfile", str(output / "model-f16.gguf"), "--outtype", "f16"]
+    if contract["config"].get("loader") == "image_text":
+        conversion.append("--no-mtp")
     # Return argv arrays only; do not invoke a shell or silently build/update llama.cpp.
     return {"base_model": contract["config"]["model_id"], "base_revision": contract["config"]["revision"],
             "llama_cpp_revision": revision, "quant": quant,
             "steps": ["Merge the adapter into its exact original BF16/FP16 training checkpoint using PEFT merge_and_unload(safe_merge=True). Save tokenizer/chat template alongside merged weights.",
-                      ["python", str(llama / "convert_hf_to_gguf.py"), str(output / "merged"), "--outfile", str(output / "model-f16.gguf"), "--outtype", "f16"],
+                      conversion,
                       [str(llama / "build/bin/llama-quantize"), str(output / "model-f16.gguf"), str(output / f"model-{quant}.gguf"), quant]],
-            "execution_performed": False, "qualification_required": "Full hashes, template/tool-history probes, measured P100 fit and held-out native Hermes tasks. Keep production unchanged."}
+            "execution_performed": False, "mtp_scope": "Qwen3.5-derived text-only adapter exports exclude MTP draft heads; normal decoder and tokenizer retained. No speculative-decoding claim.",
+            "qualification_required": "Full hashes, template/tool-history probes, measured P100 fit and held-out native Hermes tasks. Keep production unchanged."}
+
+
+def merge(run_dir, output_dir):
+    run_dir, output = Path(run_dir).resolve(), Path(output_dir).resolve()
+    contract = json.loads((run_dir / "run-contract.json").read_text())
+    c = contract["config"]
+    adapter = run_dir / "adapter"
+    adapter_config = json.loads((adapter / "adapter_config.json").read_text())
+    if adapter_config.get("base_model_name_or_path") != c["model_id"]:
+        raise DataError("Adapter base identity does not match its original run contract")
+    if output.exists():
+        raise DataError("Refusing to overwrite an existing merged checkpoint")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(output.parent).free < c["minimum_free_GiB"] * 1024**3:
+        raise DataError("Merge output free-space floor not met")
+    # Recheck local smoke fixtures by content; real HF bases use their pinned revision.
+    local = Path(c["model_id"])
+    if local.is_dir():
+        files = {str(p.relative_to(local)): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted(local.rglob("*")) if p.is_file()}
+        if c.get("local_source_sha256") != digest(files):
+            raise DataError("Original local checkpoint changed after training")
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
+
+    dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[c["dtype"]]
+    loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
+    model = loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype, trust_remote_code=False)
+    model = PeftModel.from_pretrained(model, adapter).merge_and_unload(safe_merge=True)
+    output.mkdir()
+    model.save_pretrained(output, safe_serialization=True)
+    AutoTokenizer.from_pretrained(adapter, trust_remote_code=False).save_pretrained(output)
+    result = {"merged": True, "base_model": c["model_id"], "base_revision": c["revision"],
+              "files": {str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in sorted(output.rglob("*")) if p.is_file()},
+              "adapter_files": {str(p.relative_to(adapter)): hashlib.sha256(p.read_bytes()).hexdigest()
+                                for p in sorted(adapter.rglob("*")) if p.is_file()},
+              "real_Hermes_quality_tested": False}
+    (output / "merge-receipt.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result
