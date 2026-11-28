@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 # Dependent followups must retain this family (or a slash-delimited child).
 RESERVED_BEHAVIORAL_FAMILIES = frozenset({
     "nicotine-announcer-queued-send-authority-v1",
+    "nicotine-autospam-rate-enforcement-transition-v1",
 })
 
 

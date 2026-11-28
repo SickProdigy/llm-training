@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "epoch": 1795904928.3965516,
+  "reserved_family": "nicotine-autospam-rate-enforcement-transition-v1",
+  "slash_children_excluded": true,
+  "rejected_in_raw_validation_and_prepared_train_eval": true,
+  "unit_tests": 55,
+  "current_private_handoff_revalidated": {
+    "files": 4,
+    "train_records": 3,
+    "eval_records": 1,
+    "synthetic_only_smoke": false
+  },
+  "reference_trajectories_added": 0,
+  "hidden_reasoning_added": 0,
+  "useful_pretrained_training_started": false,
+  "hardware_qualified": false,
+  "inference_protocol_url": "https://gitea.rcs1.top/sickprodigy/llama.cpp/src/branch/main/evaluations/2026-11-27-mimo-local-training/autospam-reasoning-comparison-admission.json"
+}
