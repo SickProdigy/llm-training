@@ -1,11 +1,12 @@
 {
-  "classification": "Two expert-curated actual forge components; not full autonomous workflow wins",
+  "classification": "Three expert-curated components: actual local code/regression/targeted tests plus forge preparation; not a full autonomous workflow win",
   "date": "2026-11-28",
-  "approved_curated_components": 2,
+  "approved_curated_components": 3,
   "fully_recorded_source_approved_episodes": 1,
   "record_lengths_with_actual_MiMo_tokenizer": {
     "api-upstream-issue-curated-20261128": 1269,
-    "autobuddy-personal-fork-curated-20261128": 860
+    "autobuddy-personal-fork-curated-20261128": 860,
+    "api-local-code-and-tests-curated-20261128": 3488
   },
   "training_window": 4096,
   "all_component_lengths_admitted_without_truncation": true,
@@ -14,13 +15,14 @@
   "source_family_split_retained": true,
   "prepared_manifest": {
     "format": 1,
-    "source_sha256": "3903484e15f66afcf9425788cb451d7e0f442d92f82627fe91a4232b39b0fade",
+    "source_sha256": "781509b23a8a62170b2e6b9f58ca6dd4595e831711869b894d990b8ef47301be",
     "files": {
-      "train.jsonl": "09a06894a4994b238d3eeb021863ca58908e8075d52d9a2124a8fe09ee2d10e8",
+      "train.jsonl": "8a52a0e824a00d81fe0b4e223b8452ca3187f5851094964f485e31590acaa6ca",
       "eval.jsonl": "2cf912578354452c28455a304a34ee37e836a200c8e9a44ac605273d9daf2d9b"
     },
     "train_ids": [
-      "api-upstream-issue-curated-20261128"
+      "api-upstream-issue-curated-20261128",
+      "api-local-code-and-tests-curated-20261128"
     ],
     "eval_ids": [
       "autobuddy-personal-fork-curated-20261128"
@@ -37,11 +39,36 @@
   "plan_completed": true,
   "model_weights_loaded": false,
   "actual_training_started": false,
-  "source_jsonl_sha256": "3903484e15f66afcf9425788cb451d7e0f442d92f82627fe91a4232b39b0fade",
+  "source_jsonl_sha256": "781509b23a8a62170b2e6b9f58ca6dd4595e831711869b894d990b8ef47301be",
   "limitations": [
-    "Only forge preparation components, not coding/commit/PR workflow qualification.",
-    "Two examples do not establish useful fine-tuning data volume or quality improvement.",
+    "Separate local coding/test and forge-preparation components; no complete coding/commit/PR workflow qualification.",
+    "Three examples do not establish useful fine-tuning data volume or quality improvement.",
     "Held-out loss split is by original development family; neither family can be claimed as a future unseen behavioral evaluation.",
     "GPU fit and actual training hardware remain unqualified."
-  ]
+  ],
+  "previous_two_component_seed_preserved": true,
+  "coding_component_scope": "Exact actual patch calls and23-test terminal result, authored context/final, all9 messages retained; earlier full-file reads/reproduction and failed red-test attempt omitted. Final makes no red-test or full-project-suite claim.",
+  "actual_tokenizer_assistant_mask_preflight": {
+    "api-upstream-issue-curated-20261128": {
+      "total_tokens": 1269,
+      "assistant_supervised_tokens": 373,
+      "reference_rendering_equal": true,
+      "role_openers_and_reasoning_delimiters_excluded_from_targets": true,
+      "assistant_end_markers_supervised": 3
+    },
+    "autobuddy-personal-fork-curated-20261128": {
+      "total_tokens": 860,
+      "assistant_supervised_tokens": 141,
+      "reference_rendering_equal": true,
+      "role_openers_and_reasoning_delimiters_excluded_from_targets": true,
+      "assistant_end_markers_supervised": 3
+    },
+    "api-local-code-and-tests-curated-20261128": {
+      "total_tokens": 3488,
+      "assistant_supervised_tokens": 1148,
+      "reference_rendering_equal": true,
+      "role_openers_and_reasoning_delimiters_excluded_from_targets": true,
+      "assistant_end_markers_supervised": 4
+    }
+  }
 }

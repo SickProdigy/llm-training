@@ -83,14 +83,15 @@
     "real_training_occurred_with_old_guard": false
   },
   "approved_real_records_fitting_current_training_window": 0,
-  "approved_curated_component_demonstrations": 2,
-  "approved_curated_components_fitting_current_training_window": 2,
+  "approved_curated_component_demonstrations": 3,
+  "approved_curated_components_fitting_current_training_window": 3,
   "curated_component_data": {
     "report": "reports/curated-forge-components.json",
-    "train_records": 1,
+    "train_records": 2,
     "eval_records": 1,
     "family_split_retained": true,
     "training_started": false,
-    "useful_coding_dataset_qualified": false
+    "useful_coding_dataset_qualified": false,
+    "local_coding_and_regression_component_included": true
   }
 }
