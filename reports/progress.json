@@ -1,6 +1,6 @@
 {
   "goal_status": "active",
-  "date": "2026-11-27",
+  "date": "2026-11-28",
   "data_and_evaluation_unit_checks_passed": 32,
   "cpu_optimizer_checkpoint_resume_smokes_passed": [
     "tiny GPT-2",
@@ -23,7 +23,28 @@
     "evaluation_commit": "5411cd7",
     "scope": "One development workflow with three dependent tasks. Invented buddy API and mixed-case configured trigger defect; original services/profile/source/models and full Hermes-Codex state preserved."
   },
-  "next": "Finish retained Vibe Q4 comparison under the same registered local-development/Gitea workflow; curate independently correct real traces and qualify the actual training PC.",
+  "next": "Run separately registered dependency-available MiMo/Vibe comparisons after candidate-specific wire/MCP controls; curate independently correct real traces and qualify actual training hardware.",
   "mimo_public_q6_capacity": "98,304 context,33/33 GPU,8,350MiB peak; both short template-history probes and official-reference16k/60k/80k markers pass.",
-  "training_mask_qualification": "Exact inference rendering and excluded role/reasoning tokens verified; older macro mask rejected before real training."
+  "training_mask_qualification": "Exact inference rendering and excluded role/reasoning tokens verified; older macro mask rejected before real training.",
+  "vibe_native_local_workflow_result": {
+    "whole_workflow_pass": false,
+    "coding_minutes": 50.2103,
+    "requests_completed": 156,
+    "forge_publication_completed": false,
+    "real_core_checks_passed": false,
+    "final_authored_suite_failures": 2,
+    "immutable_original_suite_passed": true,
+    "training_positive_eligible": false,
+    "scope": "One development workflow with three dependent tasks; shared C9 dependency limitation disclosed. Strict preservation/cleanup passed."
+  },
+  "dependency_development_environment_qualification": {
+    "passed": true,
+    "image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+    "dependency": "Nicotine+3.3.11",
+    "source_files_verified": 507,
+    "native_terminal_import_and_original_handler_construction_passed": true,
+    "original_suite_tests_passed": 83,
+    "model_calls": 0,
+    "scope": "Actual terminal clears PYTHONPATH. Isolated derivative uses normal virtualenv path entry; fresh candidate-specific controls and model comparisons remain required."
+  }
 }
