@@ -1,0 +1,59 @@
+{
+  "classification": "Four reviewed curated component seeds, not a full autonomous win or sufficient training corpus",
+  "source_sha256": "650a038965c901aee580b94187a3aec5d76920d234b1374b89647c00ef13b244",
+  "record_encoding": {
+    "api-upstream-issue-curated-20261128": {
+      "tokens": 1269,
+      "supervised_tokens": 373,
+      "assistant_turns": 3
+    },
+    "autobuddy-personal-fork-curated-20261128": {
+      "tokens": 860,
+      "supervised_tokens": 141,
+      "assistant_turns": 3
+    },
+    "api-local-code-and-tests-curated-20261128": {
+      "tokens": 3488,
+      "supervised_tokens": 1148,
+      "assistant_turns": 4
+    },
+    "api-branch-commit-pr-curated-20261128": {
+      "tokens": 2842,
+      "supervised_tokens": 808,
+      "assistant_turns": 4
+    }
+  },
+  "prepared_manifest": {
+    "format": 1,
+    "source_sha256": "650a038965c901aee580b94187a3aec5d76920d234b1374b89647c00ef13b244",
+    "files": {
+      "train.jsonl": "56feeaf55492a29beb9f85e982482cbf3e6d9a0139a5f9b25f985fb584c21b6e",
+      "eval.jsonl": "2cf912578354452c28455a304a34ee37e836a200c8e9a44ac605273d9daf2d9b"
+    },
+    "train_ids": [
+      "api-upstream-issue-curated-20261128",
+      "api-local-code-and-tests-curated-20261128",
+      "api-branch-commit-pr-curated-20261128"
+    ],
+    "eval_ids": [
+      "autobuddy-personal-fork-curated-20261128"
+    ],
+    "train_groups": [
+      "nicotine-api-transfer-ownership-development"
+    ],
+    "eval_groups": [
+      "nicotine-autobuddy-idempotency-settings-development"
+    ],
+    "synthetic_only_smoke": false,
+    "independent_review": "Approval attestations checked; evidence contents still require independent review."
+  },
+  "new_component_scope": "Already reviewed local fix, existing issue and personal fork; actual branch, workspace commit and upstream PR calls/results unchanged. Authored context/final disclosed. Initial correct code head a087e03e780c761f0588d673622e22b942c29d21; later faulty README followup excluded.",
+  "original_families_retained": true,
+  "fresh_announcer_family_reserved": true,
+  "actual_pretrained_model_training": false,
+  "GPU_training_hardware_qualified": false,
+  "new_data_bundle_created_and_verified": true,
+  "prior_three_example_source_prepared_and_bundle_preserved": true,
+  "mask_validation_limit": "Actual tokenizer/qualified assistant mask applied to all four examples without truncation. No optimizer run or quality gain measured.",
+  "length_note": "Initial in-memory pre-canonical rendering was2836 tokens; final canonical source/train JSON ordering renders2842. Final actual training encoding is authoritative and below4096. No calls/results values were changed."
+}
