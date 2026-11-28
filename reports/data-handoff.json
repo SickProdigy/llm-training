@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "format": 1,
+  "files_verified": 4,
+  "train_records": 2,
+  "eval_records": 1,
+  "synthetic_only_smoke": false,
+  "source_and_split_revalidated": true,
+  "training_hardware_qualified": false,
+  "classification": "Reviewed private three-component seed data handoff; no real model training or hardware qualification",
+  "source_copy_files_identical": true,
+  "unit_tests_passed": 53,
+  "source_file_sha256": "781509b23a8a62170b2e6b9f58ca6dd4595e831711869b894d990b8ef47301be",
+  "bundle_manifest_sha256": "78e3ec7e4d8e6dff77366b08aa5beda41f5aad357eea2ac78bd2153f0c8d492f",
+  "bundle_code_sha256": "fd60c5bb27c85ea0761a4b204bc2c5f442bcd36b25cf8acf2bd91fb0a15ec908",
+  "trainer_source_sha256": "7f28952591acab3cf165fa1a5ca0f6aa84ce4f8cb2a5a7907b0bcaa1e0af0663",
+  "private_data_kept_out_of_git": true,
+  "external_transfer_performed": false,
+  "raw_evidence_not_included": true,
+  "underlying_review_evidence_still_requires_independent_review": true,
+  "no_measured_training_benefit": true
+}

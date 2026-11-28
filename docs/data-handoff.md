@@ -1,0 +1,17 @@
+# Moving reviewed data to another training PC
+
+`bundle-data` creates a local, private directory containing only the approved source JSONL, exact prepared train/evaluation files, their original manifest, and a checksum receipt. It revalidates review attestations and reconstructs both splits from the source before accepting them. No raw captures, hidden reasoning, credentials, weights, checkpoints, tokenizer downloads, or other files from the private-data directory are copied.
+
+Use an existing synchronized environment with `--no-sync` so a data-only command does not remove its selected CPU/training extras. On a new checkout, install the base environment with `uv sync --frozen` first; choose hardware-specific extras separately.
+
+```bash
+uv run --frozen --no-sync hermes-train bundle-data \
+  data/private/reviewed.jsonl data/prepared/run-001 data/private/handoffs/run-001
+uv run --frozen --no-sync hermes-train verify-bundle data/private/handoffs/run-001
+```
+
+The output directory must not already exist. Keep it outside Git. Transfer that directory separately when moving PCs, then run `verify-bundle` again on the receiving machine. It rejects extra files, symlinks, changed checksums, unapproved source changes and split changes. Hashes detect changes; they are not signatures proving who approved data. The source's evidence hashes and reviewer attestations are preserved, but the underlying raw review evidence is not included and still requires independent review when needed. Packaging does not grant permission to share private data.
+
+Use the receiving bundle's `prepared/` directory as the training data path. Keep the original pinned model/tokenizer revisions and selected training configuration. Hardware inventory, CUDA/dtype/kernel compatibility, model memory admission and a bounded optimizer qualification remain required before real training. A verified bundle does not qualify a GPU or establish model quality. Synthetic bundles require `--allow-synthetic` both when created and verified, and remain smoke fixtures.
+
+The current private three-example handoff has two API components in training and one Auto Buddy component in loss evaluation. These are reviewed component seeds with disclosed authored context/finals, not complete successful agent workflows, a broad training corpus or an untouched behavioral benchmark. No training benefit has been measured.

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from .data import DataError, load_records, prepare
+from .bundles import bundle, verify_bundle
 from .curation import stage
 from .evaluation import compare
 from .training import export_plan, hardware, merge, plan, run
@@ -28,6 +29,12 @@ def main():
     prep.add_argument("source"); prep.add_argument("output")
     prep.add_argument("--holdout", action="append", required=True)
     prep.add_argument("--allow-synthetic", action="store_true")
+    packing = sub.add_parser("bundle-data")
+    packing.add_argument("source"); packing.add_argument("prepared"); packing.add_argument("output")
+    packing.add_argument("--allow-synthetic", action="store_true")
+    checking = sub.add_parser("verify-bundle")
+    checking.add_argument("path")
+    checking.add_argument("--allow-synthetic", action="store_true")
     for name in ("plan", "train"):
         p = sub.add_parser(name)
         p.add_argument("config"); p.add_argument("data")
@@ -51,6 +58,10 @@ def main():
             result = {"valid_records": len(load_records(args.source, allow_synthetic=args.allow_synthetic)), "synthetic_allowed": args.allow_synthetic}
         elif args.command == "prepare":
             result = prepare(args.source, args.output, args.holdout, allow_synthetic=args.allow_synthetic)
+        elif args.command == "bundle-data":
+            result = bundle(args.source, args.prepared, args.output, allow_synthetic=args.allow_synthetic)
+        elif args.command == "verify-bundle":
+            result = verify_bundle(args.path, allow_synthetic=args.allow_synthetic)
         elif args.command == "plan":
             result = plan(args.config, args.data)
         elif args.command == "train":

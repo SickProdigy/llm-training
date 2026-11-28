@@ -2,6 +2,8 @@
 
 Specialize a capable instruction checkpoint for the owner's local coding and configured-Gitea workflow, then measure whether it improves real Hermes tasks. This project contains data checks, pinned training configurations, a resumable LoRA runner and export planning. No real model has been trained. Three reviewed coding/forge component seed examples are prepared privately; a broader coding dataset is still needed.
 
+The private reviewed-data handoff now passes53 unit tests and a byte-identical local relocation check of the three real seed components. Source approvals and exact train/evaluation splits are revalidated on receipt; no data is uploaded and no training starts. [Handoff evidence](reports/data-handoff.json).
+
 ## Current status
 
 - MiMo V2.6 Distill Qwen 9B public Q6 passed the separate P100 capacity/tool-history checks at98k/33 of33GPU/8,350MiB. Its completed development comparisons improve API use/publication but still fail full correctness. The thinking-enabled Vibe comparison also fails; no reliable new default is selected, and a nonthinking Vibe followup is registered.
@@ -102,6 +104,6 @@ Use `hermes-train merge artifacts/runs/run-001 artifacts/exports/run-001/merged`
 
 ## Storage and portability
 
-Git holds code, configs, the dependency lock, synthetic examples and sanitized reports. Ignored `artifacts/` holds HF downloads, checkpoints and exports; ignored `data/private/` holds reviewed/private source records. No GGUF, model tensor or raw session database belongs in Git. Transfer the reviewed dataset plus its manifest, run directory and checkpoints separately when moving PCs. Point `HF_HOME` at the chosen fast local drive; an HDD can hold archives, but training I/O should be measured.
+Git holds code, configs, the dependency lock, synthetic examples and sanitized reports. Ignored `artifacts/` holds HF downloads, checkpoints and exports; ignored `data/private/` holds reviewed/private source records. No GGUF, model tensor or raw session database belongs in Git. Use the [verified data handoff](docs/data-handoff.md) to carry the reviewed source and exact prepared split together. Transfer run directories and checkpoints separately when moving PCs. Point `HF_HOME` at the chosen fast local drive; an HDD can hold archives, but training I/O should be measured.
 
 See [roadmap](docs/roadmap.md) and [primary sources](docs/sources.md). Model and teacher licenses/terms still apply to their respective weights, traces and derivative artifacts.
