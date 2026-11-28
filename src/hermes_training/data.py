@@ -63,7 +63,12 @@ def validate(record, *, allow_synthetic=False):
     if any(not c.get("name") or not re.fullmatch(r"[0-9a-f]{64}", c.get("evidence_sha256", "")) for c in checks):
         raise DataError("Each review check needs its evidence SHA-256")
     reject_secrets(record)
-    tools = record["tools"]
+    validate_conversation(record["messages"], record["tools"])
+    return record
+
+
+def validate_conversation(messages, tools):
+    """Check conversation structure only; this does not approve a record."""
     if not isinstance(tools, list) or not tools:
         raise DataError("Tool schemas must be a nonempty list")
     schemas = {}
@@ -84,7 +89,6 @@ def validate(record, *, allow_synthetic=False):
         if re.search(r'"\$ref"\s*:\s*"(?!#)', canonical(parameters)):
             raise DataError("External schema references are not allowed")
         schemas[name] = Draft202012Validator(parameters)
-    messages = record["messages"]
     if not isinstance(messages, list) or len(messages) < 4:
         raise DataError("Expected a complete user / assistant-tool / tool-result / assistant conversation")
     pending, used, have_user, have_call = {}, set(), False, False
@@ -136,7 +140,6 @@ def validate(record, *, allow_synthetic=False):
             del pending[call_id]
     if pending or not have_call or messages[-1].get("role") != "assistant" or messages[-1].get("tool_calls") or not messages[-1].get("content"):
         raise DataError("Conversation must end with a final assistant response after completed tool results")
-    return record
 
 
 def load_records(path, *, allow_synthetic=False):

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from .data import DataError, load_records, prepare
+from .curation import stage
 from .evaluation import compare
 from .training import export_plan, hardware, merge, plan, run
 
@@ -12,6 +13,10 @@ def main():
     parser = argparse.ArgumentParser(description="Reviewed Hermes tool-use training and qualification")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("hardware")
+    staging = sub.add_parser("stage-trajectory")
+    staging.add_argument("request"); staging.add_argument("final"); staging.add_argument("output")
+    staging.add_argument("--id", required=True); staging.add_argument("--task-group", required=True)
+    staging.add_argument("--permission", required=True)
     comparison = sub.add_parser("compare")
     comparison.add_argument("before"); comparison.add_argument("after")
     merging = sub.add_parser("merge")
@@ -35,6 +40,9 @@ def main():
     try:
         if args.command == "hardware":
             result = hardware()
+        elif args.command == "stage-trajectory":
+            result = stage(args.request, args.final, args.output, record_id=args.id,
+                           task_group=args.task_group, permission=args.permission)
         elif args.command == "compare":
             result = compare(args.before, args.after)
         elif args.command == "merge":

@@ -1,7 +1,7 @@
 {
   "goal_status": "active",
   "date": "2026-11-28",
-  "data_and_evaluation_unit_checks_passed": 32,
+  "data_and_evaluation_unit_checks_passed": 36,
   "cpu_optimizer_checkpoint_resume_smokes_passed": [
     "tiny GPT-2",
     "tiny Qwen3.5 hybrid",
@@ -46,5 +46,11 @@
     "original_suite_tests_passed": 83,
     "model_calls": 0,
     "scope": "Actual terminal clears PYTHONPATH. Isolated derivative uses normal virtualenv path entry; fresh candidate-specific controls and model comparisons remain required."
+  },
+  "trajectory_import": {
+    "available": true,
+    "automatic_approval": false,
+    "real_records_approved": 0,
+    "scope": "Actual request history plus separately captured final text; source hashes, tool pairing/schema checks, hidden-reasoning exclusion, pending review only."
   }
 }

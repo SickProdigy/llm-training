@@ -61,6 +61,8 @@ Prepared files have hashes and split provenance. Existing output is never overwr
 
 Use the [evaluation protocol](docs/evaluation.md) for real before/after comparisons. Lower training/eval loss alone does not qualify a model for deployment.
 
+Use [trajectory import and review](docs/trajectory-review.md) to stage real recorded tool histories. Imported candidates remain unapproved and cannot enter training until independent behavioral and provenance review passes.
+
 ## Train on a qualified PC
 
 The first method is unquantized BF16 LoRA on an instruction checkpoint, with short complete tasks and a 4,096-token training window. That training window does not validate 98k inference behavior. Configurations pin original model revisions and start conservatively at rank 16, batch 1 and attention projection adapters. They are starting configurations, not measured fit or accuracy results.
