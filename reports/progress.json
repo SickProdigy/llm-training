@@ -52,7 +52,7 @@
     "automatic_approval": false,
     "real_records_approved": 0,
     "scope": "Actual request history plus separately captured final text; source hashes, tool pairing/schema checks, hidden-reasoning exclusion, pending review only.",
-    "pending_real_candidates": 0,
+    "pending_real_candidates": 1,
     "real_capture_qualification_report": "reports/real-trajectory-import.json",
     "rejected_real_candidates": 1
   },

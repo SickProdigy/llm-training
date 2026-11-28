@@ -1,7 +1,7 @@
 {
   "classification": "Real trajectory import qualification, not behavioral approval or model training",
   "date": "2026-11-28",
-  "pending_real_candidates": 0,
+  "pending_real_candidates": 1,
   "approved_real_records": 0,
   "native_persistence_and_recorded_final_match": true,
   "wire_request_reconstruction_hash_matches": true,
@@ -19,5 +19,24 @@
   ],
   "rejected_real_candidates": 1,
   "final_independent_review": "Rejected: underlying permanent acknowledgment cache breaks actual add/remove/add behavior; complete history excluded from positive data.",
-  "review_evidence_sha256": "e49418710e3b5a5961ef599b5bd93cc708219db33c98bff23c86a679f7c82de3"
+  "review_evidence_sha256": "e49418710e3b5a5961ef599b5bd93cc708219db33c98bff23c86a679f7c82de3",
+  "candidate_reviews": [
+    {
+      "id": "mimo-deps-autobuddy-docs-20261128",
+      "status": "rejected",
+      "reason": "Permanent acknowledgment cache breaks real remove/re-add behavior."
+    },
+    {
+      "id": "adapted-api-initial-20261121",
+      "status": "pending",
+      "scope": "Older successful API coding turn only; inaccurate later README followup excluded.",
+      "messages": 52,
+      "tool_schemas": 24,
+      "candidate_sha256": "c9e549f53eab305743676f0ccc5e85bfe0a704e8d48147d0375c07ec473ba9e3",
+      "semantic_wire_native_history_matches": true,
+      "source_claims_permissions_and_length_review_outstanding": true,
+      "development_family": "nicotine-api-transfer-ownership-development",
+      "eligible_as_future_unseen_evaluation": false
+    }
+  ]
 }
