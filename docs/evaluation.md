@@ -19,6 +19,8 @@ For every task, independently record:
 
 Keep operator setup and transport preflights separate from model successes. Do not automatically recycle old failed conversations as training positives. Development tasks used to choose the checkpoint are not held-out tests. Freeze held-out grading/evidence outside the actor checkout and training input. Close benchmark-created issues after their outcome is preserved; retain unmerged PR evidence. Capture fresh owner/model/settings and full Hermes-Codex baselines before a GPU experiment and verify exact restoration/cleanup afterward.
 
+For a fine-tuning claim, produce a controlled GGUF baseline from the exact original checkpoint with the same pinned converter, dtype, text-only/MTP policy, quantizer options and calibration data as the adapted export. Compare those matched artifacts first. Retain the publisher GGUF as a separate practical reference: a different conversion, importance matrix or tensor precision mix can confound attribution to the adapter. Keep calibration and training inputs separate from held-out grading cases, and preserve the full export commands and artifact hashes. A plain HF adapter comparison and its quantized deployment comparison are distinct observations.
+
 Promotion requires improvement on these outcomes without unacceptable regressions. A lower held-out token loss or syntactically valid tool call is not sufficient.
 
 For independently graded matched result files, run:
