@@ -1,8 +1,8 @@
 {
-  "classification": "Real trajectory import qualification, not behavioral approval or model training",
+  "classification": "Real trajectory import and individual source review; dataset not training-ready",
   "date": "2026-11-28",
-  "pending_real_candidates": 1,
-  "approved_real_records": 0,
+  "pending_real_candidates": 0,
+  "approved_real_records": 1,
   "native_persistence_and_recorded_final_match": true,
   "wire_request_reconstruction_hash_matches": true,
   "candidate_sha256": "fa64cff8654bfd6321a607ffe90082db809e33fcce3370f81d9db5fcf8e02b5f",
@@ -28,15 +28,20 @@
     },
     {
       "id": "adapted-api-initial-20261121",
-      "status": "pending",
+      "status": "approved",
       "scope": "Older successful API coding turn only; inaccurate later README followup excluded.",
       "messages": 52,
       "tool_schemas": 24,
-      "candidate_sha256": "c9e549f53eab305743676f0ccc5e85bfe0a704e8d48147d0375c07ec473ba9e3",
+      "candidate_sha256": "622d3c91f07d36e137f7011f7c5b6cda0c34f2bf14dda92d7054c45896b2c325",
       "semantic_wire_native_history_matches": true,
-      "source_claims_permissions_and_length_review_outstanding": true,
+      "source_claims_permissions_and_length_review_outstanding": false,
       "development_family": "nicotine-api-transfer-ownership-development",
-      "eligible_as_future_unseen_evaluation": false
+      "eligible_as_future_unseen_evaluation": false,
+      "review_scope": "Initial correct API coding turn only; inaccurate README followup excluded.",
+      "review_payload_sha256": "6471662a8e7894363ffcc981ed95f48824f9cd4d3c4c36d7376d426035bec16c",
+      "fits_current_4096_token_window": false,
+      "training_ready": false
     }
-  ]
+  ],
+  "approved_records_fitting_current_training_window": 0
 }

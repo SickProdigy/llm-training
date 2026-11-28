@@ -5,7 +5,6 @@
   "tool_schemas": 32,
   "full_candidate_tokens": 60486,
   "initial_two_messages_with_full_tools_tokens": 13131,
-  "older_pending_API_candidate_tokens": 39622,
   "current_training_window": 4096,
   "fits_current_training_window": false,
   "initial_context_alone_fits_current_window": false,
@@ -13,7 +12,7 @@
   "hidden_reasoning_fields_already_removed": true,
   "template_sha256": "b63472790ccdb2a1701ad844000afe113226b47cc1e8966f827b98cdb75837f1",
   "truncation_performed": false,
-  "approved_training_records": 0,
+  "approved_training_records": 1,
   "count_method": "Length of returned input_ids, not number of BatchEncoding keys",
   "corrected_training_helper_actual_tokenizer_rejections": [
     "whole_history",
@@ -22,5 +21,8 @@
   "model_weights_loaded": false,
   "trainer_source_sha256": "5cfc0988271137683f882bde4324493a420e6d78e5ab61711e3e7cf92e21bf7f",
   "previous_guard_bug": "len(BatchEncoding) counted dictionary keys, not input_ids; corrected before any real model training.",
-  "CPU_optimizer_requalification_after_trainer_change": "Pending until live GPU inference comparison completes; earlier tiny smokes remain evidence for their recorded trainer hash."
+  "CPU_optimizer_requalification_after_trainer_change": "Pending until live GPU inference comparison completes; earlier tiny smokes remain evidence for their recorded trainer hash.",
+  "approved_records_fitting_current_training_window": 0,
+  "older_pending_API_candidate_tokens": 39622,
+  "older_API_candidate_review_status": "Source approved after independent initial-turn review; not training-ready at current length"
 }

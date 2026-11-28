@@ -8,7 +8,7 @@
     "tiny Qwen3.5 hybrid under frozen CPU lock"
   ],
   "exact_base_adapter_merge_smoke_passed": true,
-  "real_training_dataset_records_approved": 0,
+  "real_training_dataset_records_approved": 1,
   "real_GPU_training_qualified": false,
   "real_model_training_completed": false,
   "GGUF_export_qualified": "Tiny synthetic pipeline only; corrected semantic mask, real tokenizer, merge/F16/Q6_K verified. No real useful trained checkpoint.",
@@ -50,11 +50,12 @@
   "trajectory_import": {
     "available": true,
     "automatic_approval": false,
-    "real_records_approved": 0,
+    "real_records_approved": 1,
     "scope": "Actual request history plus separately captured final text; source hashes, tool pairing/schema checks, hidden-reasoning exclusion, pending review only.",
-    "pending_real_candidates": 1,
+    "pending_real_candidates": 0,
     "real_capture_qualification_report": "reports/real-trajectory-import.json",
-    "rejected_real_candidates": 1
+    "rejected_real_candidates": 1,
+    "approved_records_fitting_current_training_window": 0
   },
   "mimo_dependency_available_workflow_result": {
     "whole_workflow_pass": false,
@@ -80,5 +81,6 @@
     "real_tokenizer_oversized_rejection_passed": true,
     "corrected_trainer_optimizer_resume_requalification": "Pending after live inference comparison; earlier smokes have prior trainer hash",
     "real_training_occurred_with_old_guard": false
-  }
+  },
+  "approved_real_records_fitting_current_training_window": 0
 }
