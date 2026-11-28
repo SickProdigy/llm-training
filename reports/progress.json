@@ -1,7 +1,7 @@
 {
   "goal_status": "active",
   "date": "2026-11-28",
-  "data_and_evaluation_unit_checks_passed": 39,
+  "data_and_evaluation_unit_checks_passed": 40,
   "cpu_optimizer_checkpoint_resume_smokes_passed": [
     "tiny GPT-2",
     "tiny Qwen3.5 hybrid",
@@ -82,5 +82,15 @@
     "corrected_trainer_optimizer_resume_requalification": "Pending after live inference comparison; earlier smokes have prior trainer hash",
     "real_training_occurred_with_old_guard": false
   },
-  "approved_real_records_fitting_current_training_window": 0
+  "approved_real_records_fitting_current_training_window": 0,
+  "approved_curated_component_demonstrations": 2,
+  "approved_curated_components_fitting_current_training_window": 2,
+  "curated_component_data": {
+    "report": "reports/curated-forge-components.json",
+    "train_records": 1,
+    "eval_records": 1,
+    "family_split_retained": true,
+    "training_started": false,
+    "useful_coding_dataset_qualified": false
+  }
 }

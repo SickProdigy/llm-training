@@ -1,11 +1,12 @@
 # Hermes tool training
 
-Specialize a capable instruction checkpoint for the owner's local coding and configured-Gitea workflow, then measure whether it improves real Hermes tasks. This project contains data checks, pinned training configurations, a resumable LoRA runner and export planning. It does not contain a trained model or a qualified real training dataset yet.
+Specialize a capable instruction checkpoint for the owner's local coding and configured-Gitea workflow, then measure whether it improves real Hermes tasks. This project contains data checks, pinned training configurations, a resumable LoRA runner and export planning. No real model has been trained. Two reviewed forge-component seed examples are prepared privately; a broader coding dataset is still needed.
 
 ## Current status
 
 - MiMo V2.6 Distill Qwen 9B public Q6 passed the separate P100 capacity/tool-history checks at98k/33 of33GPU/8,350MiB. Its fresh native coding/Gitea workflow is still being tested before choosing a training checkpoint.
 - Data validation and task-family splits have behavioral tests. The included examples are explicitly synthetic documentation fixtures, not evidence of model success.
+- Two explicitly curated forge demonstrations preserve actual calls/results with authored context and summaries. Their1,269/860-token conversations fit the starting window and pass separate-family preparation; they are seed data, not full coding-workflow success or evidence that fine-tuning helps. [Scope and preparation](reports/curated-forge-components.json).
 - The training entrypoint passed real CPU optimizer/save/resume smokes on tiny random GPT-2 and Qwen3.5 hybrid models. A second Qwen3.5 smoke also passed under the frozen CPU dependency lock. These are software checks; the friend's GPU, real checkpoint fit and real training data are not qualified yet.
 - The corrected masked-loss Qwen3.5 smoke passed optimizer/save/resume, exact-base merge, F16 GGUF conversion and Q6_K quantization with a real tokenizer. This qualifies the software path on a tiny random model, not a useful trained checkpoint or P100 agent behavior. `export-plan` itself only prints commands.
 - Existing production VibeForged and Hermes-Codex remain separate. This repository never changes their settings.

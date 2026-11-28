@@ -28,6 +28,20 @@ class DataTests(unittest.TestCase):
             load_records(EXAMPLES)
         self.assertEqual(len(load_records(EXAMPLES, allow_synthetic=True)), 3)
 
+    def test_curated_components_disclose_derivation_and_retain_family(self):
+        row = self.record()
+        row["source"].update(kind="curated_demonstration", derivation={
+            "capture_sha256": "a" * 64, "original_task_group": row["task_group"],
+            "authored_context": True, "authored_final": True,
+            "tool_calls_and_results_unchanged": True, "scope": "Forge action only",
+            "selected_call_ids": [row["messages"][1]["tool_calls"][0]["id"]]})
+        validate(self.seal(row))
+        for key, value in (("capture_sha256", "invalid"), ("original_task_group", "different-family"),
+                           ("selected_call_ids", []), ("authored_context", False), ("scope", "")):
+            changed = copy.deepcopy(row); changed["source"]["derivation"][key] = value
+            with self.subTest(field=key), self.assertRaises(DataError):
+                validate(self.seal(changed))
+
     def test_changed_call_invalidates_approval(self):
         row = self.record()
         row["messages"][1]["tool_calls"][0]["function"]["arguments"]["query"] = "changed"

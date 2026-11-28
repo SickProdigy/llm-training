@@ -46,7 +46,7 @@ def validate(record, *, allow_synthetic=False):
     if any(not isinstance(record[k], str) or not record[k].strip() for k in ("id", "task_group")):
         raise DataError("id and task_group must be nonempty strings")
     source = record["source"]
-    if not isinstance(source, dict) or source.get("kind") not in ("reviewed_trajectory", "synthetic_example"):
+    if not isinstance(source, dict) or source.get("kind") not in ("reviewed_trajectory", "curated_demonstration", "synthetic_example"):
         raise DataError("Explicit source kind is required")
     if source["kind"] == "synthetic_example" and not allow_synthetic:
         raise DataError("Synthetic examples are documentation fixtures, not approved training data")
@@ -64,6 +64,19 @@ def validate(record, *, allow_synthetic=False):
         raise DataError("Each review check needs its evidence SHA-256")
     reject_secrets(record)
     validate_conversation(record["messages"], record["tools"])
+    if source["kind"] == "curated_demonstration":
+        derivation = source.get("derivation")
+        if not isinstance(derivation, dict) or not re.fullmatch(r"[0-9a-f]{64}", derivation.get("capture_sha256", "")):
+            raise DataError("Curated demonstrations require a source capture checksum")
+        if derivation.get("original_task_group") != record["task_group"]:
+            raise DataError("Curated components must retain their original task family")
+        if any(derivation.get(k) is not True for k in ("authored_context", "authored_final", "tool_calls_and_results_unchanged")):
+            raise DataError("Curated demonstrations must disclose authored context/final and unchanged actual calls/results")
+        if not isinstance(derivation.get("scope"), str) or not derivation["scope"].strip():
+            raise DataError("Curated demonstrations require an explicit component scope")
+        actual = [c["id"] for m in record["messages"] for c in m.get("tool_calls", [])]
+        if derivation.get("selected_call_ids") != actual:
+            raise DataError("Curated demonstration call IDs differ from its derivation")
     return record
 
 
