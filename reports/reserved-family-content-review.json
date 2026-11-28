@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-28",
+  "classification": "Source-bound manual task-family review plus marker scan; not a semantic leakage detector or model-quality result",
+  "source_sha256": "650a038965c901aee580b94187a3aec5d76920d234b1374b89647c00ef13b244",
+  "prepared_manifest_sha256": "278e1948a1e0a41781042762700b888b06c05eb2e5653a9aa7f7c3088341aca3",
+  "records_reviewed": 4,
+  "train_records": 3,
+  "loss_eval_records": 1,
+  "reserved_family": "nicotine-announcer-queued-send-authority-v1",
+  "manual_content_review": {
+    "scope": "Read all four user task descriptions and the actual API code/test patch actions. Scan the complete records, including tool replies and advertised schemas, for the reserved module, live-setting label and selected callback/checker markers.",
+    "API_training_family": "Old download batches can follow another transfer after a peer/filename key is reused with a different destination folder. The actual patch validates folder_path against the batch destination; the regression creates two distinct batches and checks their status ownership. The other API components create its issue and publish that reviewed patch.",
+    "loss_eval_family": "Prepare a personal fork for later Auto Buddy work; no callback repair is demonstrated. This is a narrow forge component, not a broad held-out coding suite.",
+    "reserved_native_family": "Queued timer/main-thread callbacks must consume per-send authority and obey the live sending switch. Scheduler replay, cancellation and queued-send behavior are separate operational tasks from transfer-row destination identity.",
+    "shared_general_principles": "Ownership and repeated-action prevention are general software concepts shared by many tasks. Their presence alone does not mean that a reserved task or its answer was included.",
+    "finding": "No reserved Announcer task, callback solution, reference patch or checker content was found in these four seed components."
+  },
+  "marker_scan": {
+    "selected_marker_count": 9,
+    "complete_record_scan": true,
+    "rows": [
+      {
+        "record_id": "api-upstream-issue-curated-20261128",
+        "task_group": "nicotine-api-transfer-ownership-development",
+        "reserved_content_marker_hits": 0
+      },
+      {
+        "record_id": "autobuddy-personal-fork-curated-20261128",
+        "task_group": "nicotine-autobuddy-idempotency-settings-development",
+        "reserved_content_marker_hits": 0
+      },
+      {
+        "record_id": "api-local-code-and-tests-curated-20261128",
+        "task_group": "nicotine-api-transfer-ownership-development",
+        "reserved_content_marker_hits": 0
+      },
+      {
+        "record_id": "api-branch-commit-pr-curated-20261128",
+        "task_group": "nicotine-api-transfer-ownership-development",
+        "reserved_content_marker_hits": 0
+      }
+    ],
+    "limitation": "Renamed or paraphrased task/solution leakage can evade marker scans. Future additions still require manual family review, including related behavior rather than record IDs alone."
+  },
+  "current_split": {
+    "train_groups": [
+      "nicotine-api-transfer-ownership-development"
+    ],
+    "loss_eval_groups": [
+      "nicotine-autobuddy-idempotency-settings-development"
+    ],
+    "reserved_family_in_either_split": false
+  },
+  "bundle_revalidation": {
+    "command": "uv run --frozen --no-sync hermes-train verify-bundle data/private/handoffs/curated-components-with-publication-20261128",
+    "passed": true,
+    "files_verified": 4,
+    "source_and_split_revalidated": true
+  },
+  "scope_limits": [
+    "No raw/private conversation or code is published by this report.",
+    "No data, approval, split or approved captured tool response was rewritten.",
+    "No pretrained model has been trained; hardware remains unqualified.",
+    "The native Announcer family is excluded from SFT and token-loss data, but comparison-driven model/profile selection does not make it an untouched final test set. Reserve new independent tasks for the final adaptation claim.",
+    "Four curated components remain seed data; this review establishes neither sufficient dataset breadth nor model improvement."
+  ]
+}

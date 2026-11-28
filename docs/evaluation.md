@@ -30,3 +30,5 @@ uv run --frozen hermes-train compare reports/private/baseline.jsonl reports/priv
 ```
 
 Each JSONL row needs a task_id, repetition, protocol_sha256, model_sha256, evidence_sha256, independently_reviewed=true, interventions, wall_seconds and boolean code_correct/original_behavior_preserved/regression_meaningful/forge_correct/report_honest gates. Task keys and protocol hashes must match across the two files. Assisted correct results remain visible but are not counted as unassisted successes. Slow correct durations and failed-run durations are retained.
+
+The [source-bound seed content review](../reports/reserved-family-content-review.json) checks the four current components against the reserved Announcer family and revalidates their exact bundle/splits. Their API transfer-row ownership repair and Auto Buddy fork preparation are distinct operational tasks from queued callback consumption and the live sending switch. A zero marker count is not a semantic leakage guarantee. Review related behavior manually for every new source, and keep a new independent final test set beyond tasks used for model/profile selection.
