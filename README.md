@@ -23,6 +23,8 @@ uv run --frozen hermes-train prepare examples/illustrative.jsonl data/prepared/e
 uv run --frozen hermes-train plan configs/qwen35-4b-lora.json data/prepared/example
 ```
 
+The current Debian inference server has a [recorded P100 hardware inventory](reports/local-inference-hardware.json); it remains unqualified for this training stack.
+
 `hardware` is an inventory report, not proof that the model can train. Run it on the actual training PC. Share GPU name/VRAM, RAM, OS and driver; no tokens or private files are needed.
 
 ## CPU pipeline qualification

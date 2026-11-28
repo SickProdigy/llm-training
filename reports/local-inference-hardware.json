@@ -1,0 +1,17 @@
+{
+  "observed_epoch": 1795825815.200841,
+  "date": "2026-11-28",
+  "location": "Current Debian inference server; read-only query through existing isolated evaluation backend",
+  "GPU": {
+    "name": "Tesla P100-PCIE-16GB",
+    "vram_MiB": 16384,
+    "compute_capability": "6.0",
+    "driver": "535.261.03"
+  },
+  "system_RAM_GiB": 62.48,
+  "OS": "Linux",
+  "inference_qualified": true,
+  "training_hardware_qualified": false,
+  "training_framework_or_GPU_kernel_probe_performed": false,
+  "note": "Inference inventory only. No training job, model weights download, framework/driver upgrade or production configuration change. The actual training PC still needs CUDA/dtype/loader/kernel and bounded optimizer qualification."
+}
