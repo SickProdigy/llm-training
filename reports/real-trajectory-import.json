@@ -1,0 +1,20 @@
+{
+  "classification": "Real trajectory import qualification, not behavioral approval or model training",
+  "date": "2026-11-28",
+  "pending_real_candidates": 1,
+  "approved_real_records": 0,
+  "native_persistence_and_recorded_final_match": true,
+  "wire_request_reconstruction_hash_matches": true,
+  "candidate_sha256": "de618324fda2917fbd107bbb5032cd6c296ef014dfff4e9c24822afc2786475b",
+  "content_sha256": "d94b403df462b585ebcfb50e871c0501c978659f6ef78a5956eb4fa8d5a89489",
+  "removed_reasoning_fields": 143,
+  "tool_schemas": 32,
+  "messages": 161,
+  "pending_candidate_rejected_by_training_loader": true,
+  "private_capture_and_candidate_ignored_by_Git": true,
+  "limitations": [
+    "Full completeness and source/model terms require review.",
+    "Underlying patch has unresolved source-review concerns; successful documentation step does not approve its full history.",
+    "No held-out grader feedback was supplied to the actor."
+  ]
+}
