@@ -114,6 +114,8 @@ assert (output / "checkpoint-1/trainer_state.json").exists()
 assert (output / "adapter/adapter_model.safetensors").exists()
 second = run(config_path, prepared, output, resume=output / "checkpoint-1", allow_synthetic=True)
 assert second["global_step"] == 2
+assert first["processed_and_collated_source_correspondence_passed"] and second["processed_and_collated_source_correspondence_passed"]
+assert first["source_token_lengths"] == second["source_token_lengths"]
 report = {"passed": True, "random_tiny_model_only": True, "no_weights_downloaded": True,
           "architecture": args.architecture,
           "real_tokenizer": bool(args.tokenizer_path),
@@ -123,6 +125,8 @@ report = {"passed": True, "random_tiny_model_only": True, "no_weights_downloaded
           "max_length": args.max_length,
           "trainer_source_sha256": json.loads((output / "run-contract.json").read_text())["trainer_source_sha256"],
           "training_and_inference_rendering_equal": True if args.tokenizer_path else None,
+          "processed_and_collated_source_correspondence_passed": True,
+          "source_token_lengths": first["source_token_lengths"],
           "GPU_training_qualified": False, "real_Hermes_quality_tested": False,
           "optimizer_steps_initial": first["global_step"], "resumed_from_step": 1,
           "global_step_after_resume": second["global_step"],

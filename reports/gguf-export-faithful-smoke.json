@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "Tiny random Qwen3.5 hybrid, reviewed forge-component seed data and actual MiMo tokenizer; software qualification only",
+  "llama_cpp_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "CPU_binary_build_label": "b1-abca692 (shallow local source checkout; production backend unchanged)",
+  "trainer_source_sha256": "7f28952591acab3cf165fa1a5ca0f6aa84ce4f8cb2a5a7907b0bcaa1e0af0663",
+  "dependency_lock_sha256": "cbd8f27af29f1be3ef84a3e106eee593f15d09c5fb1d0b67b318c4ce45c52e45",
+  "optimizer_checkpoint_resume_passed": true,
+  "exact_source_processed_and_collated_tokens_labels_passed": true,
+  "adapter_merge_passed": true,
+  "conversion_outtype": "f16",
+  "conversion_no_mtp": true,
+  "quantization_requested": "Q6_K",
+  "tensor_types": {
+    "Q6_K": 14,
+    "F32": 11,
+    "Q8_0": 1
+  },
+  "tensor_count": 26,
+  "files": {
+    "model-f16.gguf": {
+      "bytes": 267139968,
+      "sha256": "070832e9c85fb78315585685c4bb048c1d39392cf31c6c0aa33d65d9feff3e09"
+    },
+    "model-Q6_K.gguf": {
+      "bytes": 116025440,
+      "sha256": "8b03dc44f89cae74e24f9558cf0204c58757acdadde8e64b6edfed33c7e45130"
+    }
+  },
+  "runtime": {
+    "CPU_only_build": true,
+    "GPU_layers": 0,
+    "chat_template_used_from_export": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "single_turn_prompt": "Hello",
+    "requested_generated_tokens": 1,
+    "exit_code": 0,
+    "elapsed_seconds": 1.5174554339901078,
+    "log_sha256": "6cea9c07fca269f61ebdca48ff2f866c4b10c4160b77f8b12ec5fb506732651c",
+    "loopback_only": true,
+    "memory_address_space_limit_bytes": 2147483648,
+    "no_persistent_service_created": true
+  },
+  "earlier_runtime_attempt": "CLI rejected server-only --host/--port flags before loading a model; failure receipt preserved separately. Correct CLI uses its own random loopback port.",
+  "real_GPU_training_qualified": false,
+  "real_agent_improvement_measured": false
+}

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "random_tiny_model_only": true,
+  "no_weights_downloaded": true,
+  "architecture": "qwen35",
+  "real_tokenizer": true,
+  "data_is_synthetic_fixture": false,
+  "data_source_sha256": "3903484e15f66afcf9425788cb451d7e0f442d92f82627fe91a4232b39b0fade",
+  "train_records": 1,
+  "eval_records": 1,
+  "max_length": 2048,
+  "trainer_source_sha256": "5cfc0988271137683f882bde4324493a420e6d78e5ab61711e3e7cf92e21bf7f",
+  "training_and_inference_rendering_equal": false,
+  "GPU_training_qualified": false,
+  "real_Hermes_quality_tested": false,
+  "optimizer_steps_initial": 2,
+  "resumed_from_step": 1,
+  "global_step_after_resume": 2,
+  "prompt_masking_guard_passed": true,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "qualification_scope": "Optimizer/save/resume mechanics passed, but raw structured Dataset conversion mutated tool JSON. Superseded by faithful-curated smoke for data correspondence.",
+  "original_raw_report_sha256": "9e5c7f0dbc45ea512889c8a5846ab420cdd8e4be83131eb932330b63e6b73acd",
+  "source_template_rendering_equal": true,
+  "processed_and_collated_source_correspondence_passed": false,
+  "real_model_training_occurred": false
+}

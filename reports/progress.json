@@ -1,7 +1,7 @@
 {
   "goal_status": "active",
   "date": "2026-11-28",
-  "data_and_evaluation_unit_checks_passed": 40,
+  "data_and_evaluation_unit_checks_passed": 44,
   "cpu_optimizer_checkpoint_resume_smokes_passed": [
     "tiny GPT-2",
     "tiny Qwen3.5 hybrid",
@@ -11,7 +11,7 @@
   "real_training_dataset_records_approved": 1,
   "real_GPU_training_qualified": false,
   "real_model_training_completed": false,
-  "GGUF_export_qualified": "Tiny synthetic pipeline only; corrected semantic mask, real tokenizer, merge/F16/Q6_K verified. No real useful trained checkpoint.",
+  "GGUF_export_qualified": "Current tiny random faithful-data pipeline: exact-base merge, F16 conversion, Q6_K quantization and actual CPU single-turn chat-template/runtime load passed; no real useful checkpoint.",
   "mimo_public_q6_download_SHA256_verified": true,
   "mimo_native_Hermes_coding_result": {
     "whole_workflow_pass": false,
@@ -23,7 +23,7 @@
     "evaluation_commit": "5411cd7",
     "scope": "One development workflow with three dependent tasks. Invented buddy API and mixed-case configured trigger defect; original services/profile/source/models and full Hermes-Codex state preserved."
   },
-  "next": "Matched dependency-available Vibe native trial running; continue independent correctness/data review and qualify actual training PC before training.",
+  "next": "Qualify and run registered nonthinking Vibe configuration after fresh wire/MCP/fixture and short tool-history admission. Current faithful tiny CPU software/export/runtime checks pass; actual training PC and useful coding corpus remain incomplete.",
   "mimo_public_q6_capacity": "98,304 context,33/33 GPU,8,350MiB peak; both short template-history probes and official-reference16k/60k/80k markers pass.",
   "training_mask_qualification": "Exact inference rendering and excluded role/reasoning tokens verified; older macro mask rejected before real training.",
   "vibe_native_local_workflow_result": {
@@ -79,7 +79,7 @@
     "older_API_candidate_tokens": 39622,
     "current_training_window": 4096,
     "real_tokenizer_oversized_rejection_passed": true,
-    "corrected_trainer_optimizer_resume_requalification": "Pending after live inference comparison; earlier smokes have prior trainer hash",
+    "corrected_trainer_optimizer_resume_requalification": "Passed, with source IDs/labels checked through numeric Dataset, trainer preparation and actual collator in fresh masked-Qwen and completion-GPT2 smokes.",
     "real_training_occurred_with_old_guard": false
   },
   "approved_real_records_fitting_current_training_window": 0,
@@ -93,5 +93,29 @@
     "training_started": false,
     "useful_coding_dataset_qualified": false,
     "local_coding_and_regression_component_included": true
+  },
+  "corrected_preprocessing_software_qualification": {
+    "masked_real_tokenizer_random_tiny_Qwen35_optimizer_resume": true,
+    "completion_random_tiny_GPT2_optimizer_resume": true,
+    "actual_processed_and_collated_tokens_labels_correspond_to_source": true,
+    "trainer_source_sha256": "7f28952591acab3cf165fa1a5ca0f6aa84ce4f8cb2a5a7907b0bcaa1e0af0663",
+    "unit_tests_passed": 44,
+    "scope": "Tiny random software checks only; no useful model or actual GPU training claim.",
+    "GGUF_runtime_export_report": "reports/gguf-export-faithful-smoke.json"
+  },
+  "vibe_dependency_available_workflow_result": {
+    "whole_workflow_pass": false,
+    "coding_minutes": 26.550637,
+    "requests_completed": 140,
+    "published_contribution": false,
+    "main_revision_unchanged": true,
+    "issues": 0,
+    "PRs": 0,
+    "case_matching_failed": true,
+    "live_preferences_failed": true,
+    "final_project_collection_error": true,
+    "supplemental_remove_readd_passed": true,
+    "preservation_cleanup_passed": true,
+    "evaluation_commit": "bb851f9"
   }
 }

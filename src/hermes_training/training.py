@@ -84,17 +84,51 @@ def assistant_turns(rows):
     return turns
 
 
-def check_training_length(tokenizer, messages, tools, maximum):
-    """Count token IDs, including tool schemas; never count BatchEncoding keys."""
-    encoded = tokenizer.apply_chat_template(messages, tools=tools, tokenize=True,
-                                            add_generation_prompt=False,
-                                            return_dict=True, truncation=False)
+def _checked_ids(encoded, maximum):
     ids = encoded.get("input_ids") if isinstance(encoded, Mapping) else None
     if not isinstance(ids, list) or not ids or any(type(token) is not int for token in ids):
         raise DataError("Expected one untruncated text conversation as flat input_ids")
     if len(ids) > maximum:
         raise DataError("Conversation exceeds training context; curate shorter complete tasks or choose a larger context")
-    return len(ids)
+    return ids
+
+
+def check_training_length(tokenizer, messages, tools, maximum):
+    """Count token IDs, including tool schemas; never count BatchEncoding keys."""
+    encoded = tokenizer.apply_chat_template(messages, tools=tools, tokenize=True,
+                                            add_generation_prompt=False,
+                                            return_dict=True, truncation=False)
+    return len(_checked_ids(encoded, maximum))
+
+
+def encode_training_example(tokenizer, turn, maximum, *, masked):
+    """Tokenize original JSON before Arrow can unify arbitrary tool/argument keys."""
+    messages = turn["messages"] if masked else turn["prompt"] + turn["completion"]
+    encoded = tokenizer.apply_chat_template(
+        messages, tools=turn["tools"], tokenize=True, add_generation_prompt=False,
+        return_dict=True, truncation=False, return_assistant_tokens_mask=masked)
+    ids = _checked_ids(encoded, maximum)
+    if masked:
+        mask = encoded.get("assistant_masks")
+        if (not isinstance(mask, list) or len(mask) != len(ids)
+                or any(type(v) is not int or v not in (0, 1) for v in mask)
+                or not 0 < sum(mask) < len(mask)):
+            raise DataError("Expected aligned assistant-only targets and masked prompt tokens")
+    else:
+        prompt = tokenizer.apply_chat_template(
+            turn["prompt"], tools=turn["tools"], tokenize=True, add_generation_prompt=True,
+            return_dict=True, truncation=False)
+        prefix = _checked_ids(prompt, maximum)
+        boundary = 0
+        for before, after in zip(prefix, ids):
+            if before != after:
+                break
+            boundary += 1
+        if not 0 < boundary < len(ids):
+            raise DataError("Cannot establish prompt/completion token boundary")
+        mask = [0] * boundary + [1] * (len(ids) - boundary)
+    return {"input_ids": ids, "attention_mask": [1] * len(ids),
+            "labels": [token if keep else -100 for token, keep in zip(ids, mask)]}
 
 
 def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
@@ -148,16 +182,16 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
         tokenizer.chat_template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_text()
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    datasets = {}
+    datasets, expected_tokens = {}, {}
     for split in ("train", "eval"):
         rows = [json.loads(line) for line in (Path(data_path) / f"{split}.jsonl").read_text().splitlines() if line.strip()]
         masked = c.get("loss_mode") == "assistant_mask"
         turns = rows if masked else assistant_turns(rows)
-        # Never silently truncate away the tool result or target completion.
-        for turn in turns:
-            messages = turn["messages"] if masked else turn["prompt"] + turn["completion"]
-            check_training_length(tokenizer, messages, turn["tools"], c["max_length"])
-        datasets[split] = Dataset.from_list(turns)
+        # Raw arbitrary JSON structs are not stable through Arrow: missing
+        # argument/schema keys can become null. Only numeric vectors enter it.
+        expected_tokens[split] = [encode_training_example(tokenizer, turn, c["max_length"], masked=masked)
+                                  for turn in turns]
+        datasets[split] = Dataset.from_list(expected_tokens[split])
     # Reject oversized data before downloading/loading model weights.
     loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
     model = loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype,
@@ -172,23 +206,41 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
                      learning_rate=c.get("learning_rate", 0.0001), seed=c["seed"], data_seed=c["seed"],
                      bf16=c["dtype"] == "bf16", fp16=c["dtype"] == "fp16", use_cpu=cpu,
                      gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
-                     packing=False, completion_only_loss=None if masked else True,
-                     assistant_only_loss=masked, save_strategy="steps",
+                     # Labels already encode the exact selected completion or
+                     # assistant mask; prevent the trainer from rebuilding them.
+                     packing=False, completion_only_loss=False,
+                     assistant_only_loss=False, save_strategy="steps",
                      save_steps=c.get("save_steps", 10), save_total_limit=2, save_only_model=False,
                      eval_strategy="steps", eval_steps=c.get("save_steps", 10), logging_steps=1,
                      report_to="none", dataloader_num_workers=0, optim="adamw_torch")
     trainer = SFTTrainer(model=model, args=args, train_dataset=datasets["train"],
                          eval_dataset=datasets["eval"], processing_class=tokenizer, peft_config=lora)
+    for split, actual in (("train", trainer.train_dataset), ("eval", trainer.eval_dataset)):
+        if len(actual) != len(expected_tokens[split]):
+            raise DataError("Trainer changed the number of reviewed tokenized examples")
+        for expected, processed in zip(expected_tokens[split], actual):
+            if any(processed.get(k) != expected[k] for k in ("input_ids", "labels")):
+                raise DataError("Trainer changed source token IDs or supervised labels")
     # Inspect the actual collated data before the first optimizer step.
     batch = next(iter(trainer.get_train_dataloader()))
     if "labels" not in batch or not (batch["labels"] == -100).any() or not (batch["labels"] != -100).any():
         raise DataError("Prompt masking or supervised completion labels are missing")
+    if "attention_mask" not in batch:
+        raise DataError("Unpacked text batches must retain their attention masks")
+    allowed = {(tuple(r["input_ids"]), tuple(r["labels"])) for r in expected_tokens["train"]}
+    for ids, labels, attention in zip(batch["input_ids"].tolist(), batch["labels"].tolist(), batch["attention_mask"].tolist()):
+        active = (tuple(v for v, keep in zip(ids, attention) if keep),
+                  tuple(v for v, keep in zip(labels, attention) if keep))
+        if active not in allowed:
+            raise DataError("Collated training batch differs from reviewed source tokens/labels")
     trainer.train(resume_from_checkpoint=str(resume) if resume else None)
     trainer.save_model(str(output / "adapter"))
     tokenizer.save_pretrained(output / "adapter")
     metrics = trainer.evaluate()
     report = {"completed": True, "metrics": metrics, "global_step": trainer.state.global_step,
               "synthetic_pipeline_smoke": manifest["synthetic_only_smoke"],
+              "processed_and_collated_source_correspondence_passed": True,
+              "source_token_lengths": {k: [len(r["input_ids"]) for r in rows] for k, rows in expected_tokens.items()},
               "real_Hermes_improvement_tested": False, "hardware": hardware()}
     (output / "training-result.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

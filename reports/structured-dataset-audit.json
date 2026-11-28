@@ -1,0 +1,35 @@
+{
+  "classification": "Actual HF Dataset structured roundtrip audit before preprocessing fix",
+  "raw_source_tokens": 1269,
+  "structured_arrow_roundtrip_tokens": 1314,
+  "tools_unchanged": false,
+  "tool_argument_changes": [
+    {
+      "tool": "gitea_identity",
+      "before_argument_keys": [],
+      "after_argument_keys": [
+        "body",
+        "title",
+        "upstream_owner",
+        "upstream_repo"
+      ]
+    }
+  ],
+  "cause": "Arrow unifies nested struct keys across tool definitions and calls, inserting missing keys as null. Raw nested messages/tools must not be used as the tokenization source after this conversion.",
+  "model_training_scope": "Earlier tiny random CPU smoke only; no useful real model training occurred.",
+  "fix": {
+    "tokenize_original_JSON_before_Dataset": true,
+    "only_numeric_vectors_enter_Dataset": true,
+    "processed_and_collated_ids_labels_correspondence": true,
+    "actual_source_token_lengths": {
+      "train": [
+        1269
+      ],
+      "eval": [
+        860
+      ]
+    },
+    "optimizer_resume_passed": true,
+    "trainer_source_sha256": "7f28952591acab3cf165fa1a5ca0f6aa84ce4f8cb2a5a7907b0bcaa1e0af0663"
+  }
+}

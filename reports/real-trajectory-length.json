@@ -21,7 +21,7 @@
   "model_weights_loaded": false,
   "trainer_source_sha256": "5cfc0988271137683f882bde4324493a420e6d78e5ab61711e3e7cf92e21bf7f",
   "previous_guard_bug": "len(BatchEncoding) counted dictionary keys, not input_ids; corrected before any real model training.",
-  "CPU_optimizer_requalification_after_trainer_change": "Pending until live GPU inference comparison completes; earlier tiny smokes remain evidence for their recorded trainer hash.",
+  "CPU_optimizer_requalification_after_trainer_change": "Passed with exact source-token/label correspondence in tiny Qwen and completion-mode GPT-2 smokes; real GPU training remains unqualified.",
   "approved_records_fitting_current_training_window": 0,
   "older_pending_API_candidate_tokens": 39622,
   "older_API_candidate_review_status": "Source approved after independent initial-turn review; not training-ready at current length"
