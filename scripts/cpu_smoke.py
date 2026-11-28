@@ -27,10 +27,19 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--architecture", choices=["gpt2", "qwen35"], default="gpt2")
 parser.add_argument("--tag", default="")
 parser.add_argument("--tokenizer-path", help="Optional already-downloaded pinned real tokenizer for conversion qualification")
+parser.add_argument("--data", help="Optional reviewed source JSONL; remains a random-model software smoke")
+parser.add_argument("--holdout", action="append", help="Original task family held out from custom smoke data")
+parser.add_argument("--max-length", type=int, default=1024)
 args = parser.parse_args()
 if args.tag and not re.fullmatch(r"[a-z0-9-]+", args.tag):
     parser.error("tag must contain lowercase letters, digits or hyphens")
+if bool(args.data) != bool(args.holdout):
+    parser.error("custom --data and --holdout must be supplied together")
+if not 1 <= args.max_length <= 4096:
+    parser.error("CPU smoke max-length must be between1 and4096")
 root = Path(__file__).resolve().parents[1]
+source = Path(args.data).resolve() if args.data else root / "examples/illustrative.jsonl"
+holdouts = args.holdout or ["example-heldout"]
 suffix = "" if args.architecture == "gpt2" else "-qwen35"
 if args.tag:
     suffix += "-" + args.tag
@@ -53,7 +62,7 @@ if args.tokenizer_path:
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
 if args.architecture == "gpt2":
-    model = GPT2LMHeadModel(GPT2Config(vocab_size=len(tokenizer), n_positions=1024, n_embd=32,
+    model = GPT2LMHeadModel(GPT2Config(vocab_size=len(tokenizer), n_positions=args.max_length, n_embd=32,
                                      n_layer=1, n_head=2, eos_token_id=tokenizer.eos_token_id,
                                      bos_token_id=None, pad_token_id=tokenizer.pad_token_id))
 else:
@@ -63,7 +72,7 @@ else:
     model = Qwen3_5ForConditionalGeneration(Qwen3_5Config(
         text_config={"vocab_size": len(tokenizer), "hidden_size": hidden, "intermediate_size": 2*hidden,
                      "num_hidden_layers": 2, "num_attention_heads": 2, "num_key_value_heads": 1,
-                     "head_dim": head_dim, "max_position_embeddings": 2048,
+                     "head_dim": head_dim, "max_position_embeddings": max(2048, args.max_length),
                      "layer_types": ["linear_attention", "full_attention"],
                      "linear_key_head_dim": 8, "linear_value_head_dim": 8,
                      "linear_num_key_heads": 2, "linear_num_value_heads": 4,
@@ -78,7 +87,7 @@ tokenizer.save_pretrained(model_root)
 files = {str(p.relative_to(model_root)): hashlib.sha256(p.read_bytes()).hexdigest()
          for p in sorted(model_root.rglob("*")) if p.is_file()}
 c = {"model_id": str(model_root), "revision": "0"*40, "local_source_sha256": digest(files),
-     "loader": "causal", "dtype": "fp32", "cpu_smoke": True, "max_length": 1024,
+     "loader": "causal", "dtype": "fp32", "cpu_smoke": True, "max_length": args.max_length,
      "max_steps": 2, "rank": 2, "seed": 3407, "minimum_free_GiB": 100,
      "save_steps": 1, "gradient_accumulation_steps": 1, "target_modules": ["c_attn"]}
 if args.architecture == "qwen35":
@@ -88,14 +97,16 @@ if args.tokenizer_path:
     c.update(chat_template_file="templates/mimo-assistant-loss.jinja",
              chat_template_sha256=hashlib.sha256(selected.read_bytes()).hexdigest(), loss_mode="assistant_mask")
     reference = (root / "templates/mimo-llama-reference.jinja").read_text()
-    for line in (root / "examples/illustrative.jsonl").read_text().splitlines():
+    for line in source.read_text().splitlines():
+        if not line.strip():
+            continue
         row = json.loads(line)
         kwargs = {"conversation": row["messages"], "tools": row["tools"], "tokenize": False}
         assert tokenizer.apply_chat_template(chat_template=reference, **kwargs) == tokenizer.apply_chat_template(chat_template=selected.read_text(), **kwargs)
 config_path = work / "config.json"
 config_path.write_text(json.dumps(c, indent=2) + "\n")
 prepared = work / "prepared"
-prepare(root / "examples/illustrative.jsonl", prepared, ["example-heldout"], allow_synthetic=True)
+manifest = prepare(source, prepared, holdouts, allow_synthetic=True)
 output = work / "run"
 first = run(config_path, prepared, output, allow_synthetic=True)
 assert first["global_step"] == 2
@@ -106,6 +117,11 @@ assert second["global_step"] == 2
 report = {"passed": True, "random_tiny_model_only": True, "no_weights_downloaded": True,
           "architecture": args.architecture,
           "real_tokenizer": bool(args.tokenizer_path),
+          "data_is_synthetic_fixture": manifest["synthetic_only_smoke"],
+          "data_source_sha256": manifest["source_sha256"],
+          "train_records": len(manifest["train_ids"]), "eval_records": len(manifest["eval_ids"]),
+          "max_length": args.max_length,
+          "trainer_source_sha256": json.loads((output / "run-contract.json").read_text())["trainer_source_sha256"],
           "training_and_inference_rendering_equal": True if args.tokenizer_path else None,
           "GPU_training_qualified": False, "real_Hermes_quality_tested": False,
           "optimizer_steps_initial": first["global_step"], "resumed_from_step": 1,

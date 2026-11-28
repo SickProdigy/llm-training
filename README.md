@@ -39,6 +39,8 @@ uv run --frozen --extra cpu-smoke python scripts/cpu_smoke.py --architecture qwe
 
 The script creates a tiny random checkpoint locally, performs real optimizer updates, saves adapters/checkpoints and resumes from step 1 to step 2. No pretrained weights or GPU are used. A repeated tag is rejected to preserve evidence. Sanitized receipts are under `reports/`; they establish software mechanics, not model quality.
 
+The smoke also accepts a reviewed `--data` JSONL with an explicit `--holdout` task family and `--max-length` up to4,096. `--tokenizer-path` selects an already-downloaded tokenizer; the same exact-rendering/masked-loss checks apply to the selected rows. Reports distinguish synthetic fixtures from reviewed input while still labeling the model as tiny and random. The corrected runner's smoke against the two curated forge examples is prepared but has not run yet; it waits until the active native inference comparison completes.
+
 ## Collect real data first
 
 Keep raw logs under ignored `data/private/`; do not commit conversations containing credentials, personal data or private source. Curate visible assistant actions, exact advertised tool schemas, tool replies and final responses. Do not extract hidden reasoning or promote a failed trace because it ends with a confident answer.
