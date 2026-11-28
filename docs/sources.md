@@ -10,3 +10,9 @@
 
 Package versions and transitive wheels are pinned in `uv.lock`. Resolution proves dependency compatibility according to package metadata; it does not prove CUDA/kernel compatibility or model quality.
 - [uv PyTorch integration](https://docs.astral.sh/uv/guides/integration/pytorch/): distinct CPU/CUDA indexes and mutually exclusive extras. The selected 2.15.0 CUDA artifact is in the cu132 index; CPU and GPU variants are separate lock entries.
+
+
+Hardware compatibility rechecked November28,2026:
+
+- [NVIDIA CUDA13.2 release notes](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-toolkit-release-notes/index.html#deprecated-architectures): CUDA13removes Pascal offline-compilation/library support;13.2does not target the P100 architecture.
+- [NVIDIA minor-version compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html): CUDA13.xrequires the580driver series or newer for ordinary minor compatibility. The observed535driver does not satisfy it. A forward-compatibility package is not part of this qualified setup. These findings concern the declared cu132 training extra, not the separate existing CUDA12 inference image.

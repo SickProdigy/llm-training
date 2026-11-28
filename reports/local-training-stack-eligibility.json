@@ -1,0 +1,33 @@
+{
+  "observed_epoch": 1795905997.290676,
+  "scope": "Live read-only GPU inventory plus pinned dependency configuration and primary compatibility documentation; no training execution",
+  "GPU": {
+    "name": "Tesla P100-PCIE-16GB",
+    "vram_MiB": 16384,
+    "compute_capability": "6.0",
+    "driver": "535.261.03"
+  },
+  "observation_source": "nvidia-smi through the existing isolated MiMo test backend; no new GPU container",
+  "declared_train_cuda_index": "https://download.pytorch.org/whl/cu132",
+  "pyproject_sha256": "7fbc7ff55c927e6812860c0dfe4cfda42d11c7c9c5a615f87a87ebd6cb918a80",
+  "dependency_lock_sha256": "cbd8f27af29f1be3ef84a3e106eee593f15d09c5fb1d0b67b318c4ce45c52e45",
+  "standard_pinned_training_stack_eligible": false,
+  "qualification_outcome": "Rejected by documented architecture and driver prerequisites, before CUDA training/kernel/loader/optimizer execution",
+  "training_hardware_qualified": false,
+  "GPU_training_or_kernel_probe_performed": false,
+  "weights_downloaded_for_this_check": false,
+  "production_changes": false,
+  "findings": [
+    {
+      "fact": "NVIDIA CUDA13.x minor compatibility requires driver series580 or newer; observed535 does not satisfy it",
+      "source": "https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html",
+      "scope": "Normal minor-version compatibility; no forward-compatibility package is proposed or qualified"
+    },
+    {
+      "fact": "CUDA13 removes Pascal offline compilation/library support; P100 is the observed Pascal compute6.0 device",
+      "source": "https://docs.nvidia.com/cuda/archive/13.2.0/cuda-toolkit-release-notes/index.html#deprecated-architectures",
+      "scope": "The selected CUDA13.2 training path, independent of current llama.cpp CUDA12 inference"
+    }
+  ],
+  "next": "Inventory the actual friend/workstation PC, then verify its selected wheel architectures, CUDA initialization, dtype, kernels and bounded real loader/optimizer/save/resume fit before a useful pilot. A P100 training path requires a separately pinned Pascal-compatible stack and separate qualification."
+}

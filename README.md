@@ -26,7 +26,7 @@ uv run --frozen hermes-train prepare examples/illustrative.jsonl data/prepared/e
 uv run --frozen hermes-train plan configs/qwen35-4b-lora.json data/prepared/example
 ```
 
-The current Debian inference server has a [recorded P100 hardware inventory](reports/local-inference-hardware.json); it remains unqualified for this training stack.
+The current Debian inference server has a [recorded P100 hardware inventory](reports/local-inference-hardware.json). A [fresh documented compatibility check](reports/local-training-stack-eligibility.json) rejects it for the pinned cu132 training stack before any training: the observed driver is535.261.03 and Pascal support was removed from CUDA13. The production CUDA12 inference path remains separate. Inventory and qualify the actual training PC; a P100 training attempt requires a separately pinned compatible stack.
 
 `hardware` is an inventory report, not proof that the model can train. Run it on the actual training PC. Share GPU name/VRAM, RAM, OS and driver; no tokens or private files are needed.
 
