@@ -26,3 +26,11 @@ Before approval, independently inspect:
 A failed workflow remains unapproved. A later assisted correction must be labeled as assisted development data and independently rechecked; it does not change the earlier autonomous score. Do not approve a whole history merely because its final documentation turn succeeded while the underlying patch remains wrong.
 
 Approved records require a named reviewer, passing independent checks with evidence SHA-256 values, and `review.content_sha256` equal to `hermes_training.data.digest(payload(record))`. The normal `validate`/`prepare` commands reject pending candidates. Store raw captures, candidates and review evidence in ignored private directories; only sanitized aggregate reports belong in Git. Review records separately before using `prepare` to split whole task families.
+
+## Token admission is a separate gate
+
+Structural validity does not mean a conversation fits training. The actual pinned MiMo tokenizer measures60,486 tokens for the imported documentation-stage history after removing hidden reasoning. Its first two messages plus32 tool schemas already consume13,131 tokens. The older API coding candidate consumes39,622 tokens. All exceed the proposed4,096-token starting training window. See the [length audit](../reports/real-trajectory-length.json).
+
+The corrected runner explicitly counts flat `input_ids` with truncation disabled, including actual tool definitions, and rejects oversized examples before loading model weights. An earlier guard incorrectly counted the two fields of the returned `BatchEncoding`; no real model training occurred with that guard. Tiny optimizer smokes remain scoped to their recorded trainer hashes; the changed runner needs a new optimizer/resume qualification after the active inference comparison.
+
+Collect short, complete task-focused demonstrations with a faithfully recorded necessary tool set and enough real input/result context. If a different tool set or context is used, label that configuration rather than presenting it as the unchanged32-tool Hermes workflow. Alternatively, qualify a longer training window on the actual training GPU, accounting for activation/attention memory as well as weights. Do not cut away requirements, tool results or final answers to make a record fit. A98k inference allocation does not establish98k training fit.

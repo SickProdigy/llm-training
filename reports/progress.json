@@ -1,7 +1,7 @@
 {
   "goal_status": "active",
   "date": "2026-11-28",
-  "data_and_evaluation_unit_checks_passed": 36,
+  "data_and_evaluation_unit_checks_passed": 39,
   "cpu_optimizer_checkpoint_resume_smokes_passed": [
     "tiny GPT-2",
     "tiny Qwen3.5 hybrid",
@@ -70,5 +70,15 @@
     "training_positive_eligible": false,
     "preservation_and_cleanup_passed": true,
     "evaluation_commit": "0a34890"
+  },
+  "real_trajectory_length_admission": {
+    "report": "reports/real-trajectory-length.json",
+    "full_mimo_tokens": 60486,
+    "initial_mimo_prompt_and_tools_tokens": 13131,
+    "older_API_candidate_tokens": 39622,
+    "current_training_window": 4096,
+    "real_tokenizer_oversized_rejection_passed": true,
+    "corrected_trainer_optimizer_resume_requalification": "Pending after live inference comparison; earlier smokes have prior trainer hash",
+    "real_training_occurred_with_old_guard": false
   }
 }

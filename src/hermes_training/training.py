@@ -9,6 +9,7 @@ import platform
 import re
 import shutil
 import subprocess
+from collections.abc import Mapping
 from pathlib import Path
 
 from .data import DataError, canonical, digest, verify_prepared
@@ -83,6 +84,19 @@ def assistant_turns(rows):
     return turns
 
 
+def check_training_length(tokenizer, messages, tools, maximum):
+    """Count token IDs, including tool schemas; never count BatchEncoding keys."""
+    encoded = tokenizer.apply_chat_template(messages, tools=tools, tokenize=True,
+                                            add_generation_prompt=False,
+                                            return_dict=True, truncation=False)
+    ids = encoded.get("input_ids") if isinstance(encoded, Mapping) else None
+    if not isinstance(ids, list) or not ids or any(type(token) is not int for token in ids):
+        raise DataError("Expected one untruncated text conversation as flat input_ids")
+    if len(ids) > maximum:
+        raise DataError("Conversation exceeds training context; curate shorter complete tasks or choose a larger context")
+    return len(ids)
+
+
 def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     c = config(config_path)
     manifest = verify_prepared(data_path)
@@ -134,10 +148,6 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
         tokenizer.chat_template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_text()
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
-    model = loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype,
-                                   attn_implementation="eager", trust_remote_code=False)
-    model.config.use_cache = False
     datasets = {}
     for split in ("train", "eval"):
         rows = [json.loads(line) for line in (Path(data_path) / f"{split}.jsonl").read_text().splitlines() if line.strip()]
@@ -146,10 +156,13 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
         # Never silently truncate away the tool result or target completion.
         for turn in turns:
             messages = turn["messages"] if masked else turn["prompt"] + turn["completion"]
-            tokens = tokenizer.apply_chat_template(messages, tools=turn["tools"], tokenize=True)
-            if len(tokens) > c["max_length"]:
-                raise DataError("Conversation exceeds training context; curate shorter complete tasks or choose a larger context")
+            check_training_length(tokenizer, messages, turn["tools"], c["max_length"])
         datasets[split] = Dataset.from_list(turns)
+    # Reject oversized data before downloading/loading model weights.
+    loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
+    model = loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype,
+                                   attn_implementation="eager", trust_remote_code=False)
+    model.config.use_cache = False
     lora = LoraConfig(r=c["rank"], lora_alpha=2*c["rank"], lora_dropout=0.0,
                       target_modules=c.get("target_modules", ["q_proj", "k_proj", "v_proj", "o_proj"]),
                       exclude_modules=c.get("exclude_modules"), bias="none", task_type="CAUSAL_LM")

@@ -63,6 +63,8 @@ Use the [evaluation protocol](docs/evaluation.md) for real before/after comparis
 
 Use [trajectory import and review](docs/trajectory-review.md) to stage real recorded tool histories. Imported candidates remain unapproved and cannot enter training until independent behavioral and provenance review passes.
 
+The [actual-tokenizer audit](reports/real-trajectory-length.json) also finds that captured agent histories exceed the4,096-token starting training window; even one full native prompt/tool setup is about13k tokens. The runner now counts `input_ids` correctly and rejects oversized conversations before model-weight loading. Short complete demonstrations or a separately qualified longer training context are needed. Optimizer/resume smokes for this trainer change remain pending after the current inference comparison.
+
 ## Train on a qualified PC
 
 The first method is unquantized BF16 LoRA on an instruction checkpoint, with short complete tasks and a 4,096-token training window. That training window does not validate 98k inference behavior. Configurations pin original model revisions and start conservatively at rank 16, batch 1 and attention projection adapters. They are starting configurations, not measured fit or accuracy results.
