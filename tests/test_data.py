@@ -144,6 +144,23 @@ class DataTests(unittest.TestCase):
             with self.assertRaisesRegex(DataError, "changed"):
                 verify_prepared(output)
 
+    def test_reserved_behavioral_family_rejected_even_with_fresh_approval(self):
+        for group in ("nicotine-announcer-queued-send-authority-v1",
+                      "nicotine-announcer-queued-send-authority-v1/settings"):
+            row = self.record(); row["task_group"] = group
+            with self.subTest(group=group), self.assertRaisesRegex(DataError, "Reserved behavioral"):
+                validate(self.seal(row), allow_synthetic=True)
+
+    def test_prepared_reserved_family_rejected_in_both_splits(self):
+        for split in ("train_groups", "eval_groups"):
+            with self.subTest(split=split), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory)/"prepared"
+                manifest = prepare(EXAMPLES, output, ["example-heldout"], allow_synthetic=True)
+                manifest[split] = ["nicotine-announcer-queued-send-authority-v1"]
+                (output/"manifest.json").write_text(json.dumps(manifest))
+                with self.assertRaisesRegex(DataError, "Reserved behavioral"):
+                    verify_prepared(output)
+
     def test_output_cannot_be_overwritten(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(DataError, "overwrite"):

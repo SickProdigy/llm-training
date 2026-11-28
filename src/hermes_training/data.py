@@ -9,8 +9,23 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 
+# Behavioral benchmarks stay outside both SFT and loss-evaluation datasets.
+# Dependent followups must retain this family (or a slash-delimited child).
+RESERVED_BEHAVIORAL_FAMILIES = frozenset({
+    "nicotine-announcer-queued-send-authority-v1",
+})
+
+
 class DataError(ValueError):
     pass
+
+
+def reject_reserved_family(group):
+    if isinstance(group, str) and any(
+        group == family or group.startswith(family + "/")
+        for family in RESERVED_BEHAVIORAL_FAMILIES
+    ):
+        raise DataError("Reserved behavioral family cannot enter SFT or loss evaluation")
 
 
 def canonical(value):
@@ -45,6 +60,7 @@ def validate(record, *, allow_synthetic=False):
             raise DataError(f"Missing field: {key}")
     if any(not isinstance(record[k], str) or not record[k].strip() for k in ("id", "task_group")):
         raise DataError("id and task_group must be nonempty strings")
+    reject_reserved_family(record["task_group"])
     source = record["source"]
     if not isinstance(source, dict) or source.get("kind") not in ("reviewed_trajectory", "curated_demonstration", "synthetic_example"):
         raise DataError("Explicit source kind is required")
@@ -209,6 +225,9 @@ def verify_prepared(path):
     manifest = json.loads((path / "manifest.json").read_text())
     if manifest.get("format") != 1 or set(manifest.get("files", {})) != {"train.jsonl", "eval.jsonl"}:
         raise DataError("Unsupported prepared manifest")
+    for key in ("train_groups", "eval_groups"):
+        for group in manifest.get(key, []):
+            reject_reserved_family(group)
     for name, expected in manifest["files"].items():
         if (path / name).is_symlink() or hashlib.sha256((path / name).read_bytes()).hexdigest() != expected:
             raise DataError("Prepared data changed after validation")
