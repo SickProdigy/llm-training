@@ -2,7 +2,7 @@
 
 Specialize a capable instruction checkpoint for the owner's local coding and configured-Gitea workflow, then measure whether it improves real Hermes tasks. This project contains data checks, pinned training configurations, a resumable LoRA runner and export planning. No real model has been trained. Five reviewed coding/forge/diagnostic component seed examples are prepared privately; a broader coding dataset is still needed.
 
-The original three-component handoff and its byte-identical local relocation check are preserved. The four-component bundle is preserved. The current five-component bundle revalidates source approvals and exact splits; the suite now passes60 tests, including exclusion of the reserved behavioral family. No data is uploaded and no training starts. [Original handoff evidence](reports/data-handoff.json), [current publication component](reports/curated-publication-component.json).
+The original three-component handoff and its byte-identical local relocation check are preserved. The four-component bundle is preserved. The current five-component bundle revalidates source approvals and exact splits; the suite now passes64 tests, including exclusion of the reserved behavioral family. No data is uploaded and no training starts. [Original handoff evidence](reports/data-handoff.json), [current publication component](reports/curated-publication-component.json).
 
 ## Current status
 
@@ -79,6 +79,8 @@ Use [trajectory import and review](docs/trajectory-review.md) to stage real reco
 The [actual-tokenizer audit](reports/real-trajectory-length.json) also finds that captured agent histories exceed the4,096-token starting training window; even one full native prompt/tool setup is about13k tokens. The runner now counts `input_ids` correctly and rejects oversized conversations before model-weight loading. Short complete demonstrations or a separately qualified longer training context are needed. Optimizer/resume smokes for this trainer change now pass with exact processed/collated source checks.
 
 ## Train on a qualified PC
+
+Use `hermes-train qualification-plan CONFIG PREPARED OUTPUT` on the intended training PC to generate an explicit two-step/save/resume smoke configuration before a longer pilot. It writes a source/data-bound plan without importing training libraries, loading weights or claiming hardware qualification. [Commands and measurement requirements](docs/training-pc.md#generate-a-bounded-loadersaveresume-plan).
 
 The first method is unquantized BF16 LoRA on an instruction checkpoint, with short complete tasks and a 4,096-token training window. That training window does not validate 98k inference behavior. Configurations pin original model revisions and start conservatively at rank 16, batch 1 and attention projection adapters. They are starting configurations, not measured fit or accuracy results.
 

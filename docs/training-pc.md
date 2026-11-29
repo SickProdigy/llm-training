@@ -30,3 +30,22 @@ Before a useful training run, bind the exact model revision, dependency lock, to
 5. A clean terminal job and retained reproducible receipts. No OOM, failed kernel or estimate-only result is a qualification.
 
 The tiny device command establishes none of those full-model fit claims. Existing tiny random-model CPU/save/resume/GGUF smokes also establish software mechanics only. Compatible training hardware and the full-model bounded run are still pending. Do not start the actual pretrained pilot on the shared P100 while production inference is running, or present an unmeasured16GB/8GB GPU as fitting a specific pretrained training setup.
+
+## Generate a bounded loader/save/resume plan
+
+On the actual training PC, after the reviewed bundle verifies:
+
+```bash
+uv run --frozen hermes-train qualification-plan \
+  configs/qwen35-4b-lora.json \
+  data/private/handoffs/curated-components-with-recovery-20261129/prepared \
+  artifacts/qualification/qwen35-4b-001
+```
+
+This command only writes `bounded-config.json` and `plan.json`. It validates the prepared split, binds the source config/data hashes and preserves at least100GiB free plus small plan-write headroom. It refuses an existing output. It needs no training packages, CUDA or model download.
+
+The bounded config retains the original model revision, dtype, training context, adapter targets/rank, batch/accumulation and other settings. Only `max_steps=2` and `save_steps=1` differ. The plan contains explicit argv for the device prerequisite, initial two-step run and resume from its own `checkpoint-1`. It propagates synthetic-data opt-in only when the validated manifest is synthetic. The real trainer still enforces its higher configured cache/output admission reserves and exact resume binding. Generate a fresh plan on each machine; the argv uses that machine's absolute paths.
+
+Inspect the plan and execute its commands only on the intended idle training PC. Preserve the first invocation's logs and `training-result.json` before the resume invocation updates current outputs. Check the optimizer/checkpoint/adapter evidence and record GPU placement, GPU/host peaks, swap and disk reserve separately. This plan is not an automated hardware qualification or memory recorder. Two sampled optimizer steps do not prove worst-batch/full-window headroom; perform that separate measurement before a longer pilot. Neither generating the plan nor completing a tiny device check can set `training_hardware_qualified=true`.
+
+[Planner software evidence](../reports/qualification-plan-software.json):64tests pass and an actual CLI plan was generated/inspected without importing PyTorch, downloading weights or executing any planned command. This is deliberately separate from the existing tiny CPU optimizer/save/resume evidence and still does not qualify a training GPU.

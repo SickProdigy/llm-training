@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "epoch": 1795990166.5184639,
+  "classification": "Bounded qualification-plan software checked; no training/hardware qualification performed",
+  "source_sha256": {
+    "src/hermes_training/qualification.py": "95fef79324302823f0aabadcba94029ae6d58f00e61050464926f2d9a7871fa8",
+    "src/hermes_training/cli.py": "06bbf1aae05263cd332b9bbdddb726d4e1c102b699c4812ea981d47dc0ad0325",
+    "tests/test_qualification.py": "5047d2d5d5dd883d08ffba37f5eec0240965536f660382a8e7596243d45cf1d5"
+  },
+  "unit_tests_passed": 64,
+  "final_test_log_sha256": "62f1a38fa0c075930fb3971fb43157f9314dabb193be26a6f5d572ce82912886",
+  "actual_CLI_plan_generated": true,
+  "plan_sha256": "8ceb839938d6dc88fbc50c58d721bf6016e3d469d1af94dba0f0be3fb705fe29",
+  "changed_config_fields": [
+    "max_steps",
+    "save_steps"
+  ],
+  "source_config_sha256": "fb39a6fc76815b0ded05960020a77cf84386c7469e1776c8d4869606a7fe56f8",
+  "dataset_manifest_sha256": "37a3d2180f0f9af59eb6f96ad303d53848e01355007d2abc9559f405082eef0e",
+  "dependency_lock_sha256": "cbd8f27af29f1be3ef84a3e106eee593f15d09c5fb1d0b67b318c4ce45c52e45",
+  "planner_lazy_import_no_torch_verified": true,
+  "plan_only_files": [
+    "bounded-config.json",
+    "plan.json"
+  ],
+  "initial_two_optimizer_steps_planned": true,
+  "resume_from_own_checkpoint_one_planned": true,
+  "commands_executed": false,
+  "GPU_kernels_run": false,
+  "weights_downloaded": false,
+  "training_hardware_qualified": false,
+  "full_window_memory_headroom_tested": false,
+  "limits": "Explicit host-path plan only. Needs idle actual training PC, exact loader/optimizer/save/resume execution and independent GPU/host/disk measurements; not a model-quality result."
+}

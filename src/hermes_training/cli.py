@@ -8,6 +8,7 @@ from .bundles import bundle, verify_bundle
 from .curation import stage
 from .evaluation import compare
 from .device import check_device
+from .qualification import qualification_plan
 from .training import export_plan, hardware, merge, plan, run
 
 
@@ -17,6 +18,8 @@ def main():
     sub.add_parser("hardware")
     device = sub.add_parser("check-device", help="Tiny CUDA prerequisite on an idle training PC; not model-fit qualification")
     device.add_argument("--dtype", choices=["bf16", "fp16", "fp32"], default="bf16")
+    qualification = sub.add_parser("qualification-plan", help="Write a bounded model/save/resume plan; no execution")
+    qualification.add_argument("config"); qualification.add_argument("data"); qualification.add_argument("output")
     staging = sub.add_parser("stage-trajectory")
     staging.add_argument("request"); staging.add_argument("final"); staging.add_argument("output")
     staging.add_argument("--id", required=True); staging.add_argument("--task-group", required=True)
@@ -52,6 +55,8 @@ def main():
             result = hardware()
         elif args.command == "check-device":
             result = check_device(args.dtype)
+        elif args.command == "qualification-plan":
+            result = qualification_plan(args.config, args.data, args.output)
         elif args.command == "stage-trajectory":
             result = stage(args.request, args.final, args.output, record_id=args.id,
                            task_group=args.task_group, permission=args.permission)
