@@ -110,3 +110,43 @@ maximum absolute error 0.0. Private snapshots/checkpoints remain ignored.
 This proves software mechanics using real token IDs, not pretrained Qwen
 quality, full-model memory fit, CUDA kernels or an unseen behavioral result.
 The six-component corpus remains too narrow to establish useful specialization.
+
+
+### Actual Qwen tokenizer export qualification (2026-11-29)
+
+The tiny resumed adapter above was merged into its exact random FP32 base
+with PEFT safe merge, converted with pinned llama.cpp
+`abca6920035ed77c1d80eaf23d066e9d3a7c5b23` (`b12723`) using F16 and
+`--no-mtp`, then quantized with Q6_K. All 26 tensors were retained:
+14 Q6_K, 11 F32 and one Q8_0 fallback for a tiny tensor. This does not imply
+a full real model would have the same size or tensor mix. F16 and Q6 files
+are about 267 MB and 116 MB respectively, stored under the ignored smoke
+artifact directory, outside the owner's retained model directory.
+
+The GGUF's embedded template exactly matches the selected Qwen assistant-loss
+template; all six reviewed tool histories render identically to the original
+upstream template using the HF renderer. The CPU-only llama.cpp binary
+loaded the Q6 GGUF, rendered a single plain conversation and generated one
+token with zero GPU layers, a 2 GiB virtual-memory cap and a 60-second timeout.
+It exited cleanly. This is not native tool-call or behavioral evaluation.
+
+From the same repository environment, the export commands are:
+
+```sh
+.venv/bin/hermes-train merge WORK/run WORK/export/merged
+.venv/bin/python artifacts/llama.cpp-b12723/convert_hf_to_gguf.py \
+  WORK/export/merged --outfile WORK/export/model-f16.gguf --outtype f16 --no-mtp
+artifacts/llama.cpp-b12723/build/bin/llama-quantize \
+  WORK/export/model-f16.gguf WORK/export/model-Q6_K.gguf Q6_K 2
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python \
+  scripts/audit_qwen35_export.py WORK PATH_TO_APPROVED_JSONL
+```
+
+Replace WORK with a fresh completed tiny Qwen smoke directory. The audit
+checks the converter revision, CPU build flags, merge-receipt hashes, embedded
+template, source-conversation rendering and bounded runtime. It preserves
+its runtime log by refusing to overwrite it; use a fresh work directory for a
+new audit. The sanitized result is
+`reports/gguf-export-qwen35-real-tokenizer.json`; private checkpoints, weights
+and runtime logs remain ignored. No production service or default changed,
+and no pretrained-model/GPU qualification or agent improvement is claimed.

@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "Tiny random Qwen3.5 with actual pinned Qwen4B tokenizer; CPU artifact qualification only",
+  "llama_cpp_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "adapter_merge_passed": true,
+  "conversion_outtype": "f16",
+  "conversion_no_mtp": true,
+  "quantization_requested": "Q6_K",
+  "tensor_types": {
+    "Q6_K": 14,
+    "F32": 11,
+    "Q8_0": 1
+  },
+  "tensor_count": 26,
+  "gguf_template_bytes_equal_selected": true,
+  "tool_conversation_renderings_equal_upstream": true,
+  "reviewed_conversations_checked": 6,
+  "files": {
+    "model-f16.gguf": {
+      "bytes": 267143264,
+      "sha256": "f1cdf3bc4e4761bac8c7d368340013b8b595b7fb0b2b8f8e70092029935e859d"
+    },
+    "model-Q6_K.gguf": {
+      "bytes": 116028736,
+      "sha256": "888a2cfcc80e53eb74f124c3d839bdaffdc47c08c409fe322b84cec993e13619"
+    }
+  },
+  "runtime": {
+    "CPU_only_build": true,
+    "GPU_layers": 0,
+    "generated_tokens_requested": 1,
+    "exit_code": 0,
+    "elapsed_seconds": 1.7646701079793274,
+    "memory_address_space_limit_bytes": 2147483648,
+    "log_sha256": "39254b5abfa6ebf78a18384903fd38f595cced9108a34a43c7d24407d61c68c8",
+    "no_persistent_service_created": true
+  },
+  "pretrained_model_or_GPU_qualified": false,
+  "real_agent_quality_measured": false,
+  "limits": "Tool-history equality uses exported GGUF template with the HF renderer. CPU binary rendered a single plain conversation, not a tool-call benchmark. Tiny tensor fallback types are reported, not a full real-model quantization claim.",
+  "earlier_attempt": "Initial merge CLI name was misspelled and failed before model loading; corrected hermes-train command succeeded."
+}
