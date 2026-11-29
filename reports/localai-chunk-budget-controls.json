@@ -1,0 +1,49 @@
+{
+  "epoch": 1795990497.3025136,
+  "passed": true,
+  "classification": "Operator-only independent-family coding candidate controls; no actor/model or SFT approval",
+  "base_revision": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+  "development_family": "nicotine-localai-text-chunk-budget-development",
+  "bug": "Truncation marker appended after a full chunk exceeds configured character budget by one for unbroken text",
+  "baseline_module_sha256": "acb24ba92fe81da77c944420ce159c31f241d0894f6ebe23db8156957d4fcbe7",
+  "fixed_module_sha256": "e27234dff3eeb171f900a93f438dcca84ebba99a60de407f743447e9fb85f19c",
+  "changed_paths": [
+    "localai/__init__.py",
+    "tests/test_localai.py"
+  ],
+  "test_image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+  "results": {
+    "original-project": {
+      "exit_code": 0,
+      "log_sha256": "493df08195beabd067a1ed7ce9c7482c7102601a3dfdaec30df2f15e7cb219f5",
+      "summary": "83 passed, 2 subtests passed in 3.33s"
+    },
+    "authored-on-baseline": {
+      "exit_code": 1,
+      "log_sha256": "725a543b9baa13700c9873e5a1decc11590cd5fdbb60f781567548f54d047196",
+      "summary": "4 failed, 84 passed, 2 subtests passed in 3.30s"
+    },
+    "fixed-project": {
+      "exit_code": 0,
+      "log_sha256": "6be4340af9c2f898bbb8372c19b33c89d6f2dc00f428459933928a823bdab23d",
+      "summary": "84 passed, 6 subtests passed in 3.25s"
+    }
+  },
+  "baseline_failure_assertion_not_setup": true,
+  "operator_setup_failures_preserved": [
+    "Host full suite missing pytest; fixed-full-project.log retained",
+    "Original C11 control harness expected FAILED rather than pytest SUBFAILED after already validating return codes; original/negative completed once and their logs reused, no scored actor involved"
+  ],
+  "native_Hermes_trajectory_captured": false,
+  "training_record_approved": false,
+  "new_model_calls": 0,
+  "forge_mutations": 0,
+  "owner_checkout_changed": false,
+  "production_GPU_or_services_changed": false,
+  "all_exact_CPU_helpers_removed": true,
+  "limits": "Pure text helper plus project tests on established Python3.14 image; not native Nicotine integration, Gitea publication or model-quality evidence.",
+  "all40_pinned_baseline_blobs_verified": true,
+  "current_live_owner_checkout_bug_status_investigated": false,
+  "current_approved_training_components": 5,
+  "independent_family_candidate_only": true
+}
