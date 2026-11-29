@@ -1,0 +1,245 @@
+{
+  "classification": "Bounded public prefix structural audit, zero training admission",
+  "source": "nvidia/Nemotron-SWE-v1",
+  "revision": "0fe17a965b297a9c943a59050a14c42d5f0083ce",
+  "prefix_bytes": 2097152,
+  "prefix_sha256": "2ebe838af735bb844443170eac1043569b423c5362a73a7a186af7e5b489437f",
+  "complete_rows": 9,
+  "prefix_is_not_random_or_representative": true,
+  "full11GBfile_downloaded": false,
+  "publisher_card_license": "CC-BY-4.0 with stated subset licenses; preserve actual per-row license and attribution before use",
+  "top_level_fields": [
+    "dataset",
+    "license",
+    "messages",
+    "repo",
+    "tools",
+    "used_in",
+    "uuid"
+  ],
+  "function_call_counts": {
+    "think": 22,
+    "str_replace_editor": 215,
+    "execute_bash": 259,
+    "finish": 9
+  },
+  "source_rows": [
+    {
+      "uuid": "0f947bda-1297-d15d-28ba-9d3db236582a",
+      "repo": "pandas-dev/pandas",
+      "source_license_field": "BSD-3-Clause",
+      "calls": 91,
+      "think_calls": 3,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 90,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 183
+    },
+    {
+      "uuid": "b3e824fa-a0b3-3a16-a3a8-47c9d265c541",
+      "repo": "python-pillow/Pillow",
+      "source_license_field": "https://github.com/python-pillow/Pillow?tab=License-1-ov-file#readme",
+      "calls": 45,
+      "think_calls": 3,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 44,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 91
+    },
+    {
+      "uuid": "d9b25ae1-d81a-ca4d-903a-b0f01b0e1c2b",
+      "repo": "Pylons/pyramid",
+      "source_license_field": "https://github.com/Pylons/pyramid?tab=License-1-ov-file#readme",
+      "calls": 64,
+      "think_calls": 2,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 63,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 129
+    },
+    {
+      "uuid": "d9fdd883-8f0c-2cae-5549-2f43bb87c14c",
+      "repo": "pandas-dev/pandas",
+      "source_license_field": "BSD-3-Clause",
+      "calls": 60,
+      "think_calls": 3,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 59,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 121
+    },
+    {
+      "uuid": "92c4b756-47ba-4c33-44f3-b02ab50bd3d1",
+      "repo": "python-pillow/Pillow",
+      "source_license_field": "https://github.com/python-pillow/Pillow?tab=License-1-ov-file#readme",
+      "calls": 57,
+      "think_calls": 2,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 56,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 115
+    },
+    {
+      "uuid": "92494515-53ba-fb05-0342-7440083665a0",
+      "repo": "numpy/numpy",
+      "source_license_field": "https://github.com/numpy/numpy?tab=License-1-ov-file#readme",
+      "calls": 33,
+      "think_calls": 2,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 32,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 67
+    },
+    {
+      "uuid": "65b080fb-783f-0f67-3113-c715a56b9726",
+      "repo": "pandas-dev/pandas",
+      "source_license_field": "BSD-3-Clause",
+      "calls": 53,
+      "think_calls": 2,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 52,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 107
+    },
+    {
+      "uuid": "77ac714d-37b0-906f-b25a-cc52ebf73052",
+      "repo": "numpy/numpy",
+      "source_license_field": "https://github.com/numpy/numpy?tab=License-1-ov-file#readme",
+      "calls": 54,
+      "think_calls": 3,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 53,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 109
+    },
+    {
+      "uuid": "ec88aad0-8357-a7dd-c173-6eca2653c664",
+      "repo": "pandas-dev/pandas",
+      "source_license_field": "BSD-3-Clause",
+      "calls": 48,
+      "think_calls": 2,
+      "call_pair_or_schema_errors_after_explicit_id_alias": {},
+      "source_result_id_aliases_required": 47,
+      "unreturned_terminal_finish_calls": 1,
+      "top_level_has_success_receipt": false,
+      "message_count": 97
+    }
+  ],
+  "actual_tokenizer_lengths": {
+    "mimo": {
+      "raw_source_values": [
+        64916,
+        39996,
+        60860,
+        41250,
+        52420,
+        35985,
+        42283,
+        38917,
+        29208
+      ],
+      "raw_source_template_errors": [],
+      "JSON_decoded_argument_preview_only": [
+        64916,
+        39996,
+        60860,
+        41250,
+        52420,
+        35985,
+        42283,
+        38917,
+        29208
+      ],
+      "decoded_within4096": 0,
+      "decoded_within32768": 1
+    },
+    "qwen35": {
+      "raw_source_values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_source_template_errors": [
+        {
+          "uuid": "0f947bda-1297-d15d-28ba-9d3db236582a",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "b3e824fa-a0b3-3a16-a3a8-47c9d265c541",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "d9b25ae1-d81a-ca4d-903a-b0f01b0e1c2b",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "d9fdd883-8f0c-2cae-5549-2f43bb87c14c",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "92c4b756-47ba-4c33-44f3-b02ab50bd3d1",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "92494515-53ba-fb05-0342-7440083665a0",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "65b080fb-783f-0f67-3113-c715a56b9726",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "77ac714d-37b0-906f-b25a-cc52ebf73052",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        },
+        {
+          "uuid": "ec88aad0-8357-a7dd-c173-6eca2653c664",
+          "error": "TypeError: Can only get item pairs from a mapping."
+        }
+      ],
+      "JSON_decoded_argument_preview_only": [
+        66192,
+        40654,
+        61570,
+        42311,
+        53248,
+        36508,
+        43115,
+        39946,
+        30137
+      ],
+      "decoded_within4096": 0,
+      "decoded_within32768": 1
+    }
+  },
+  "argument_decoding_scope": "Raw JSON argument strings preserved; separate length preview decodes strings to objects only. No tool names, values or results changed. Preview is not training admission. Initial Qwen direct-source TypeError receipt preserved privately.",
+  "result_reference_schema": "Source tool messages use id, not tool_call_id. Pairing audit explicitly reads that alias without inventing or changing IDs; the strict initial-field failure receipt remains preserved. A source adapter needs to declare this representation conversion before admission.",
+  "terminal_source_format": "All preview rows end with an OpenHands finish call without a result. Audited as an explicit terminal source convention, not invented tool output. Current training validator requires paired calls; preserve this limitation before any source conversion/admission.",
+  "training_data_added": 0,
+  "teacher_terms_or_independent_task_outcomes_approved": false,
+  "source_think_tool_is_not_Hermes_native_registry": "Thought-tool arguments require explicit review against the no-hidden-reasoning rule; do not silently relabel or train them as native terminal actions.",
+  "remaining_requirements": [
+    "Resolve per-task original provenance/base revision and family identity",
+    "Review source/teacher/repository terms and attribution",
+    "Independently reproduce relevant final code/tests; no automatic success from final prose or used_in field",
+    "Review reasoning fields/thought-tool content and exclude hidden reasoning",
+    "Retain original tool schemas and source arguments/results; no false native-call relabeling",
+    "Curate complete self-contained components fitting actual selected training context; no blind truncation",
+    "Keep source tasks and related followups out of unseen behavioral evaluation"
+  ],
+  "production_or_GPU_training_changes": false
+}

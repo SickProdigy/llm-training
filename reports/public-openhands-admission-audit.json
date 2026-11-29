@@ -1,0 +1,66 @@
+{
+  "classification": "Public-source admission audit only; zero records approved or added to training",
+  "source": "SWE-Gym/OpenHands-SFT-Trajectories",
+  "revision": "4aaa5a4a4b5861f4799d2336908760c190ac3b17",
+  "file_sha256": "ea4bf37de020e165c5210bedddeef523d8834a89a35a8c65fec24f76f0eae4f1",
+  "downloaded_bytes": 10379409,
+  "rows": 491,
+  "columns": {
+    "messages": 491
+  },
+  "roles": {
+    "system": 491,
+    "user": 9630,
+    "assistant": 9630
+  },
+  "assistant_function_name_counts": {
+    "str_replace_editor": 5884,
+    "execute_bash": 2441,
+    "finish": 454
+  },
+  "rows_with_selected_delimiters": {},
+  "duplicate_first_user_messages": 198,
+  "actual_pinned_tokenizer_lengths": {
+    "mimo": {
+      "minimum": 2645,
+      "maximum": 85489,
+      "p50": 16425,
+      "p90": 32412,
+      "p95": 40425,
+      "within_context": {
+        "4096": 8,
+        "8192": 45,
+        "16384": 243,
+        "32768": 442,
+        "65536": 485,
+        "98304": 491
+      },
+      "seconds": 17.86947011947632
+    },
+    "qwen35": {
+      "minimum": 2648,
+      "maximum": 85492,
+      "p50": 16426,
+      "p90": 32413,
+      "p95": 40427,
+      "within_context": {
+        "4096": 8,
+        "8192": 45,
+        "16384": 243,
+        "32768": 442,
+        "65536": 485,
+        "98304": 491
+      },
+      "seconds": 18.793657064437866
+    }
+  },
+  "no_truncation": true,
+  "publisher_split": "train.success.oss",
+  "contains_separate_instance_id_test_receipts_or_tool_schemas": false,
+  "tool_surface_mismatch": "Actions are XML-like function/parameter text inside assistant.content; observations are user messages. No native JSON tool_calls/tool result IDs/tool schema column. Embedded OpenHands tools are not the Hermes32 registry or Gitea MCP. No blind import or relabeling as actual native calls.",
+  "licensing": "HF metadata declares MIT; preserve original attribution and review source/teacher terms and embedded repository content before any admission. Dataset label alone is not full provenance/quality review.",
+  "training_data_added": 0,
+  "pretrained_or_GPU_training_started": false,
+  "production_changed": false,
+  "scope_limits": "491 released SFT histories, not a random sample of all SWE-Gym tasks. Publisher success split is not independently reproduced success here; no actual task containers or tests executed. XML/text-to-native transformations would need explicit provenance and review beyond current unchanged-call derivation rules."
+}

@@ -1,0 +1,36 @@
+{
+  "classification": "Pinned metadata inventory; publisher counts/labels are not independently reproduced outcomes",
+  "sources": [
+    {
+      "source": "SWE-bench/SWE-smith-trajectories",
+      "revision": "08e109b4a59eaeebf80e4675cd125d42e7ac99a4",
+      "card_declared_license": "mit",
+      "card_sha256": "1fa2f5971a723a60a6ca60a5842aa83eb78259bfd175bce9a80692c5a2248aa0",
+      "files_count": 34,
+      "declared_file_bytes_total": 4223845920,
+      "data_downloaded_for_audit": 0
+    },
+    {
+      "source": "SWE-Gym/OpenHands-SFT-Trajectories",
+      "revision": "4aaa5a4a4b5861f4799d2336908760c190ac3b17",
+      "card_declared_license": "mit",
+      "card_sha256": "7116dde1ad47554226015b3420e3b409c0b0f74ad30d4751a01454677eaeb7b8",
+      "files_count": 3,
+      "declared_file_bytes_total": 10382267,
+      "data_downloaded_for_audit": 10379409
+    },
+    {
+      "source": "nvidia/Nemotron-SWE-v1",
+      "revision": "0fe17a965b297a9c943a59050a14c42d5f0083ce",
+      "card_declared_license": "cc-by-4.0",
+      "card_sha256": "74210a717778f5494c65edabbca75166b7924734632720ab05a7905e8207bfe1",
+      "files_count": 3,
+      "declared_file_bytes_total": 11141247963,
+      "data_downloaded_for_audit": 2097152
+    }
+  ],
+  "training_records_added": 0,
+  "models_or_full_large_datasets_downloaded": false,
+  "source_root": "data/private/public-source-audit-20261129",
+  "storage_reserve_GiB": 100
+}
