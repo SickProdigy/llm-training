@@ -1,6 +1,6 @@
 # Independent coding-data candidates
 
-The current approved bundle contains six curated components: four API training records, one Local AI training record and one unchanged Auto Buddy loss-evaluation record. More independent coding families are needed. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
+The current approved bundle contains seven curated components: four API training records, one Local AI training record, one Book Search training record and one unchanged Auto Buddy loss-evaluation record. More independent coding families are needed. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
 
 ## Local AI text-chunk budget
 
@@ -22,3 +22,43 @@ This case has now completed a separately captured expert-guided demonstration in
 The task, actions and final are operator-expert authored, with zero teacher-model calls. All selected calls/results and the truthful limited final are retained; no Gitea publication or native GUI integration is claimed. [Approved source/encoding/bundle evidence](../reports/curated-localai-component.json). The new record fits3,423tokens with507supervised targets in the final canonical source, without truncation. The earlier in-memory pre-canonical label count was504; argument/schema JSON ordering changes are not changes to tool argument values or results. Final canonical encoding is authoritative.
 
 The original five records and bundles remain unchanged. The new family is in training, so it must not be reused as an unseen post-training behavioral test. No model improvement, real GPU fit or sufficient corpus size is established by this expert demonstration.
+
+
+## Book Search provider response shapes
+
+Family: `nicotine-booksearch-provider-envelope-development`, on the same
+pinned historical40-blob base. This is response parsing, independent of the
+Local AI chunk-budget task and the three reserved behavioral families. It
+does not cover queue authority, remote cooldowns or worker admission.
+
+A non-object provider response or a non-list `docs` value currently escapes
+as a raw Python exception. A malformed entry in an otherwise valid `docs`
+list can also hide valid sibling results. The focused repair raises the
+existing `SearchError` for invalid envelopes and skips non-object entries.
+Missing `docs` still means no results. It adds no broad per-field schema
+validator and makes no claim about the owner's current live checkout.
+
+[Independent controls and approved source evidence](../reports/curated-booksearch-component.json):
+
+- Original project:83tests +2subtests pass.
+- New regressions on original code:five assertion failures across four invalid
+  envelope cases and one malformed-entry/valid-sibling case; not setup errors
+  or five independent defects.
+- Repaired project:85tests +6subtests pass; all original tests preserved.
+- Only `booksearch/__init__.py` and `tests/test_booksearch.py` changed.
+
+A separate fresh40-blob copy captured five actual native Hermes terminal/patch
+calls: original suite, regression patch, red run, code patch and full green
+suite. Its final file hashes match the independent control exactly. Actual
+selected tool schemas match the pinned32-tool reference. Task, actions and
+final are expert-authored, with zero teacher-model calls; this is not an
+autonomous model workflow. Fake HTTP responses run without network access,
+and no live provider, GUI integration or forge publication is claimed.
+
+The final canonical record fits3,506MiMo tokens with783targets and
+3,811Qwen tokens with872targets. Both actual tokenizers pass byte-identical
+reference rendering and offset-based exclusion of user/tool content, role
+headers and reasoning spans. Seven-component split/bundle verification passes:
+six training records in three families and the unchanged Auto Buddy loss
+record. Prior source/prepared/bundle snapshots remain intact. The new family
+is now training data and must never be presented as unseen behavioral evaluation.

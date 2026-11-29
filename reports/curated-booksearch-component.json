@@ -1,0 +1,167 @@
+{
+  "classification": "Seventh approved curated component, third training family; actual expert-authored native coding demonstration, no autonomous model claim",
+  "source_sha256": "66eacf3cda09616659fe0610e5da2018b143a929daca272de4d44cffff6d3005",
+  "source_capture_sha256": "854ec49687ff6c7b048a8992ceceed482dccc6c9a64bbbe04a11255974efd79a",
+  "source_review_sha256": "7fa29f310bc529481ec1a59612cb1e67f23486f4e48217581d665fa8e9ed747f",
+  "actual_native_calls": 5,
+  "new_model_calls": 0,
+  "new_forge_mutations": 0,
+  "original_six_records_byte_prefix_preserved": true,
+  "prior_sources_prepared_and_bundles_unchanged": true,
+  "new_family": "nicotine-booksearch-provider-envelope-development",
+  "training_records": 6,
+  "training_family_count": 3,
+  "eval_records": 1,
+  "eval_scope": "Unchanged development-loss family; not unseen behavioral evaluation",
+  "record_encoding": {
+    "mimo": [
+      {
+        "id": "api-upstream-issue-curated-20261128",
+        "tokens": 1269,
+        "supervised_tokens": 373,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "autobuddy-personal-fork-curated-20261128",
+        "tokens": 860,
+        "supervised_tokens": 141,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-local-code-and-tests-curated-20261128",
+        "tokens": 3488,
+        "supervised_tokens": 1148,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-branch-commit-pr-curated-20261128",
+        "tokens": 2842,
+        "supervised_tokens": 808,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-write-scope-recovery-diagnostic-curated-20261129",
+        "tokens": 3588,
+        "supervised_tokens": 2181,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "localai-chunk-budget-native-expert-curated-20261129",
+        "tokens": 3423,
+        "supervised_tokens": 507,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "booksearch-provider-envelope-native-expert-curated-20261129",
+        "tokens": 3506,
+        "supervised_tokens": 783,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      }
+    ],
+    "qwen35": [
+      {
+        "id": "api-upstream-issue-curated-20261128",
+        "tokens": 1491,
+        "supervised_tokens": 400,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "autobuddy-personal-fork-curated-20261128",
+        "tokens": 1083,
+        "supervised_tokens": 169,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-local-code-and-tests-curated-20261128",
+        "tokens": 3644,
+        "supervised_tokens": 1102,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-branch-commit-pr-curated-20261128",
+        "tokens": 3144,
+        "supervised_tokens": 908,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-write-scope-recovery-diagnostic-curated-20261129",
+        "tokens": 3679,
+        "supervised_tokens": 2070,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "localai-chunk-budget-native-expert-curated-20261129",
+        "tokens": 3743,
+        "supervised_tokens": 611,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "booksearch-provider-envelope-native-expert-curated-20261129",
+        "tokens": 3811,
+        "supervised_tokens": 872,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      }
+    ]
+  },
+  "bundle_verification": {
+    "passed": true,
+    "format": 1,
+    "files_verified": 4,
+    "train_records": 6,
+    "eval_records": 1,
+    "synthetic_only_smoke": false,
+    "source_and_split_revalidated": true,
+    "training_hardware_qualified": false
+  },
+  "controls": {
+    "passed": true,
+    "classification": "Independent operator reference only; not yet approved training data or model output",
+    "family": "nicotine-booksearch-provider-envelope-development",
+    "base_revision": "f9980ddc8aa6809e2f98f3ee95436bdb368e7a3d",
+    "test_image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+    "results": {
+      "original": {
+        "exit_code": 0,
+        "summary": "83 passed, 2 subtests passed in 3.20s",
+        "log_sha256": "86be48366daa285a0f715ede2373a6e8d04bb4f5ec339fd1c6d76e550618ed0c"
+      },
+      "red": {
+        "exit_code": 1,
+        "summary": "5 failed, 84 passed, 2 subtests passed in 3.25s",
+        "log_sha256": "b809e77bfd761a8a934add6fd264c75cb81f9d67bd010b448a807f27cb9fba77"
+      },
+      "fixed": {
+        "exit_code": 0,
+        "summary": "85 passed, 6 subtests passed in 3.23s",
+        "log_sha256": "3272dba0780eb2ca1b4820c2297c7f33933022a808d5a99a7ae5c358f0bb97b5"
+      }
+    },
+    "changed_paths": [
+      "booksearch/__init__.py",
+      "tests/test_booksearch.py"
+    ],
+    "native_capture_or_training_approval": false,
+    "new_model_calls": 0,
+    "owner_or_production_changes": false,
+    "network_access": "none; HTTP responses mocked",
+    "scope": "Provider envelope validation and skipping non-object entries while preserving valid results; no live provider or GUI integration claim"
+  },
+  "pretrained_training_started": false,
+  "training_hardware_qualified": false,
+  "production_or_owner_changes": false,
+  "limits": "Seven components, three coding families in one repository: insufficient diversity/volume to establish useful specialization. Actual-PC qualification and broader approved data plus untouched behavioral evaluation remain required."
+}

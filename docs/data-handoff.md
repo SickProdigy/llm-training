@@ -39,3 +39,16 @@ uv run --frozen hermes-train verify-bundle data/private/handoffs/curated-compone
 ```
 
 [Review, exact final encoding and split hashes](../reports/curated-localai-component.json). The new bundle has not been transferred to another PC. It contains curated source and exact prepared splits, not raw evidence, credentials or model weights. No training starts as part of handoff verification.
+
+
+Latest reviewed private bundle (2026-11-29):
+`data/private/handoffs/curated-components-with-booksearch-20261129`, built from
+`data/private/curated-booksearch-envelope-20261129/components-with-booksearch.jsonl`
+and `data/prepared/curated-components-with-booksearch-20261129`. It contains
+seven reviewed records: six train across three families, one unchanged
+development-loss record. All seven pass actual MiMo and Qwen token/mask
+admission without truncation; receiving-PC validation remains required.
+Earlier bundle snapshots are preserved. See the
+[Book Search review receipt](../reports/curated-booksearch-component.json).
+This expands seed breadth; it is not a qualified real training run or an
+untouched behavioral evaluation set.
