@@ -19,3 +19,13 @@ The original private three-example handoff is preserved. A new four-example hand
 The Announcer queued-send task family (`nicotine-announcer-queued-send-authority-v1`, including slash-delimited followups) is reserved for fresh behavioral evaluation. The source validator and prepared-manifest verifier reject it in both training and loss-evaluation splits. This guard relies on truthful family attribution; it cannot detect disguised or renamed benchmark content, so source review is still required. No Announcer answers, captures or reference patches belong in a training handoff.
 
 The publication component is2,842 tokens with808 supervised tokens using the actual MiMo tokenizer and qualified assistant mask. It assumes the reviewed workspace, existing issue and personal fork; it does not establish autonomous discovery or end-to-end reliability. The later faulty README followup is excluded. All four complete examples fit4,096 without truncation. See [validation receipt](../reports/curated-publication-component.json). No actual model training has run.
+
+## Latest five-component private bundle
+
+The current local bundle is `data/private/handoffs/curated-components-with-recovery-20261129`. It contains the reviewed source plus exact prepared4API-train /1Auto-Buddy-eval split, and excludes raw captures/evidence/weights/credentials. Transfer it separately from Git using the same verified handoff procedure above. On the receiving PC:
+
+```bash
+uv run --frozen hermes-train verify-bundle data/private/handoffs/curated-components-with-recovery-20261129
+```
+
+[Source review and exact encoding](../reports/curated-recovery-component.json). No transfer to another PC has been performed for this new bundle. Earlier bundles stay intact; the additional record covers scope-error recovery and diagnosis, adding no independent task family or model-quality result.
