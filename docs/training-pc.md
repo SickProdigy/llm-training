@@ -49,3 +49,29 @@ The bounded config retains the original model revision, dtype, training context,
 Inspect the plan and execute its commands only on the intended idle training PC. Preserve the first invocation's logs and `training-result.json` before the resume invocation updates current outputs. Check the optimizer/checkpoint/adapter evidence and record GPU placement, GPU/host peaks, swap and disk reserve separately. This plan is not an automated hardware qualification or memory recorder. Two sampled optimizer steps do not prove worst-batch/full-window headroom; perform that separate measurement before a longer pilot. Neither generating the plan nor completing a tiny device check can set `training_hardware_qualified=true`.
 
 [Planner software evidence](../reports/qualification-plan-software.json):64tests pass and an actual CLI plan was generated/inspected without importing PyTorch, downloading weights or executing any planned command. This is deliberately separate from the existing tiny CPU optimizer/save/resume evidence and still does not qualify a training GPU.
+
+
+### Actual Qwen 4B tokenizer audit (2026-11-29)
+
+The pinned upstream Qwen3.5-4B template has no generation blocks. All six
+approved components failed assistant-mask admission with that default; see
+`reports/qwen35-default-template-negative.json`. The Qwen config now pins
+`templates/qwen35-assistant-loss.jinja`, derived from the exact upstream
+851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a template (Apache-2.0).
+Only assistant content, tool calls and the end marker are targets; role
+headers and reasoning remain excluded. Inference rendering is unchanged.
+
+`reports/qwen35-tokenizer-mask-audit.json` records real tokenizer counts for
+all six components (maximum 3743/4096), offset checks and 12 additional
+rendering cases. This is tokenizer qualification, not a Qwen optimizer,
+GPU-fit or model-quality result. Real-tokenizer optimizer/save/resume
+qualification remains pending.
+
+Reproduce with a local tokenizer-only snapshot in
+`artifacts/qwen35-4b-tokenizer-reference`: download only `chat_template.jinja`,
+`config.json`, `merges.txt`, `tokenizer.json`, `tokenizer_config.json`,
+`vocab.json` and `LICENSE` from the exact revision above. No weight files.
+Run `CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python
+scripts/audit_qwen35_tokenizer.py PATH_TO_APPROVED_JSONL` from this repository.
+The script regenerates the sanitized positive audit report; private records
+remain local. Preserve the separately recorded default-template negative.

@@ -17,5 +17,7 @@
     "o_proj"
   ],
   "exclude_modules": ".*visual.*",
-  "loss_mode": "assistant_mask"
+  "loss_mode": "assistant_mask",
+  "chat_template_file": "templates/qwen35-assistant-loss.jinja",
+  "chat_template_sha256": "dcf9b1e90b26fabb029ff380ff2cda9f9bb5c0de4d8886fa230ba402b5533ac8"
 }

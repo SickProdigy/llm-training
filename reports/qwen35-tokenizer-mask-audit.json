@@ -1,0 +1,54 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "template_sha256": "dcf9b1e90b26fabb029ff380ff2cda9f9bb5c0de4d8886fa230ba402b5533ac8",
+  "records": [
+    {
+      "id": "api-upstream-issue-curated-20261128",
+      "tokens": 1491,
+      "targets": 400,
+      "reference_rendering_equal": true,
+      "forbidden_span_targets": 0
+    },
+    {
+      "id": "autobuddy-personal-fork-curated-20261128",
+      "tokens": 1083,
+      "targets": 169,
+      "reference_rendering_equal": true,
+      "forbidden_span_targets": 0
+    },
+    {
+      "id": "api-local-code-and-tests-curated-20261128",
+      "tokens": 3644,
+      "targets": 1102,
+      "reference_rendering_equal": true,
+      "forbidden_span_targets": 0
+    },
+    {
+      "id": "api-branch-commit-pr-curated-20261128",
+      "tokens": 3144,
+      "targets": 908,
+      "reference_rendering_equal": true,
+      "forbidden_span_targets": 0
+    },
+    {
+      "id": "api-write-scope-recovery-diagnostic-curated-20261129",
+      "tokens": 3679,
+      "targets": 2070,
+      "reference_rendering_equal": true,
+      "forbidden_span_targets": 0
+    },
+    {
+      "id": "localai-chunk-budget-native-expert-curated-20261129",
+      "tokens": 3743,
+      "targets": 611,
+      "reference_rendering_equal": true,
+      "forbidden_span_targets": 0
+    }
+  ],
+  "additional_rendering_cases": 12,
+  "synthetic_reasoning_sentinel_not_supervised": true,
+  "pretrained_weights_loaded": false,
+  "GPU_qualification": false,
+  "optimizer_smoke_with_this_tokenizer": false
+}
