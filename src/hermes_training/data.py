@@ -14,6 +14,7 @@ from jsonschema import Draft202012Validator
 RESERVED_BEHAVIORAL_FAMILIES = frozenset({
     "nicotine-announcer-queued-send-authority-v1",
     "nicotine-autospam-rate-enforcement-transition-v1",
+    "nicotine-arr-worker-admission-cooldown-v1",
 })
 
 

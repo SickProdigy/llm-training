@@ -1,0 +1,22 @@
+{
+  "epoch": 1795925166.0048974,
+  "classification": "New behavioral-family exclusion before actor exposure; no training data added",
+  "reserved_family": "nicotine-arr-worker-admission-cooldown-v1",
+  "slash_children_excluded": true,
+  "raw_validation_rejects_even_with_fresh_approval": true,
+  "prepared_train_and_eval_splits_reject_reserved_family": true,
+  "validator_sha256": "2f24d73cbb5eb6b6705bc681fbb87d0b0b24a3e69c9dd20a520a032ddcfd5d8a",
+  "test_source_sha256": "ab61046837b57643b2a7da03bae46584420f0a8bda5cfddf5551a4e34d7d2215",
+  "unit_tests_passed": 55,
+  "bundle_revalidation": {
+    "passed": true,
+    "files_verified": 4,
+    "train_records": 3,
+    "eval_records": 1,
+    "source_and_split_revalidated": true,
+    "synthetic_only_smoke": false
+  },
+  "actual_training_or_GPU_qualification_started": false,
+  "existing_seed_contents_and_approvals_unchanged": true,
+  "semantic_family_review_still_required": true
+}

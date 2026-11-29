@@ -35,3 +35,5 @@ The [source-bound seed content review](../reports/reserved-family-content-review
 
 
 The reserved behavioral families `nicotine-announcer-queued-send-authority-v1` and `nicotine-autospam-rate-enforcement-transition-v1`, including slash-delimited dependent followups, are rejected from both SFT and loss-evaluation data. The new rate-enforcement task compares main reasoning budgets on fresh conversations; its reference implementation, grader answers and actor traces remain outside the four-component seed bundle. [Exclusion and bundle revalidation](../reports/autospam-family-exclusion.json).
+
+The new `nicotine-arr-worker-admission-cooldown-v1` family and every slash-delimited followup are reserved before model exposure. This case covers worker construction/start failure, stopping-state admission and remote cooldown commitment. Source/reference/grader/actor traces remain outside SFT and loss evaluation, including correct intermediate outcomes. It is separate from the four API/Auto Buddy seed components. Independent runtime controls and fresh source/protocol qualification are required before any model-quality score; defining the task is not a successful test.

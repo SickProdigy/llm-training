@@ -148,7 +148,9 @@ class DataTests(unittest.TestCase):
         for group in ("nicotine-announcer-queued-send-authority-v1",
                       "nicotine-announcer-queued-send-authority-v1/settings",
                       "nicotine-autospam-rate-enforcement-transition-v1",
-                      "nicotine-autospam-rate-enforcement-transition-v1/manual-unignore"):
+                      "nicotine-autospam-rate-enforcement-transition-v1/manual-unignore",
+                      "nicotine-arr-worker-admission-cooldown-v1",
+                      "nicotine-arr-worker-admission-cooldown-v1/remote-cooldown"):
             row = self.record(); row["task_group"] = group
             with self.subTest(group=group), self.assertRaisesRegex(DataError, "Reserved behavioral"):
                 validate(self.seal(row), allow_synthetic=True)
@@ -156,7 +158,9 @@ class DataTests(unittest.TestCase):
     def test_prepared_reserved_family_rejected_in_both_splits(self):
         for group in ("nicotine-announcer-queued-send-authority-v1",
                       "nicotine-autospam-rate-enforcement-transition-v1",
-                      "nicotine-autospam-rate-enforcement-transition-v1/manual-unignore"):
+                      "nicotine-autospam-rate-enforcement-transition-v1/manual-unignore",
+                      "nicotine-arr-worker-admission-cooldown-v1",
+                      "nicotine-arr-worker-admission-cooldown-v1/remote-cooldown"):
             for split in ("train_groups", "eval_groups"):
                 with self.subTest(group=group, split=split), tempfile.TemporaryDirectory() as directory:
                     output = Path(directory)/"prepared"
