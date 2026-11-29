@@ -27,6 +27,22 @@ A failed workflow remains unapproved. A later assisted correction must be labele
 
 Approved records require a named reviewer, passing independent checks with evidence SHA-256 values, and `review.content_sha256` equal to `hermes_training.data.digest(payload(record))`. The normal `validate`/`prepare` commands reject pending candidates. Store raw captures, candidates and review evidence in ignored private directories; only sanitized aggregate reports belong in Git. Review records separately before using `prepare` to split whole task families.
 
+## Match completion claims to actual receipts
+
+Review each completed-action claim against the matched tool call and its actual result, not the assistant's narration or a file read showing the desired code. Keep these states distinct:
+
+- **Proposed:** a call or plan without a matching result does not establish execution.
+- **Staged:** an approval-pending memory/skill operation is not saved or applied.
+- **No change:** an explicit `no_change: true` or “No write performed” result is not a mutation, even when the same receipt says `success: true` or lists `files_modified`.
+- **Written:** a patch/file-write receipt reports a mutation; independently inspect the actual diff/source and requested scope before calling it a correct implementation.
+- **Verified:** a test result or forge readback establishes only the behavior/object/revision it actually checked. A later edit needs corresponding verification; an earlier green run does not prove the new state passes.
+
+Preserve the latest observed failure or incomplete result for each relevant test command. A proposed assertion change is not a fixed test until an appropriate rerun establishes it. Distinguish a failed clone/push from successful fork creation and from changing the existing checkout's remote. Treat unknown command effects as unknown; absence of a recognized patch is not proof that no writes occurred.
+
+Keep user intent separate from the actor's implementation hypothesis. A summary must not turn “prevent stale queued sends” into a user requirement to track unrelated file-transfer status. Keep original local versus forge tool provenance, and do not assign a traceback/error cause to a different test when its details are missing or elided. Approval hashes bind the reviewed content; they do not make these claims true automatically.
+
+The separate [checkpoint study](https://gitea.rcs1.top/sickprodigy/llama.cpp/src/branch/main/evaluations/2026-11-27-mimo-local-training/checkpoint-evidence-pair.md) found both model hallucinations and an initial mechanical no-op classification bug. Its corrected ledger is an evaluation probe with explicit source boundaries and a qualified producer/schema, not a general factual validator or prerequisite for importing data here. Both study families and their children remain excluded from SFT/loss. No failed study output is approved by this guidance, and the four existing reviewed seeds are unchanged.
+
 ## Token admission is a separate gate
 
 Structural validity does not mean a conversation fits training. The actual pinned MiMo tokenizer measures60,486 tokens for the imported documentation-stage history after removing hidden reasoning. Its first two messages plus32 tool schemas already consume13,131 tokens. The older API coding candidate consumes39,622 tokens. All exceed the proposed4,096-token starting training window. See the [length audit](../reports/real-trajectory-length.json).
