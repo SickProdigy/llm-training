@@ -1,0 +1,228 @@
+{
+  "classification": "Verified original-task join and focused behavioral review; zero whole-trajectory training admission",
+  "source": "nvidia/Nemotron-SWE-v1",
+  "source_revision": "0fe17a965b297a9c943a59050a14c42d5f0083ce",
+  "source_uuid": "d9b25ae1-d81a-ca4d-903a-b0f01b0e1c2b",
+  "original_task_dataset": "R2E-Gym/R2E-Gym-Subset",
+  "original_task_dataset_revision": "2e8108ff942f24fcb5686badfaf7f9a8808566d5",
+  "original_task_dataset_rows_scanned": 4578,
+  "source_prompt_base_commit": "00f80cd6d2301720792b6448909aaed3895821e7",
+  "matched_fix_commit": "afa8a7457384aeb2c621b65f3acccce1ec28c3b9",
+  "matching_rule": "Original task fix commit has exact single parent equal to source prompt base; public API and pinned dataset row verified",
+  "repo_membership_rows": 189,
+  "matched_parquet_file": "data/train-00002-of-00008.parquet",
+  "matched_row_in_group": 436,
+  "source_row_non_test_files": 1,
+  "original_task_image_identified_not_pulled": "namanjain12/pyramid_final:afa8a7457384aeb2c621b65f3acccce1ec28c3b9",
+  "strict_base_as_fix_hash_matches": 0,
+  "strict_lookup_negative_is_not_missing_task": "Prompt gives parent/base commit, dataset indexes later fix. Exact immutable parent relationship resolves task identity; do not infer missing membership from one hash field.",
+  "completed_range_pass_bytes": {
+    "commit_hash_scan": 720079,
+    "repository_and_small_task_fields": 1367396,
+    "selected_publisher_test_status_column": 1891893
+  },
+  "all_ranges_checked_HTTP206_and_exact_content_range": true,
+  "full_parquet_files_or_task_images_downloaded": false,
+  "large_column_guard_observation": "Initial projection of full execution_result_content stopped before its33MB compressed column read; retained failure receipt. Small-column projection and selected1.8MBexpected-output column succeeded.",
+  "publisher_expected_output_status_counts": {
+    "PASSED": 805,
+    "FAILED": 47
+  },
+  "recorded_source_config_failure_publisher_status": {
+    "ConfiguratorTests.test_scan_integration_conflict": "FAILED"
+  },
+  "publisher_status_is_not_independent_rerun_or_failure_causality": true,
+  "upstream_updated_regression_control": {
+    "test_image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+    "results": {
+      "regression-baseline": {
+        "original_parser_tests": 13,
+        "passed": false,
+        "observed_requirements": [
+          {
+            "input": "=def= 2",
+            "requirements": [
+              [
+                "=def= 2",
+                null
+              ]
+            ]
+          },
+          {
+            "input": "name=a=b",
+            "requirements": [
+              [
+                "name",
+                "a=b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=a=b",
+            "requirements": [
+              [
+                "=name=a=b",
+                null
+              ]
+            ]
+          },
+          {
+            "input": "=name=   ",
+            "requirements": [
+              [
+                "=name=   ",
+                null
+              ]
+            ]
+          }
+        ],
+        "exit_code": 0,
+        "log_sha256": "8ab063dc3d7d8a82bbae15e6cda389b768ea7387accce136fd6c71c7f25faefa"
+      },
+      "regression-source-final": {
+        "original_parser_tests": 13,
+        "passed": true,
+        "observed_requirements": [
+          {
+            "input": "=def= 2",
+            "requirements": [
+              [
+                "=def",
+                "2"
+              ]
+            ]
+          },
+          {
+            "input": "name=a=b",
+            "requirements": [
+              [
+                "name",
+                "a=b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=a=b",
+            "requirements": [
+              [
+                "=name=a",
+                "b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=   ",
+            "requirements": [
+              [
+                "=name=   ",
+                null
+              ]
+            ]
+          }
+        ],
+        "exit_code": 0,
+        "log_sha256": "75a0f1db2cc9c9b6ef2311dead16b836106425e383bdad9bb7e991ef1ba27eaf"
+      },
+      "regression-upstream-fix": {
+        "original_parser_tests": 13,
+        "passed": true,
+        "observed_requirements": [
+          {
+            "input": "=def= 2",
+            "requirements": [
+              [
+                "=def",
+                "2"
+              ]
+            ]
+          },
+          {
+            "input": "name=a=b",
+            "requirements": [
+              [
+                "name",
+                "a=b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=a=b",
+            "requirements": [
+              [
+                "=name=a",
+                "b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=   ",
+            "requirements": [
+              [
+                "=name",
+                ""
+              ]
+            ]
+          }
+        ],
+        "exit_code": 0,
+        "log_sha256": "36886e226277f0b517148aa8d15ca42751b3c54e6fdb5d27ff52b31931a212f1"
+      }
+    },
+    "scope": "Selected exact AST class, original helper and13original tests, without full repository imports or framework integration",
+    "no_network_or_GPU": true,
+    "exact_containers_removed": true
+  },
+  "red_suite_counts": {
+    "tests": 13,
+    "failures": 1,
+    "errors": 0
+  },
+  "control_harness_exit_scope": "Harness exits0 after checking the expected failing baseline outcome; suite passed=false and actual unittest failures=1 remain preserved. It is not a baseline-green claim.",
+  "targeted_regression_passes_source_final_and_upstream": true,
+  "independent_empty_value_probe": {
+    "scope": "Actual __call__ behavior of exact isolated parser classes, not full Pyramid integration",
+    "input": "=name=   ",
+    "request_params": {
+      "=name": ""
+    },
+    "results": {
+      "source-final": {
+        "requirements": [
+          [
+            "=name=   ",
+            null
+          ]
+        ],
+        "matches_empty_request_value": false,
+        "log_sha256": "30230d126af2d4525e3a5aec5037880addbc680b56799379b839c63ce44aabe6"
+      },
+      "upstream-fix": {
+        "requirements": [
+          [
+            "=name",
+            ""
+          ]
+        ],
+        "matches_empty_request_value": true,
+        "log_sha256": "bc4066bb526348788d78d9794c1eec05119f7f874d4b3c64424cbc97e6b4b8dc"
+      }
+    },
+    "no_GPU_or_network": true,
+    "all_helpers_removed": true
+  },
+  "whole_history_approved": false,
+  "new_training_records": 0,
+  "reserved_and_current_approved_training_inputs_changed": false,
+  "full_Pyramid_environment_qualified": false,
+  "model_training_or_GPU_changes": false,
+  "all_exact_CPU_helpers_removed": true,
+  "evidence_sha256": {
+    "range-joined-source-row.json": "18fd019fcf555d4a6a8626dba20dbd5f5e3f50b2f7389744ce11474716e6398e",
+    "source-repository-membership.json": "c3959d0dcdab50351d85669b1bcc924092e761092293194b4872d646a0de6667",
+    "matched-task-by-parent.json": "90d8dec08820bf8dfd91e5f8cccef03b813a92890d735a1be040e33e12858921",
+    "matched-task-publisher-test-statuses.json": "8c21229e52a73a1509fadb9ed0970428f0f085f124b4dd75b564fd770af375a3",
+    "upstream-regression-control-receipt.json": "5799e94795266eee1e2fe954b12d3e0bb129e5da9fb0e0e01e55f6952f37156c",
+    "empty-value-control-receipt.json": "09721c5516ff367b289cb193a963352713ca1a56139611596dae57db2044c898"
+  },
+  "limits": "No full-framework or actual task image run. Published parser passes the actual target regression but differs from upstream on empty values. Review desired behavior and original-task environment before admitting a whole source history. Other similarly worded parsing commits are related development data, not automatically independent train/eval tasks."
+}

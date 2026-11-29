@@ -140,3 +140,13 @@ fixes the stated example, but the source's broader configuration failure and
 full-framework semantics remain unqualified. The whole trajectory stays out
 of training. This confirms why publisher labeling and narrower green tests
 cannot replace independent source/outcome review.
+
+
+The subsequent [original-task join and upstream regression](../reports/public-pyramid-task-join.json)
+resolves the first candidate's provenance by exact base/fix parent identity.
+Its targeted changed test is a genuine before/after regression, while the
+source's broader failure also appears in the original publisher's expected
+status map. Review against known task/environment baselines rather than
+assuming any red test was caused by the actor. Full native environment
+qualification and the observed empty-value behavior difference remain
+unresolved; no public source row was admitted.
