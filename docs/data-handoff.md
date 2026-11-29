@@ -29,3 +29,13 @@ uv run --frozen hermes-train verify-bundle data/private/handoffs/curated-compone
 ```
 
 [Source review and exact encoding](../reports/curated-recovery-component.json). No transfer to another PC has been performed for this new bundle. Earlier bundles stay intact; the additional record covers scope-error recovery and diagnosis, adding no independent task family or model-quality result.
+
+## Latest six-component private bundle
+
+`data/private/handoffs/curated-components-with-localai-20261129` adds the approved expert-authored native Local AI coding demonstration. It verifies as5training records across2task families and1unchangedAuto-Buddy loss-evaluation record. Earlier snapshots remain intact. Transfer separately from Git and run:
+
+```bash
+uv run --frozen hermes-train verify-bundle data/private/handoffs/curated-components-with-localai-20261129
+```
+
+[Review, exact final encoding and split hashes](../reports/curated-localai-component.json). The new bundle has not been transferred to another PC. It contains curated source and exact prepared splits, not raw evidence, credentials or model weights. No training starts as part of handoff verification.
