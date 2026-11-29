@@ -131,3 +131,12 @@ The prefix SHA-256 is
 The companion `prefix-receipt.json` records revision, bytes, SHA-256,
 `complete_prefix_rows: 9` and the actual content-range. These source checks
 are admission evidence only and do not bypass the normal reviewed-data gates.
+
+
+The [first structured candidate review](public-pyramid-candidate.md) now
+reconstructs a Pyramid parser patch from actual source replacements and
+executes the exact original13parser tests in a minimal offline fixture. It
+fixes the stated example, but the source's broader configuration failure and
+full-framework semantics remain unqualified. The whole trajectory stays out
+of training. This confirms why publisher labeling and narrower green tests
+cannot replace independent source/outcome review.

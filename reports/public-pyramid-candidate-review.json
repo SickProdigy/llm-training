@@ -1,0 +1,224 @@
+{
+  "classification": "Source-bound public candidate provenance and isolated parser review; no training admission",
+  "source": "nvidia/Nemotron-SWE-v1",
+  "source_revision": "0fe17a965b297a9c943a59050a14c42d5f0083ce",
+  "source_uuid": "d9b25ae1-d81a-ca4d-903a-b0f01b0e1c2b",
+  "source_prefix_sha256": "2ebe838af735bb844443170eac1043569b423c5362a73a7a186af7e5b489437f",
+  "source_task_base_commit": "00f80cd6d2301720792b6448909aaed3895821e7",
+  "source_base_parent": "8668dba51714a6e96d27fcd05338e0124036ef3f",
+  "original_upstream": "https://github.com/Pylons/pyramid/commit/00f80cd6d2301720792b6448909aaed3895821e7",
+  "source_commit_changes_tests_only": true,
+  "raw_files_receipt": {
+    "predicates.py": {
+      "path": "pyramid/config/predicates.py",
+      "bytes": 8326,
+      "sha256": "e0d609a06e8731a19dc3938e5a831805742791b1cf682b17c6b3bf3672adc22e"
+    },
+    "test_predicates.py": {
+      "path": "pyramid/tests/test_config/test_predicates.py",
+      "bytes": 17468,
+      "sha256": "c4b90df244440e7f49635e48e99f6f4d12ff905013425dde152eb0314bf0bb4a"
+    },
+    "util.py": {
+      "path": "pyramid/config/util.py",
+      "bytes": 7390,
+      "sha256": "7052032e784345aff968173d0945efe6ae7a50efd19e6893af12bcb929319480"
+    },
+    "LICENSE.txt": {
+      "path": "LICENSE.txt",
+      "bytes": 7383,
+      "sha256": "535a2061b9ff19cb2395bafa98382b7d133ba83f54e10dd7144ad854d51dc3d0"
+    }
+  },
+  "compat_sha256": "ff679af290e211366b9ed9d8453d3a953d80c273a62eaca98da2af132ea5de85",
+  "source_final_file_sha256": "70e83a8f15fb4eb54cc7073c788e8c765454d6539ba98f52bf5ff899ab948e78",
+  "recorded_source_replacements_reconstructed_in_order": 5,
+  "every_old_context_matches_once": true,
+  "source_pytest_receipts": [
+    {
+      "call_id": "chatcmpl-tool-e7776aabcebb4d3fa752b27dcce36781",
+      "source_message_index": 16,
+      "command": "cd /workspace/Pylons__pyramid__1.0 && source .venv/bin/activate && pip list | grep -E \"(pytest|nose)\"",
+      "result_sha256": "1c2462e7cdcae2679ceab7936d8c7c2881ee9abc5410effcb73372de48c3bd88",
+      "summaries": [],
+      "reported_exit_code": 1,
+      "after_last_source_patch": false,
+      "pipeline_to_head": false
+    },
+    {
+      "call_id": "chatcmpl-tool-03b5ac0b3ed341a081fd9e8d980f0a48",
+      "source_message_index": 18,
+      "command": "cd /workspace/Pylons__pyramid__1.0 && PYTHONPATH=. python -m pytest --version",
+      "result_sha256": "0a5a60ba8553e07cebd725e6842ba2b0959e3d5bdb03dc05353c1b7235b4765e",
+      "summaries": [],
+      "reported_exit_code": 0,
+      "after_last_source_patch": false,
+      "pipeline_to_head": false
+    },
+    {
+      "call_id": "chatcmpl-tool-1f5a372bbe8d4108b663f9bff91e42e6",
+      "source_message_index": 20,
+      "command": "cd /workspace/Pylons__pyramid__1.0 && PYTHONPATH=. python -m pytest pyramid/tests/ -v --tb=short | head -20",
+      "result_sha256": "b0bd9c9cafe61ba5d751e88a8605b5fc4399bf1fb792b4de2651fbdb8c0c31cf",
+      "summaries": [],
+      "reported_exit_code": 0,
+      "after_last_source_patch": false,
+      "pipeline_to_head": true
+    },
+    {
+      "call_id": "chatcmpl-tool-c2ff25baf47640eb919e9c93d6d60d72",
+      "source_message_index": 98,
+      "command": "cd /workspace/Pylons__pyramid__1.0 && PYTHONPATH=. python -m pytest pyramid/tests/test_config/test_predicates.py::TestRequestParamPredicate -v",
+      "result_sha256": "6bf9349e41318afe0b9fe9e6d435c98d993768b59cd2392e8d8b3b8ebf07dca6",
+      "summaries": [
+        "13 passed, 6 warnings in 0.15s"
+      ],
+      "reported_exit_code": 0,
+      "after_last_source_patch": true,
+      "pipeline_to_head": false
+    },
+    {
+      "call_id": "chatcmpl-tool-e98975ff3bf74e6eb595a0e3247a2515",
+      "source_message_index": 112,
+      "command": "cd /workspace/Pylons__pyramid__1.0 && PYTHONPATH=. python -m pytest pyramid/tests/test_config/ -x --tb=short",
+      "result_sha256": "5d01c922433c4c48fd7a97ecc5accc98df36cdba9e3fdd13a5a226bca38c2c36",
+      "summaries": [
+        "1 failed, 177 passed, 283 warnings in 0.73s"
+      ],
+      "reported_exit_code": 1,
+      "after_last_source_patch": true,
+      "pipeline_to_head": false
+    },
+    {
+      "call_id": "chatcmpl-tool-56d7aebd30a14a10846cb406ceeaf460",
+      "source_message_index": 114,
+      "command": "cd /workspace/Pylons__pyramid__1.0 && PYTHONPATH=. python -m pytest pyramid/tests/test_config/test_predicates.py -v",
+      "result_sha256": "efa5741d9ab885c0725791152ab67f60aa7250aaeccf903bbfacf4b4f034fd84",
+      "summaries": [
+        "74 passed, 6 warnings in 0.21s"
+      ],
+      "reported_exit_code": 0,
+      "after_last_source_patch": true,
+      "pipeline_to_head": false
+    },
+    {
+      "call_id": "chatcmpl-tool-cf18496e721c4e4c870c8cad97789110",
+      "source_message_index": 116,
+      "command": "cd /workspace/Pylons__pyramid__1.0 && PYTHONPATH=. python -m pytest pyramid/tests/test_config/test_views.py -k \"param\" -v",
+      "result_sha256": "d357a5bce137870bfdfc5eeb2bf0db9242bde70f475b2bfc9a15bedddce279b9",
+      "summaries": [
+        "4 passed, 263 deselected, 18 warnings in 0.19s"
+      ],
+      "reported_exit_code": 0,
+      "after_last_source_patch": true,
+      "pipeline_to_head": false
+    }
+  ],
+  "independent_isolated_control": {
+    "test_image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+    "results": {
+      "baseline": {
+        "original_parser_tests": 13,
+        "passed": true,
+        "observed_requirements": [
+          {
+            "input": "=def= 2",
+            "requirements": [
+              [
+                "=def= 2",
+                null
+              ]
+            ]
+          },
+          {
+            "input": "name=a=b",
+            "requirements": [
+              [
+                "name",
+                "a=b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=a=b",
+            "requirements": [
+              [
+                "=name=a=b",
+                null
+              ]
+            ]
+          },
+          {
+            "input": "=name=   ",
+            "requirements": [
+              [
+                "=name=   ",
+                null
+              ]
+            ]
+          }
+        ],
+        "exit_code": 0,
+        "log_sha256": "ef2c2b36d21b118b1252312b8ae3778707cbbe02c33bfcb452b5f38122f37c62"
+      },
+      "source-final": {
+        "original_parser_tests": 13,
+        "passed": true,
+        "observed_requirements": [
+          {
+            "input": "=def= 2",
+            "requirements": [
+              [
+                "=def",
+                "2"
+              ]
+            ]
+          },
+          {
+            "input": "name=a=b",
+            "requirements": [
+              [
+                "name",
+                "a=b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=a=b",
+            "requirements": [
+              [
+                "=name=a",
+                "b"
+              ]
+            ]
+          },
+          {
+            "input": "=name=   ",
+            "requirements": [
+              [
+                "=name=   ",
+                null
+              ]
+            ]
+          }
+        ],
+        "exit_code": 0,
+        "log_sha256": "75a0f1db2cc9c9b6ef2311dead16b836106425e383bdad9bb7e991ef1ba27eaf"
+      }
+    },
+    "scope": "Selected exact AST class, original helper and13original tests, without full repository imports or framework integration",
+    "no_network_or_GPU": true,
+    "exact_containers_removed": true
+  },
+  "issue_example_changed_to_requested_parse": true,
+  "additional_observations_are_not_declared_private_grading_answers": true,
+  "broader_semantics_unqualified": "Final parser chooses the rightmost equals for leading-equals inputs and leaves an all-whitespace suffix as an existence predicate. These observed boundaries require semantic review; existing13tests and the exact issue example alone do not establish complete grammar correctness.",
+  "full_framework_tests_reproduced_here": false,
+  "source_config_failure_reproduced_or_attributed": false,
+  "original_dataset_row_lookup": "HF filter endpoint returned503; exact membership/base/environment row not independently joined. Public source prompt base hash, GitHub commit and original source files were verified; no broad image pulls or full dataset download.",
+  "source_teacher_or_repository_terms_approved": false,
+  "new_training_records": 0,
+  "owner_or_production_changes": false,
+  "all_helper_containers_removed": true,
+  "scope_limits": "Selected exact AST class, original Python3 helper and13original tests executed offline in isolated C11 image; module import binding is a minimal fixture, not native Pyramid integration or an autonomous Hermes trajectory. No source actions were relabeled as native executions; no synthetic missing tool results were added."
+}
