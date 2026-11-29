@@ -150,3 +150,21 @@ new audit. The sanitized result is
 `reports/gguf-export-qwen35-real-tokenizer.json`; private checkpoints, weights
 and runtime logs remain ignored. No production service or default changed,
 and no pretrained-model/GPU qualification or agent improvement is claimed.
+
+
+### P100 alternative discovered in metadata review (2026-11-29)
+
+The existing cu132/BF16 stack still rejects the P100. That finding is specific
+to the declared stack, not a conclusion that every P100 fine-tuning route is
+impossible. A separate [CUDA12.6 candidate](../experiments/p100-cu126/README.md)
+now resolves with official PyTorch2.14.0+cu126, cuDNN9.10.2.21 and
+bitsandbytes0.49.0 while retaining the existing other training-library pins.
+The actual read-only inventory remains P10016GB/driver535.261.03.
+
+[Metadata and resolution receipt](../reports/p100-cu126-stack-metadata.json).
+No alternate packages, pretrained weights, model loader or CUDA kernels were
+installed/executed, and no root lock/config or production driver changed.
+Actual FP16/Pascal/kernel/memory qualification remains required. Current
+trainer lock attribution and its rejection of quantization must be explicitly
+addressed before any alternate-stack/QLoRA training. This option is worth
+qualifying before treating purchase of another GPU as necessary.

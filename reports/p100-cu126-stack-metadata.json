@@ -1,0 +1,61 @@
+{
+  "classification": "P100 alternate-stack metadata and dependency resolution only; hardware not qualified",
+  "live_read_only_inventory": "Tesla P100-PCIE-16GB, driver535.261.03,16384MiB via existing llama-cpp nvidia-smi; no GPU tensor allocation",
+  "candidate_lock": "experiments/p100-cu126/uv.lock",
+  "candidate_lock_sha256": "59f70f76e1abff90057e5c3563c48f2edaeeb61b3b3f7a6d5de8f52c7cbf74c4",
+  "candidate_project_sha256": "597761fb16ef0486b4f6bbccdd112594e3d421df1e93d0147208cbc6ae76df00",
+  "resolved_packages": 78,
+  "selected_versions": {
+    "torch": "2.14.0+cu126",
+    "nvidia-cudnn-cu12": "9.10.2.21",
+    "bitsandbytes": "0.49.0",
+    "triton": "3.8.0",
+    "cuda-toolkit": "12.6.3",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "torch_cp312_linux_wheel": {
+    "url": "https://download-r2.pytorch.org/whl/cu126/torch-2.14.0%2Bcu126-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "hash": "sha256:e9922441cb2ed269742a46246840c53634ca963f8b0a38d30182c28b4e8388da",
+    "upload-time": "2026-09-02T18:37:31Z"
+  },
+  "official_torch_wheel_metadata_sha256": "06f98e94b366888716d2ea0380a3bb415902570f4d07110b68de9281372c1656",
+  "all_other_top_level_training_pins_unchanged": true,
+  "metadata_resolution_and_moved_lock_check_passed": true,
+  "candidate_packages_installed": false,
+  "current_environment_torch": "2.15.0+cpu",
+  "qualified_main_lock_configs_or_packages_changed": false,
+  "pretrained_models_downloaded_or_training_started": false,
+  "production_runtime_or_driver_changed": false,
+  "sources": [
+    {
+      "url": "https://dev-discuss.pytorch.org/t/notice-cuda-12-6-wheels-will-no-longer-be-published-from-pytorch-2-15-drops-maxwell-pascal-volta/3432",
+      "supports": "PyTorch2.14 last prebuilt CUDA12.6/Pascal release;2.15 drops preTuring binaries"
+    },
+    {
+      "url": "https://docs.nvidia.com/deeplearning/cudnn/backend/v9.10.2/reference/support-matrix.html",
+      "supports": "cuDNN9.10.2 supportsPascal/CUDA12.6 with Linuxdriver>=525.60.13;deprecated not removed in this version"
+    },
+    {
+      "url": "https://huggingface.co/docs/bitsandbytes/v0.49.0/installation",
+      "supports": "NF4/FP4 CC6.0 and LinuxCUDA11.8-12.6 wheels targetsm60;LLM.int8 needs7.5"
+    },
+    {
+      "url": "https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html",
+      "supports": "CUDA12minorcompatibility limited feature set; PTX/newfeature limits need actualchecks"
+    }
+  ],
+  "required_before_real_training": [
+    "Validate actual installed libraries and compiled GPU targets in an isolated environment",
+    "Capture fresh full production/Codex/model/runtime baseline before any GPU test",
+    "P100 cannot nativeBF16;explicitFP16 configuration required, no silentdtype change",
+    "Tiny actual GPU prerequisite then architecture-specific forward/backward/optimizer/save/resume and measured memory fit",
+    "QLoRA requires explicit separately validated loader/config/resume/export support; current runner rejects quantization",
+    "Run contracts currently hash rootuv.lock; alternate lock selection must be explicit before alternate-stack training, not misattributed",
+    "Broader reviewed data and fresh held-out behavioral baseline/adapter/GGUF evaluation"
+  ],
+  "limits": "Package metadata/support matrices are not compiled-library inspection, CUDA execution, memory fit or useful model training. No claim that9B unquantized training fits16GB. Existing cu132/BF16 route remains rejected onP100."
+}
