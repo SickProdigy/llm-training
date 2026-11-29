@@ -41,7 +41,7 @@ uv run --frozen hermes-train verify-bundle data/private/handoffs/curated-compone
 [Review, exact final encoding and split hashes](../reports/curated-localai-component.json). The new bundle has not been transferred to another PC. It contains curated source and exact prepared splits, not raw evidence, credentials or model weights. No training starts as part of handoff verification.
 
 
-Latest reviewed private bundle (2026-11-29):
+Previous seven-record private bundle (2026-11-29):
 `data/private/handoffs/curated-components-with-booksearch-20261129`, built from
 `data/private/curated-booksearch-envelope-20261129/components-with-booksearch.jsonl`
 and `data/prepared/curated-components-with-booksearch-20261129`. It contains
@@ -52,3 +52,17 @@ Earlier bundle snapshots are preserved. See the
 [Book Search review receipt](../reports/curated-booksearch-component.json).
 This expands seed breadth; it is not a qualified real training run or an
 untouched behavioral evaluation set.
+
+
+Latest reviewed private bundle (2026-11-29):
+`data/private/handoffs/curated-components-with-pyramid-20261129`, from
+`data/private/curated-pyramid-parser-20261129/components-with-pyramid.jsonl`
+and `data/prepared/curated-components-with-pyramid-20261129`. It contains
+eight reviewed records: seven train across four families, one unchanged
+development-loss record. The new Pyramid source is an exact extracted parser
+fixture, not full-framework integration. All eight fit4096tokens with actual
+MiMo and Qwen tokenizers and pass masks/reference rendering and bundle checks.
+The new record embeds upstream license/copyright notices in source metadata;
+retain that metadata when transferring source. All previous bundles remain
+preserved. [Source-bound review](../reports/curated-pyramid-parser-component.json).
+Actual receiving-PC hardware qualification remains required before training.

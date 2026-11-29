@@ -109,3 +109,21 @@ six records are a byte-identical prefix; their original task families and
 the Auto Buddy loss split remain unchanged. The portable bundle verifies
 exactly. Three training families from one repository remain insufficient
 evidence of useful specialization; no actual pretrained/GPU training started.
+
+
+## New native expert capture from verified public source code
+
+The eighth [approved component](../reports/curated-pyramid-parser-component.json)
+is a fresh four-call Hermes terminal/patch demonstration on an exact extracted
+Pyramid parser fixture. It is not a relabeled NVIDIA/OpenHands trajectory. The
+actual native red/patch/green/empty-value-probe results match independent
+controls and the verified upstream fix. No source thought-tool content or
+whole-framework completion claim enters this record. Authored context/final
+explicitly disclose the extraction, minimal test import binding and local-only
+scope. Upstream source notices are preserved in metadata and the private bundle.
+
+Original seven records remain an exact byte prefix; the new eighth source
+retains the entire new native capture with unchanged tools/calls/results. All
+eight pass actual MiMo/Qwen reference rendering,4096-token admission and offset
+exclusions. The unchanged Auto Buddy loss split remains a development split,
+not an unseen benchmark. Related upstream parsing commits remain one family.

@@ -1,6 +1,6 @@
 # Independent coding-data candidates
 
-The current approved bundle contains seven curated components: four API training records, one Local AI training record, one Book Search training record and one unchanged Auto Buddy loss-evaluation record. More independent coding families are needed. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
+The current approved bundle contains eight curated components: four API training records, one Local AI training record, one Book Search training record, one extracted Pyramid parser training record and one unchanged Auto Buddy loss-evaluation record. More independent coding families are needed. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
 
 ## Local AI text-chunk budget
 
@@ -62,3 +62,39 @@ headers and reasoning spans. Seven-component split/bundle verification passes:
 six training records in three families and the unchanged Auto Buddy loss
 record. Prior source/prepared/bundle snapshots remain intact. The new family
 is now training data and must never be presented as unseen behavioral evaluation.
+
+
+## Extracted Pyramid request-parameter parser
+
+Family: `pyramid-request-param-equals-development`. This adds a second
+upstream code origin, not a fully integrated second application. The exact
+parser and Python3 helpers are extracted from Pylons/pyramid base
+`00f80cd6d2301720792b6448909aaed3895821e7`; the unchanged selected13-test class
+comes from verified upstream fix `afa8a7457384aeb2c621b65f3acccce1ec28c3b9`.
+A disclosed minimal import binding directs the original tests to that exact
+extracted parser. No full Pyramid installation is claimed.
+
+The [approved new expert capture](../reports/curated-pyramid-parser-component.json)
+contains four actual native Hermes calls: run the supplied failing regression,
+patch only `parser_fixture.py`, rerun all13fixture tests and execute an actual
+empty-value request-matching probe. Independent controls establish red1failed/
+12passed, green13passed and a successful empty-value probe. Before/after four-file
+hashes match the separately qualified fixture; final parser and test class
+ASTs match the actual upstream fix. The test and fixture license are unchanged.
+
+Task, chosen actions and final are expert-authored; no dedicated teacher-model
+API call or autonomous32-tool model episode occurred. Every selected call,
+result and actual tool schema remains unchanged. Only the isolated fixture
+repair is approved. The long NVIDIA trajectory, its thought-tool messages
+and its whole-framework success claims remain outside training. The new
+record's source metadata embeds the original source license and copyright
+notices, so the portable source bundle preserves them too.
+
+The final canonical record fits2,089MiMo tokens with383targets and2,386Qwen
+tokens with471targets. All eight records pass both actual tokenizers, exact
+reference rendering, offset exclusions and split/bundle verification without
+truncation. Seven records train across four families; the Auto Buddy loss
+record is unchanged. Earlier seven-record snapshots are preserved byte for
+byte. Related Pyramid parsing tasks/followups belong to this same development
+family and cannot later be called unseen behavioral tests. This corpus is
+still small; no sufficient-data or model-improvement claim is established.

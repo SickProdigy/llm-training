@@ -1,7 +1,7 @@
 # First structured public candidate: Pyramid parameter parsing
 
-Disposition: **reviewed candidate, not approved training data**. The seven
-existing approved components and reserved behavioral families are unchanged.
+Disposition: **reviewed candidate, not approved training data**. The earlier seven
+approved components and reserved behavioral families are unchanged.
 
 The [NVIDIA source](https://huggingface.co/datasets/nvidia/Nemotron-SWE-v1)
 preview includes UUID `d9b25ae1-d81a-ca4d-903a-b0f01b0e1c2b` for
@@ -127,3 +127,12 @@ the verified upstream repair and its actual regression, with honest isolated
 parser scope and its own real native calls; no such training record has been
 added yet. Related parsing commits must remain in one development family,
 not be split across training and an allegedly unseen evaluation.
+
+
+A [new separately captured expert component](../reports/curated-pyramid-parser-component.json)
+now uses the verified upstream repair in an exact isolated parser fixture.
+Four new real Hermes calls demonstrate red, patch, green13tests and an actual
+empty-value request probe. Its truthful limited final, source notices and
+actual capture are approved separately. This does not approve the original
+public trajectory, qualify full Pyramid integration or turn its related
+parsing family into unseen evaluation data.

@@ -1,0 +1,172 @@
+{
+  "classification": "Eighth approved curated component, fourth training family; exact extracted Pyramid parser expert demonstration, not full-framework or autonomous model output",
+  "source_sha256": "dd067367f3380bffc37a66ec4de8dccc5dae1b8b5f7f791a7a421b639b44d40f",
+  "source_capture_sha256": "2cbe1bdd5828eb269421317e544ad44c031c7f706d2bc8b6970c049ebfb42576",
+  "source_review_sha256": "51105bf6f414a4a9407822874a2b7f628bd9ac6c6e986ecb788795c498fa18f7",
+  "actual_native_calls": 4,
+  "new_dedicated_teacher_model_calls": 0,
+  "new_forge_mutations": 0,
+  "original_seven_records_byte_prefix_preserved": true,
+  "prior_sources_prepared_and_bundles_unchanged": true,
+  "new_family": "pyramid-request-param-equals-development",
+  "training_records": 7,
+  "training_family_count": 4,
+  "upstream_code_origins": [
+    "nicotineplus-plugins",
+    "Pylons/pyramid"
+  ],
+  "eval_records": 1,
+  "eval_scope": "Unchanged Auto Buddy development-loss family, not unseen behavior",
+  "record_encoding": {
+    "mimo": [
+      {
+        "id": "api-upstream-issue-curated-20261128",
+        "tokens": 1269,
+        "supervised_tokens": 373,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "autobuddy-personal-fork-curated-20261128",
+        "tokens": 860,
+        "supervised_tokens": 141,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-local-code-and-tests-curated-20261128",
+        "tokens": 3488,
+        "supervised_tokens": 1148,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-branch-commit-pr-curated-20261128",
+        "tokens": 2842,
+        "supervised_tokens": 808,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-write-scope-recovery-diagnostic-curated-20261129",
+        "tokens": 3588,
+        "supervised_tokens": 2181,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "localai-chunk-budget-native-expert-curated-20261129",
+        "tokens": 3423,
+        "supervised_tokens": 507,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "booksearch-provider-envelope-native-expert-curated-20261129",
+        "tokens": 3506,
+        "supervised_tokens": 783,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "pyramid-parser-upstream-fix-native-expert-curated-20261129",
+        "tokens": 2089,
+        "supervised_tokens": 383,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      }
+    ],
+    "qwen35": [
+      {
+        "id": "api-upstream-issue-curated-20261128",
+        "tokens": 1491,
+        "supervised_tokens": 400,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "autobuddy-personal-fork-curated-20261128",
+        "tokens": 1083,
+        "supervised_tokens": 169,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-local-code-and-tests-curated-20261128",
+        "tokens": 3644,
+        "supervised_tokens": 1102,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-branch-commit-pr-curated-20261128",
+        "tokens": 3144,
+        "supervised_tokens": 908,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "api-write-scope-recovery-diagnostic-curated-20261129",
+        "tokens": 3679,
+        "supervised_tokens": 2070,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "localai-chunk-budget-native-expert-curated-20261129",
+        "tokens": 3743,
+        "supervised_tokens": 611,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "booksearch-provider-envelope-native-expert-curated-20261129",
+        "tokens": 3811,
+        "supervised_tokens": 872,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      },
+      {
+        "id": "pyramid-parser-upstream-fix-native-expert-curated-20261129",
+        "tokens": 2386,
+        "supervised_tokens": 471,
+        "rendering_equals_reference": true,
+        "forbidden_span_targets": 0
+      }
+    ]
+  },
+  "bundle_verification": {
+    "passed": true,
+    "format": 1,
+    "files_verified": 4,
+    "train_records": 7,
+    "eval_records": 1,
+    "synthetic_only_smoke": false,
+    "source_and_split_revalidated": true,
+    "training_hardware_qualified": false
+  },
+  "control_results": {
+    "red": {
+      "exit_code": 1,
+      "summary": "1 failed, 12 passed in 0.02s",
+      "log_sha256": "5cde13a71b61f2814d1473201f2a986db652eae4bd5b5bb8b1da9339d9d502d2"
+    },
+    "green": {
+      "exit_code": 0,
+      "summary": "13 passed in 0.01s",
+      "log_sha256": "edf3d333fef3a773826ab22829091a2348d9f8a79032da0074fd997d1b9f76d9"
+    },
+    "empty-value": {
+      "exit_code": 0,
+      "summary": "empty-value request probe passed",
+      "log_sha256": "6934f168ea7f52eecb1ed97b51feba3a4e5ec93de56f73154e751bcc877710b0"
+    }
+  },
+  "new_scope": "Exact extracted parser/helper/upstream13test fixture; genuine new native dispatch with red, upstream patch, green and empty-value probe; no full framework or publication claim",
+  "license_and_copyright_preserved_in_source_metadata": true,
+  "public_NVIDIA_history_admitted": false,
+  "pretrained_training_started": false,
+  "training_hardware_qualified": false,
+  "production_or_owner_changes": false,
+  "limits": "Eight small components across four families, two upstream code origins. The Pyramid case is an extracted fixture, not an integrated second application. No sufficient-corpus, pretrained/GPU training or model-quality claim."
+}
