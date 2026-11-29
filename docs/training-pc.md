@@ -64,8 +64,8 @@ headers and reasoning remain excluded. Inference rendering is unchanged.
 `reports/qwen35-tokenizer-mask-audit.json` records real tokenizer counts for
 all six components (maximum 3743/4096), offset checks and 12 additional
 rendering cases. This is tokenizer qualification, not a Qwen optimizer,
-GPU-fit or model-quality result. Real-tokenizer optimizer/save/resume
-qualification remains pending.
+GPU-fit or model-quality result. The subsequent CPU optimizer/save/resume check with this actual tokenizer
+also passed; see below. Actual pretrained-model/GPU qualification remains pending.
 
 Reproduce with a local tokenizer-only snapshot in
 `artifacts/qwen35-4b-tokenizer-reference`: download only `chat_template.jinja`,
@@ -75,3 +75,38 @@ Run `CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python
 scripts/audit_qwen35_tokenizer.py PATH_TO_APPROVED_JSONL` from this repository.
 The script regenerates the sanitized positive audit report; private records
 remain local. Preserve the separately recorded default-template negative.
+
+
+### Qwen tokenizer CPU optimizer and resume (2026-11-29)
+
+`scripts/cpu_smoke.py` now accepts an explicit `--template-family qwen35`;
+it verifies the tokenizer snapshot against the committed file hashes before
+loading it and compares the selected loss template against that original.
+The existing MiMo smoke commands retain their template selection.
+
+The completed run used a tiny random Qwen3.5 hybrid architecture, CPU FP32,
+all six approved components at a 4096-token limit, five training records and
+one development-loss record. It completed two optimizer steps, saved adapters
+and both checkpoints, then restored checkpoint 1 and completed step 2.
+Source tokens/labels survived processing and collation in both invocations.
+
+```sh
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/uv run --frozen --no-sync python scripts/cpu_smoke.py \
+  --architecture qwen35 --tag actual-qwen-tokenizer-20261129 \
+  --tokenizer-path artifacts/qwen35-4b-tokenizer-reference --template-family qwen35 \
+  --data data/private/curated-localai-chunk-20261129/components-with-localai.jsonl \
+  --holdout nicotine-autobuddy-idempotency-settings-development --max-length 4096
+```
+
+Use a fresh tag when reproducing; existing work directories are never overwritten.
+`reports/cpu-smoke-qwen35-actual-qwen-tokenizer-20261129.json` records the run.
+An additional inspection in `reports/qwen35-real-tokenizer-optimizer-audit.json`
+checked all eight saved optimizer states at steps 1 and 2, their finite values,
+and all eight adapter tensors changing between those steps. The final adapter
+was copied privately after the uninterrupted run and before resumed training
+completed; comparing those tensors against the resumed final adapter gave
+maximum absolute error 0.0. Private snapshots/checkpoints remain ignored.
+
+This proves software mechanics using real token IDs, not pretrained Qwen
+quality, full-model memory fit, CUDA kernels or an unseen behavioral result.
+The six-component corpus remains too narrow to establish useful specialization.

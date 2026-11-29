@@ -27,6 +27,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--architecture", choices=["gpt2", "qwen35"], default="gpt2")
 parser.add_argument("--tag", default="")
 parser.add_argument("--tokenizer-path", help="Optional already-downloaded pinned real tokenizer for conversion qualification")
+parser.add_argument("--template-family", choices=["mimo", "qwen35"], default="mimo",
+                    help="Explicit pinned template pair for real-tokenizer qualification")
 parser.add_argument("--data", help="Optional reviewed source JSONL; remains a random-model software smoke")
 parser.add_argument("--holdout", action="append", help="Original task family held out from custom smoke data")
 parser.add_argument("--max-length", type=int, default=1024)
@@ -57,6 +59,14 @@ tokenizer = PreTrainedTokenizerFast(tokenizer_object=backend, unk_token="<|unk|>
                                    pad_token="<|pad|>", eos_token="<|end|>")
 tokenizer.add_special_tokens({"additional_special_tokens": ["<|user|>", "<|assistant|>", "<|tool|>", "<|system|>"]})
 tokenizer.chat_template = """{% if tools %}Tools:{{ tools | tojson }}\n{% endif %}{% for message in messages %}{{ '<|' + message.role + '|>' }}{% if message.tool_calls %}{{ message.tool_calls | tojson }}{% else %}{{ message.content or '' }}{% endif %}{{ '<|end|>' }}{% endfor %}{% if add_generation_prompt %}{{ '<|assistant|>' }}{% endif %}"""
+if args.template_family == "qwen35" and not args.tokenizer_path:
+    parser.error("Qwen template qualification requires its pinned real tokenizer")
+if args.tokenizer_path and args.template_family == "qwen35":
+    snapshot = json.loads((root / "reports/qwen35-tokenizer-source.json").read_text())
+    for name, entry in snapshot["files"].items():
+        payload = (Path(args.tokenizer_path) / name).read_bytes()
+        if len(payload) != entry["bytes"] or hashlib.sha256(payload).hexdigest() != entry["sha256"]:
+            raise ValueError(f"Pinned Qwen tokenizer mismatch: {name}")
 if args.tokenizer_path:
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer_path, trust_remote_code=False, local_files_only=True)
     if tokenizer.pad_token_id is None:
@@ -93,10 +103,13 @@ c = {"model_id": str(model_root), "revision": "0"*40, "local_source_sha256": dig
 if args.architecture == "qwen35":
     c.update(loader="image_text", target_modules=["q_proj", "k_proj", "v_proj", "o_proj"], exclude_modules=".*visual.*")
 if args.tokenizer_path:
-    selected = root / "templates/mimo-assistant-loss.jinja"
-    c.update(chat_template_file="templates/mimo-assistant-loss.jinja",
+    selected_name = f"templates/{args.template_family}-assistant-loss.jinja"
+    selected = root / selected_name
+    c.update(chat_template_file=selected_name,
              chat_template_sha256=hashlib.sha256(selected.read_bytes()).hexdigest(), loss_mode="assistant_mask")
-    reference = (root / "templates/mimo-llama-reference.jinja").read_text()
+    reference = ((Path(args.tokenizer_path) / "chat_template.jinja").read_text()
+                 if args.template_family == "qwen35"
+                 else (root / "templates/mimo-llama-reference.jinja").read_text())
     for line in source.read_text().splitlines():
         if not line.strip():
             continue
@@ -119,6 +132,8 @@ assert first["source_token_lengths"] == second["source_token_lengths"]
 report = {"passed": True, "random_tiny_model_only": True, "no_weights_downloaded": True,
           "architecture": args.architecture,
           "real_tokenizer": bool(args.tokenizer_path),
+          "template_family": args.template_family if args.tokenizer_path else None,
+          "selected_template_sha256": c.get("chat_template_sha256"),
           "data_is_synthetic_fixture": manifest["synthetic_only_smoke"],
           "data_source_sha256": manifest["source_sha256"],
           "train_records": len(manifest["train_ids"]), "eval_records": len(manifest["eval_ids"]),

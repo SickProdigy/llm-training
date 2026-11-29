@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "random_tiny_model_only": true,
+  "no_weights_downloaded": true,
+  "architecture": "qwen35",
+  "real_tokenizer": true,
+  "template_family": "qwen35",
+  "selected_template_sha256": "dcf9b1e90b26fabb029ff380ff2cda9f9bb5c0de4d8886fa230ba402b5533ac8",
+  "data_is_synthetic_fixture": false,
+  "data_source_sha256": "adcfdc0a0c5ce84b7c548fc542b9ef4ec9c4ecbe2ed5d086f2f7964d4ec1e116",
+  "train_records": 5,
+  "eval_records": 1,
+  "max_length": 4096,
+  "trainer_source_sha256": "910a609d8f4825bdba29b8585af9db6e1d8c3a2fd28eb6c2b175ec01fb221d1e",
+  "training_and_inference_rendering_equal": true,
+  "processed_and_collated_source_correspondence_passed": true,
+  "source_token_lengths": {
+    "train": [
+      1491,
+      3644,
+      3144,
+      3679,
+      3743
+    ],
+    "eval": [
+      1083
+    ]
+  },
+  "GPU_training_qualified": false,
+  "real_Hermes_quality_tested": false,
+  "optimizer_steps_initial": 2,
+  "resumed_from_step": 1,
+  "global_step_after_resume": 2,
+  "prompt_masking_guard_passed": true,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "random_tiny_model_only": true,
+  "real_Qwen_tokenizer": true,
+  "checkpoints": {
+    "1": {
+      "optimizer_parameter_states": 8,
+      "adam_steps": [
+        1
+      ],
+      "all_states_finite": true
+    },
+    "2": {
+      "optimizer_parameter_states": 8,
+      "adam_steps": [
+        2
+      ],
+      "all_states_finite": true
+    }
+  },
+  "changed_adapter_tensors_from_step1_to2": 8,
+  "adapter_tensor_count": 8,
+  "initial_vs_resumed_final_max_absolute_error": 0.0,
+  "initial_adapter_captured_before_resume_completed": true,
+  "GPU_or_pretrained_model_qualified": false,
+  "cpu_smoke_report": "cpu-smoke-qwen35-actual-qwen-tokenizer-20261129.json"
+}
