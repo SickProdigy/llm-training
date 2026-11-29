@@ -1,0 +1,80 @@
+{
+  "classification": "Actual alternate-stack CPU hybrid-model/tokenizer optimizer/save/resume qualification; not pretrained or GPU training",
+  "passed": true,
+  "actual_candidate_packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "dependency_lock_file": "experiments/p100-cu126/uv.lock",
+  "dependency_lock_sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989",
+  "model": "Tiny random two-layer Qwen3.5 hybrid, actual pinned Qwen4B tokenizer/template; not pretrained4Bweights",
+  "reviewed_source_records": 8,
+  "training_records": 7,
+  "eval_records": 1,
+  "eval_scope": "Unchanged development-loss record, not unseen behavioral evaluation",
+  "actual_source_token_lengths": {
+    "train": [
+      1491,
+      3644,
+      3144,
+      3679,
+      3743,
+      3811,
+      2386
+    ],
+    "eval": [
+      1083
+    ]
+  },
+  "maximum_training_context": 4096,
+  "source_processed_and_collated_tokens_labels_preserved": true,
+  "reference_rendering_equal": true,
+  "checkpoint_optimizer_checks": {
+    "1": {
+      "parameter_states": 8,
+      "Adam_steps": [
+        1
+      ],
+      "finite": true
+    },
+    "2": {
+      "parameter_states": 8,
+      "Adam_steps": [
+        2
+      ],
+      "finite": true
+    }
+  },
+  "changed_adapter_tensors_from_step1_to2": 8,
+  "adapter_tensor_count": 8,
+  "final_adapter_equals_resumed_checkpoint2": true,
+  "uninterrupted_vs_resumed_exact_adapter_equality_measured": false,
+  "optional_snapshot_observation": "Late watcher refused to snapshot an already completed initial result, so no uninterrupted-versus-resumed equality claim. No replay was performed for that optional observation.",
+  "CPU_inspection_reader_torch": "2.15.0+cpu",
+  "optimizer_and_model_execution_torch": "2.14.0+cu126",
+  "terminal_runtime": {
+    "exit_code": 0,
+    "OOMKilled": false,
+    "running": false,
+    "started": "2026-11-29T23:41:55.499706018Z",
+    "finished": "2026-11-29T23:47:12.036820848Z",
+    "CPU_memory_limit": 12884901888,
+    "memory_swap_limit": 12884901888,
+    "elapsed_seconds": 316.70761370658875
+  },
+  "container_isolation": "runc,no network,noGPUdevices,repo/environmentRO;onlyfresh qualification subtreeRW;12GiBmemory,noextraswap,2CPU;helperremovedafterstatecapture",
+  "source_run_contract_sha256": "675d5df215da3938fe5d4ed43546369f2a040e7ff222997d29ad06f8c03fce60",
+  "smoke_script_sha256": "985aabe76a4490b5a0a52fa58b2b8c0a79bd070f3746a42a334af510581ae6db",
+  "software_tests": 70,
+  "physical_GPU_kernels_executed": false,
+  "GPU_memory_fit_or_model_quality_qualified": false,
+  "main_environment_or_production_changed": false,
+  "limits": "CPU FP32 code-path qualification under the actualCUDAflavoured environment is not a P100FP16/NF4kernel or real-model fit test. Firsttwo sampled optimizerbatches do not establish4096token worstcase headroom.",
+  "pretrained_weights_downloaded": false,
+  "pretrained_model_training_started": false,
+  "random_tiny_CPU_optimizer_executed": true
+}

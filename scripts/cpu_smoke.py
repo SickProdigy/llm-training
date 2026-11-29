@@ -19,7 +19,7 @@ from tokenizers import Tokenizer, models, pre_tokenizers
 from transformers import AutoTokenizer, GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
 
 from hermes_training.data import digest, prepare
-from hermes_training.training import run
+from hermes_training.training import dependency_lock, run
 
 torch.set_num_threads(2)
 torch.manual_seed(3407)
@@ -32,6 +32,10 @@ parser.add_argument("--template-family", choices=["mimo", "qwen35"], default="mi
 parser.add_argument("--data", help="Optional reviewed source JSONL; remains a random-model software smoke")
 parser.add_argument("--holdout", action="append", help="Original task family held out from custom smoke data")
 parser.add_argument("--max-length", type=int, default=1024)
+parser.add_argument("--dependency-lock-file", help="Explicit repository-relative lock for an alternate installed stack")
+parser.add_argument("--dependency-lock-sha256", help="Required content pin for the selected alternate lock")
+parser.add_argument("--report-output", type=Path, help="Optional fresh report path for an isolated helper")
+parser.add_argument("--work-output", type=Path, help="Optional fresh artifact directory inside an isolated writable mount")
 args = parser.parse_args()
 if args.tag and not re.fullmatch(r"[a-z0-9-]+", args.tag):
     parser.error("tag must contain lowercase letters, digits or hyphens")
@@ -39,13 +43,25 @@ if bool(args.data) != bool(args.holdout):
     parser.error("custom --data and --holdout must be supplied together")
 if not 1 <= args.max_length <= 4096:
     parser.error("CPU smoke max-length must be between1 and4096")
+if bool(args.dependency_lock_file) != bool(args.dependency_lock_sha256):
+    parser.error("alternate dependency lock requires both file and SHA-256")
+lock_config = {} if not args.dependency_lock_file else {
+    "dependency_lock_file": args.dependency_lock_file,
+    "dependency_lock_sha256": args.dependency_lock_sha256,
+}
+selected_lock = dependency_lock(lock_config)
 root = Path(__file__).resolve().parents[1]
 source = Path(args.data).resolve() if args.data else root / "examples/illustrative.jsonl"
 holdouts = args.holdout or ["example-heldout"]
 suffix = "" if args.architecture == "gpt2" else "-qwen35"
 if args.tag:
     suffix += "-" + args.tag
-work = root / ("artifacts/cpu-smoke" + suffix)
+report_path = args.report_output or root / ("reports/cpu-smoke" + suffix + ".json")
+if report_path.exists() or report_path.is_symlink():
+    parser.error("report exists; preserve it and select a fresh path")
+work = args.work_output or root / ("artifacts/cpu-smoke" + suffix)
+if work.is_symlink():
+    parser.error("work directory must not be a symlink")
 work.mkdir(parents=True, exist_ok=False)
 model_root = work / "tiny-model"
 vocab = {"<|pad|>": 0, "<|unk|>": 1, "<|end|>": 2, "<|user|>": 3,
@@ -100,6 +116,7 @@ c = {"model_id": str(model_root), "revision": "0"*40, "local_source_sha256": dig
      "loader": "causal", "dtype": "fp32", "cpu_smoke": True, "max_length": args.max_length,
      "max_steps": 2, "rank": 2, "seed": 3407, "minimum_free_GiB": 100,
      "save_steps": 1, "gradient_accumulation_steps": 1, "target_modules": ["c_attn"]}
+c.update(lock_config)
 if args.architecture == "qwen35":
     c.update(loader="image_text", target_modules=["q_proj", "k_proj", "v_proj", "o_proj"], exclude_modules=".*visual.*")
 if args.tokenizer_path:
@@ -130,6 +147,8 @@ assert second["global_step"] == 2
 assert first["processed_and_collated_source_correspondence_passed"] and second["processed_and_collated_source_correspondence_passed"]
 assert first["source_token_lengths"] == second["source_token_lengths"]
 report = {"passed": True, "random_tiny_model_only": True, "no_weights_downloaded": True,
+          "dependency_lock_file": selected_lock["file"],
+          "dependency_lock_sha256": selected_lock["sha256"],
           "architecture": args.architecture,
           "real_tokenizer": bool(args.tokenizer_path),
           "template_family": args.template_family if args.tokenizer_path else None,
@@ -147,5 +166,6 @@ report = {"passed": True, "random_tiny_model_only": True, "no_weights_downloaded
           "global_step_after_resume": second["global_step"],
           "prompt_masking_guard_passed": True,
           "packages": json.loads((output / "run-contract.json").read_text())["packages"]}
-(root / ("reports/cpu-smoke" + suffix + ".json")).write_text(json.dumps(report, indent=2) + "\n")
+report_path.parent.mkdir(parents=True, exist_ok=True)
+report_path.write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))

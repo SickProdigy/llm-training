@@ -1,7 +1,7 @@
 # P100 CUDA 12.6 candidate stack
 
-Status: **installed and compiled-target inspected without GPU access; device
-training remains unqualified**.
+Status: **installed; compiled targets and CPU Qwen optimizer/resume qualify;
+physical GPU training remains unqualified**.
 This separate project preserves a reproducible alternative to the main
 CUDA13.2/BF16 stack. Its packages are now installed in a separate ignored
 environment; no physical GPU kernel or pretrained-model training has run.
@@ -56,8 +56,8 @@ use this project without injecting the main `train` extra. See the
 This corrects lock attribution; it does not qualify CUDA or enable QLoRA.
 
 Installation and compiled-target inspection now pass without GPU access.
-Before real training, qualify the CPU model/tokenizer/optimizer path under this
-actual stack; capture fresh full production/Codex/model/runtime state; pass the tiny
+The CPU model/tokenizer/optimizer path now passes under this actual stack.
+Before real training, capture fresh full production/Codex/model/runtime state; pass the tiny
 FP16 device prerequisite; then measure actual architecture-specific forward,
 backward, optimizer, save/resume and peak memory behavior. Keep unqualified
 Triton/FlashAttention/torch.compile paths out of a Pascal eager-reference
@@ -106,10 +106,10 @@ plans retain the training lock and merge receipts record actual merge-library
 versions. Old checkpoints whose trainer/contract differs are not silently
 resumed under the changed runner.
 
-The new lock is installed, but its model/tokenizer/optimizer path remains
-unqualified. The existing optimizer/save/resume receipt uses the main CPU
-PyTorch2.15 environment and a tiny random fixture, not this
-PyTorch2.14/CUDA12.6 candidate. The negative test deliberately selects this candidate
+The earlier optimizer/save/resume receipt used the main CPU PyTorch2.15
+environment. A separate [actual candidate CPU check](../../reports/p100-cu126-cpu-model-qualification.json)
+now passes with Torch2.14.0+cu126, the Qwen hybrid architecture and real
+tokenizer. This is a tiny random-model check, not pretrained/GPU training. The negative test deliberately selects this candidate
 under the wrong installed CPU stack and confirms rejection before any
 training-library import or CUDA/model call.
 
@@ -145,3 +145,37 @@ Use `uv python install cpython-3.12.16-linux-x86_64-gnu --no-bin` and
 `uv sync --project experiments/p100-cu126 --frozen --python PORTABLE_PYTHON`.
 Preserve source/lock hashes, actual package versions, the no-GPU boundary and
 terminal status; do not infer device qualification from installation success.
+
+
+## Actual candidate CPU architecture check
+
+The candidate interpreter executed a tiny random Qwen3.5 hybrid using the
+actual pinned Qwen4B tokenizer and all eight reviewed components. Seven
+records train, the unchanged Auto Buddy development-loss record evaluates.
+All source IDs/labels survive trainer processing and collation; reference
+rendering is unchanged. The longest training record is3,811tokens within the
+4,096limit, and was an actual optimizer batch.
+
+The job performs two optimizer steps, saves both checkpoints and adapters,
+resumes checkpoint1to step2, and evaluates again. Independent artifact
+inspection verifies finite optimizer states at steps1and2, all eight adapter
+tensors changing between them, and final adapter equality to the resumed
+checkpoint2. An optional late snapshot watcher refused to guess at an already
+completed initial result: no uninterrupted-versus-resumed equality is claimed
+for this candidate, and no run was replayed just to obtain that observation.
+
+The offline runc helper has no GPU nodes/network/swap, a12GiBmemory bound and
+two CPUs. It completed in316.7seconds including cold imports/setup, exited0
+without OOM and was removed after terminal-state capture. That duration and
+memory cap describe a CPU software fixture, not actual P100performance or
+real-model fit. Metadata/library inspection alone is no longer the only
+evidence, but physical FP16/NF4/device tests remain pending.
+
+`scripts/cpu_smoke.py` accepts explicit `--dependency-lock-file` and
+`--dependency-lock-sha256`, plus fresh `--work-output` and `--report-output`
+paths so a helper can keep the repository read-only and mount only a new
+qualification subtree writable. Existing defaults remain the main lock and
+standard artifact/report directories; existing reports are not overwritten.
+The completed candidate command is retained in
+`artifacts/p100-cu126-install-20261129/cpu-model-qualification/launch.json`.
+Its raw checkpoints/report remain there; the sanitized receipt is linked above.

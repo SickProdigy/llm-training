@@ -203,7 +203,17 @@ is not CUDA execution, architecture training or measured model fit.
 All candidate Python/packages/cache live under
 `artifacts/p100-cu126-install-20261129` (6.82GiBmeasured, approximately871GiBfree).
 The main CPU environment, lock, model configs, production services and driver
-were untouched. Next qualify the model/optimizer path on CPU in this exact
-stack, then capture fresh production/Codex/models/runtime before any physical
+were untouched. The [candidate CPU model/optimizer check](../reports/p100-cu126-cpu-model-qualification.json)
+now passes with the real Qwen tokenizer and eight reviewed records. Next
+capture fresh production/Codex/models/runtime before any physical
 GPU prerequisite or model-fitting job. QLoRA remains explicitly unsupported
 by the runner until its separate implementation/qualification.
+
+
+The alternate-stack CPU run proves real model-loading, source/mask preservation,
+optimizer/checkpoint/resume API compatibility with Torch2.14.0+cu126. It uses
+FP32 and a tiny random hybrid, so it does not qualify P100FP16, NF4, real4B/9B
+weights or memory fit. The actual CUDA-flavoured package ran entirely without
+GPU access. Main-stack70tests also pass. The optional adapter snapshot missed
+its observation window and refused to make an equality claim; actual step
+states, finite updates and final-versus-resumed-checkpoint equality were checked.
