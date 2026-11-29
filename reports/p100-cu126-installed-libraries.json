@@ -1,0 +1,78 @@
+{
+  "classification": "Isolated candidate installation and actual compiled-library qualification; no device or model training qualification",
+  "passed": true,
+  "installed_environment": "artifacts/p100-cu126-install-20261129/environment",
+  "portable_python": "3.12.16 Linuxx86-64 standalone, pinned uv catalog release20261124",
+  "candidate_lock_sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989",
+  "main_lock_sha256_unchanged": "cbd8f27af29f1be3ef84a3e106eee593f15d09c5fb1d0b67b318c4ce45c52e45",
+  "actual_library_inspection": {
+    "passed": true,
+    "scope": "Installed candidate metadata, CPU-only dynamic library load and compiled-target inspection; no GPU kernels, model weights or tensors executed",
+    "python": "3.12.16",
+    "selected_dependency_lock": {
+      "file": "experiments/p100-cu126/uv.lock",
+      "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+    },
+    "versions": {
+      "torch": "2.14.0+cu126",
+      "transformers": "5.24.1",
+      "trl": "1.19.0",
+      "peft": "0.22.0",
+      "datasets": "5.2.0",
+      "accelerate": "1.16.0"
+    },
+    "bitsandbytes": "0.49.0",
+    "Torch_CUDA": "12.6",
+    "torch_compiled_arch_flags": "sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90",
+    "cuDNN_runtime_version": 91002,
+    "physical_GPU_device_nodes": 0,
+    "CUDA_available_expected_false": false,
+    "bnb_CUDA126_library_sha256": "f32d6c1a7c06b78b4e72d72d78edce7ee377a64bb3f08815d8afbf40b963d413",
+    "bnb_CUDA126_cubin_sm60_present": true,
+    "bnb_CUDA126_library_dlopen": true,
+    "bnb_fp16_NF4_symbols_present": [
+      "cquantize_blockwise_fp16_nf4",
+      "cdequantize_blockwise_fp16_nf4"
+    ],
+    "cuobjdump_list_sha256": "f06c2d78e2686b4b360aaaf9017557b3824f0a07c2fff5764ee1bab0cdb11147",
+    "actual_GPU_qualification": false,
+    "model_memory_or_quality_qualified": false
+  },
+  "terminal_status_reconciled": {
+    "exit_code": 0,
+    "container_removed": true,
+    "authority": "Docker die event matched exact launched container ID",
+    "observer_timeout_seconds": 180,
+    "probe_replayed": false,
+    "event_actions": [
+      "exec_create: cat /proc/1/io",
+      "exec_start: cat /proc/1/io",
+      "exec_die",
+      "die",
+      "destroy"
+    ]
+  },
+  "main_environment_torch_unchanged": "2.15.0+cpu",
+  "installed_allocated_bytes_including_cache_and_python": 7323541504,
+  "free_after_install_GiB": 871.5,
+  "free_at_report_GiB": 871.49,
+  "storage_reserve_GiB": 100,
+  "inspection_image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+  "inspection_isolation": "runc, no network, no GPUdevice nodes, readonly repo/env, only inspection reports RW,3GiBmemory/noextraswap,2CPU,temporaryHOME",
+  "cuobjdump_source": "https://developer.download.nvidia.com/compute/cuda/redist/redistrib_12.6.3.json",
+  "cuobjdump_version": "12.6.77",
+  "cuobjdump_archive_sha256": "54d0edf14284249baf8e2db1c26c71d079ad7afd1f41779e22f239ff9e8bf60f",
+  "observer_timeout_interpretation": "Outer180s observer expired during cold library inspection/teardown. Matched actual Docker die event confirms exit0 and removal; original probe was not restarted/replayed. Private timeout/log/event receipts preserved.",
+  "new_model_weights_downloaded": false,
+  "actual_GPU_kernels_or_model_training_started": false,
+  "production_packages_driver_or_services_changed": false,
+  "all_exact_helpers_removed": true,
+  "remaining": [
+    "CPU hybrid-model/tokenizer optimizer/save/resume qualification under this actual alternate environment",
+    "Fresh full production/Codex/models/runtime capture before any physical GPU job",
+    "P100FP16 prerequisite, architecture-specific CUDA math and measured4B/9B fit",
+    "Explicit separate QLoRA implementation/validation ifneeded;quantizationstillrejected",
+    "Broader approved data and fresh unseen base/adapter/GGUF evaluation"
+  ],
+  "limits": "sm60cubin and FP16/NF4symbols plus dynamiclibraryload prove installed binary capabilities, not correct P100execution,driverfeaturecompatibility,memoryfit,trainingstability or model quality."
+}

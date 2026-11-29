@@ -162,8 +162,10 @@ bitsandbytes0.49.0 while retaining the existing other training-library pins.
 The actual read-only inventory remains P10016GB/driver535.261.03.
 
 [Metadata and resolution receipt](../reports/p100-cu126-stack-metadata.json).
-No alternate packages, pretrained weights, model loader or CUDA kernels were
-installed/executed, and no root lock/config or production driver changed.
+That initial metadata review did not install packages or execute a loader or
+CUDA kernels. The subsequent isolated installation and binary inspection are
+recorded below; no pretrained weights or physical GPU job have run, and the
+root lock/config and production driver remain unchanged.
 Actual FP16/Pascal/kernel/memory qualification remains required. Explicit alternate-lock attribution and installed core-package checks are
 now implemented; the [software receipt](../reports/explicit-dependency-lock-software.json)
 includes a cold-process mismatch rejection and a real tiny CPU resume/merge.
@@ -187,3 +189,21 @@ its root training extras. Run/resume contracts and merge/export metadata
 retain actual lock identity; merge-library versions are reported separately.
 A new prospective P100 FP16 plan was generated against the actual eight-record
 prepared dataset without executing it. Hardware/model fit remains unqualified.
+
+
+### CUDA12candidate installed and inspected (2026-11-29)
+
+The [installed-library receipt](../reports/p100-cu126-installed-libraries.json)
+now supersedes metadata-only status for installation and binary inspection.
+Actual Torch and bitsandbytes binaries expose Pascal `sm_60` targets; the
+CUDA12.6bitsandbytes library dynamically loads with FP16/NF4symbols, and
+actual cuDNN reports91002. Inspection ran offline with no GPU nodes. This
+is not CUDA execution, architecture training or measured model fit.
+
+All candidate Python/packages/cache live under
+`artifacts/p100-cu126-install-20261129` (6.82GiBmeasured, approximately871GiBfree).
+The main CPU environment, lock, model configs, production services and driver
+were untouched. Next qualify the model/optimizer path on CPU in this exact
+stack, then capture fresh production/Codex/models/runtime before any physical
+GPU prerequisite or model-fitting job. QLoRA remains explicitly unsupported
+by the runner until its separate implementation/qualification.

@@ -1,13 +1,17 @@
 # P100 CUDA 12.6 candidate stack
 
-Status: **metadata resolution only, not a qualified training environment**.
+Status: **installed and compiled-target inspected without GPU access; device
+training remains unqualified**.
 This separate project preserves a reproducible alternative to the main
-CUDA13.2/BF16 stack. No packages from it have been installed or run on the GPU.
+CUDA13.2/BF16 stack. Its packages are now installed in a separate ignored
+environment; no physical GPU kernel or pretrained-model training has run.
 The main `pyproject.toml`, `uv.lock`, configs and CPU-smoke environment remain
 unchanged. See the [initial metadata evidence](../../reports/p100-cu126-stack-metadata.json)
 from commit81825ed and the [integrated79-package software receipt](../../reports/explicit-dependency-lock-software.json).
 The earlier78-package snapshot is historical; current identity comes from
-the integrated lock and its recorded SHA-256.
+the integrated lock and its recorded SHA-256. The subsequent
+[installed-library receipt](../../reports/p100-cu126-installed-libraries.json)
+records actual compiled-target and dynamic-library inspection.
 
 Pinned candidate:
 
@@ -22,8 +26,8 @@ Pinned candidate:
 The standalone metadata probe originally resolved78packages. The integrated
 candidate now resolves79packages, including the local training CLI as an
 editable dependency, and passes its frozen lock check. Official
-wheel URL/SHA-256 and metadata hashes are recorded. Resolution fetched metadata,
-not model weights or an installed CUDA environment.
+wheel URL/SHA-256 and metadata hashes are recorded. The initial resolution fetched metadata only. A subsequent isolated install
+now provides the candidate libraries; neither stage downloaded model weights.
 
 ## Why this is worth qualifying
 
@@ -51,8 +55,9 @@ use this project without injecting the main `train` extra. See the
 [actual software checks](../../reports/explicit-dependency-lock-software.json).
 This corrects lock attribution; it does not qualify CUDA or enable QLoRA.
 
-Before real training, qualify an isolated installation and its compiled GPU
-targets; capture fresh full production/Codex/model/runtime state; pass the tiny
+Installation and compiled-target inspection now pass without GPU access.
+Before real training, qualify the CPU model/tokenizer/optimizer path under this
+actual stack; capture fresh full production/Codex/model/runtime state; pass the tiny
 FP16 device prerequisite; then measure actual architecture-specific forward,
 backward, optimizer, save/resume and peak memory behavior. Keep unqualified
 Triton/FlashAttention/torch.compile paths out of a Pascal eager-reference
@@ -101,8 +106,42 @@ plans retain the training lock and merge receipts record actual merge-library
 versions. Old checkpoints whose trainer/contract differs are not silently
 resumed under the changed runner.
 
-The new lock is metadata-resolved only. The new optimizer/save/resume check
-uses the existing CPU PyTorch2.15 environment and a tiny random fixture, not this
+The new lock is installed, but its model/tokenizer/optimizer path remains
+unqualified. The existing optimizer/save/resume receipt uses the main CPU
+PyTorch2.15 environment and a tiny random fixture, not this
 PyTorch2.14/CUDA12.6 candidate. The negative test deliberately selects this candidate
 under the wrong installed CPU stack and confirms rejection before any
 training-library import or CUDA/model call.
+
+
+## Actual installation and binary inspection
+
+Measured allocation including portable Python and the candidate cache is
+6.82GiB, under ignored `artifacts/p100-cu126-install-20261129` in this training
+repository. Approximately871GiB remained free. These are training libraries,
+not model weights in the owner's llama.cpp model directory. The main `.venv`
+still reports Torch2.15.0+cpu and the main lock hash is unchanged.
+
+The candidate uses portable CPython3.12.16 from uv's pinned20261124catalog.
+An isolated C11 helper runs that interpreter directly: runc, network disabled,
+no GPU nodes, repository/environment read-only, only inspection reports
+writable,3GiBmemory/noextra swap and temporary HOME. It verifies actual
+Torch2.14.0+cu126/CUDA12.6/cuDNN91002, compiled Torch `sm_60`, and an actual
+`sm_60`cubin in `libbitsandbytes_cuda126.so`. The latter dynamically loads and
+exports FP16 NF4 quantize/dequantize entry points. NVIDIA cuobjdump12.6.77 was
+verified against the official redistributable SHA-256 and inspects the binary
+without CUDA hardware. No model/optimizer or GPU math was executed.
+
+Cold imports/teardown outlasted the outer180-second observer. The same probe
+was followed to its exact Docker `die` event, exit0 and removal; it was not
+restarted. The timeout receipt and original logs/events remain preserved.
+Do not classify that observation timeout as a kernel failure or model score.
+
+The private installer, launchers and inspection source are retained beside
+the environment. To reproduce in another isolated directory, install this
+project's frozen dependencies with explicit `UV_PROJECT_ENVIRONMENT`,
+`UV_CACHE_DIR` and `UV_PYTHON_INSTALL_DIR`, leaving the main environment intact.
+Use `uv python install cpython-3.12.16-linux-x86_64-gnu --no-bin` and
+`uv sync --project experiments/p100-cu126 --frozen --python PORTABLE_PYTHON`.
+Preserve source/lock hashes, actual package versions, the no-GPU boundary and
+terminal status; do not infer device qualification from installation success.
