@@ -2,7 +2,7 @@
 
 Specialize a capable instruction checkpoint for the owner's local coding and configured-Gitea workflow, then measure whether it improves real Hermes tasks. This project contains data checks, pinned training configurations, a resumable LoRA runner and export planning. No real model has been trained. Four reviewed coding/forge component seed examples are prepared privately; a broader coding dataset is still needed.
 
-The original three-component handoff and its byte-identical local relocation check are preserved. The current four-component bundle revalidates source approvals and exact splits; the validator now passes55 unit tests, including exclusion of the reserved behavioral family. No data is uploaded and no training starts. [Original handoff evidence](reports/data-handoff.json), [current publication component](reports/curated-publication-component.json).
+The original three-component handoff and its byte-identical local relocation check are preserved. The current four-component bundle revalidates source approvals and exact splits; the suite now passes60 tests, including exclusion of the reserved behavioral family. No data is uploaded and no training starts. [Original handoff evidence](reports/data-handoff.json), [current publication component](reports/curated-publication-component.json).
 
 ## Current status
 
@@ -32,6 +32,8 @@ uv run --frozen hermes-train plan configs/qwen35-4b-lora.json data/prepared/exam
 The current Debian inference server has a [recorded P100 hardware inventory](reports/local-inference-hardware.json). A [fresh documented compatibility check](reports/local-training-stack-eligibility.json) rejects it for the pinned cu132 training stack before any training: the observed driver is535.261.03 and Pascal support was removed from CUDA13. The production CUDA12 inference path remains separate. Inventory and qualify the actual training PC; a P100 training attempt requires a separately pinned compatible stack.
 
 `hardware` is an inventory report, not proof that the model can train. Run it on the actual training PC. Share GPU name/VRAM, RAM, OS and driver; no tokens or private files are needed.
+
+The [training-PC qualification guide](docs/training-pc.md) adds an active `check-device --dtype bf16` prerequisite for an idle dedicated training GPU. It verifies tiny selected-dtype CUDA math/backward and optimizer updates, requires native BF16 and downloads no model weights. The runner repeats it before non-CPU model loading and keeps separate receipts. A device pass explicitly does not qualify full-model fit, context, LoRA save/resume or actual training hardware. No CUDA check has been run on the production P100.
 
 ## CPU pipeline qualification
 
@@ -87,13 +89,13 @@ HF_HOME="$PWD/artifacts/hf" uv run --frozen --extra train hermes-train plan conf
 HF_HOME="$PWD/artifacts/hf" uv run --frozen --extra train hermes-train train configs/qwen35-4b-lora.json data/prepared/run-001 artifacts/runs/run-001
 ```
 
-An existing run requires an explicit checkpoint, matching config, data hashes, package versions, dependency lock and trainer source:
+An existing run requires an explicit checkpoint, matching config, data hashes, package versions, dependency lock, trainer source and device-prerequisite source:
 
 ```bash
 HF_HOME="$PWD/artifacts/hf" uv run --frozen --extra train hermes-train train configs/qwen35-4b-lora.json data/prepared/run-001 artifacts/runs/run-001 --resume artifacts/runs/run-001/checkpoint-10
 ```
 
-Checkpoints include optimizer and RNG state; two recent checkpoints are retained. The final adapter is under the run's `adapter/`, including its selected tokenizer/template. Training has no implicit CPU offload, telemetry reporter, hub push or forge credentials. BF16 support is checked before downloading weights. The supplied real-model configs require 140 GiB (4B) or 170 GiB (9B) free on each cache/output filesystem at admission, budgeting extra working space above the owner's 100 GiB reserve. These are conservative storage allowances, not VRAM estimates. This initial runner checks the floor at admission, not continuously during every framework allocation.
+Checkpoints include optimizer and RNG state; two recent checkpoints are retained. The final adapter is under the run's `adapter/`, including its selected tokenizer/template. Training has no implicit CPU offload, telemetry reporter, hub push or forge credentials. Native BF16 and tiny CUDA math/optimizer prerequisites are checked before downloading weights. The supplied real-model configs require 140 GiB (4B) or 170 GiB (9B) free on each cache/output filesystem at admission, budgeting extra working space above the owner's 100 GiB reserve. These are conservative storage allowances, not VRAM estimates. This initial runner checks the floor at admission, not continuously during every framework allocation.
 
 The [Compose job](compose.yaml) is an alternative for a dedicated friend/workstation GPU. Build its image on that machine, then use `docker compose run --rm train`. For a qualified background job use `docker compose run -d --name hermes-training-pilot train`, watch `docker logs -f hermes-training-pilot`, and inspect its exit status when done. On the existing shared Debian checkout, source is already server-local; rebuilding the image incorporates source changes. Never start this GPU job alongside the production P100 inference service.
 

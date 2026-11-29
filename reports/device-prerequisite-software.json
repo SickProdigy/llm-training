@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "epoch": 1795931888.3753061,
+  "scope": "Software qualification of tiny CUDA prerequisite and runtime admission integration; no CUDA/GPU hardware qualification",
+  "source_sha256": {
+    "src/hermes_training/device.py": "6bafa9fa446f242a68b1b3f69f921bbebb6c244818c5ebe0649e34925019027c",
+    "src/hermes_training/training.py": "910a609d8f4825bdba29b8585af9db6e1d8c3a2fd28eb6c2b175ec01fb221d1e",
+    "src/hermes_training/cli.py": "96c0095bd8d6970c724dc6b95781444be275f01e74df596ec9cea404500dfc04",
+    "tests/test_device.py": "212c631cd4f5d57f7c27f32a01ff6737fbc0c4d5fa713c831a5dfd6bac00fb37"
+  },
+  "unit_tests_passed": 60,
+  "unit_log_sha256": "9d4dd5081a2b25a9e6343eeb0104ad53000281f833d716f6a838b8ab1dbc5293",
+  "actual_CLI_no_CUDA_rejection": {
+    "passed": true,
+    "actual_CLI_exit": 2,
+    "CPU_only_environment_rejected": true,
+    "pretrained_weights_loaded": false,
+    "GPU_kernels_run": false
+  },
+  "actual_CPU_optimizer_math_test_passed": true,
+  "mocked_CUDA_paths": [
+    "nativeBF16emulation-rejection",
+    "CUDAunavailable-noallocation",
+    "kernelerror-stop",
+    "tinysuccess-notmodelqualified"
+  ],
+  "tiny_random_model_save_resume_passed": true,
+  "tiny_model_report": "cpu-smoke-device-prereq-20261129.json",
+  "tiny_model_report_sha256": "0450ff1b16d1fbe0a77f3b45dd58fd73b3206f9e99a001122346fa13b16042c0",
+  "actual_resume_contract_device_source_binding_verified": true,
+  "pretrained_weights_downloaded": false,
+  "GPU_kernels_run": false,
+  "training_hardware_qualified": false,
+  "model_fit_tested": false,
+  "real_Hermes_quality_tested": false,
+  "free_GiB": {
+    "/config": 106.65396499633789,
+    ".": 891.4283599853516
+  },
+  "primary_BF16_API_documentation": "https://docs.pytorch.org/docs/stable/generated/torch.cuda.is_bf16_supported.html"
+}

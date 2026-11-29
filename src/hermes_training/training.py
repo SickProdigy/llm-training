@@ -9,10 +9,12 @@ import platform
 import re
 import shutil
 import subprocess
+import time
 from collections.abc import Mapping
 from pathlib import Path
 
 from .data import DataError, canonical, digest, verify_prepared
+from .device import check_device
 
 
 def hardware():
@@ -158,13 +160,14 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
         raise DataError("CPU execution is reserved for an explicitly labeled pipeline smoke")
     if not cpu and not torch.cuda.is_available():
         raise DataError("CUDA is unavailable; no implicit CPU spillover for training")
-    if c["dtype"] == "bf16" and (cpu or not torch.cuda.is_bf16_supported()):
+    if c["dtype"] == "bf16" and (cpu or not torch.cuda.is_bf16_supported(including_emulation=False)):
         raise DataError("The selected training device does not support BF16")
     dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[c["dtype"]]
     packages = {n: importlib.metadata.version(n) for n in ("torch", "transformers", "trl", "peft", "datasets", "accelerate")}
     contract = {"config": c, "dataset_manifest_sha256": digest(manifest), "packages": packages,
                 "dependency_lock_sha256": hashlib.sha256((Path(__file__).resolve().parents[2] / "uv.lock").read_bytes()).hexdigest(),
                 "trainer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "device_prerequisite_source_sha256": hashlib.sha256(Path(__file__).with_name("device.py").read_bytes()).hexdigest(),
                 "training_scope": "assistant completions only; tool results and prompts masked"}
     if resume:
         if not output.is_dir() or json.loads((output / "run-contract.json").read_text()) != contract:
@@ -175,8 +178,13 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     else:
         if output.exists():
             raise DataError("Output already exists: use a verified checkpoint to resume, or choose a new run")
+    device_prerequisite = None if cpu else check_device(c["dtype"], torch_module=torch)
+    if not resume:
         output.mkdir()
         (output / "run-contract.json").write_text(json.dumps(contract, indent=2) + "\n")
+    if device_prerequisite is not None:
+        with (output / f"device-prerequisite-{time.time_ns()}.json").open("x") as receipt:
+            receipt.write(json.dumps(device_prerequisite, indent=2) + "\n")
     tokenizer = AutoTokenizer.from_pretrained(c["model_id"], revision=c["revision"], trust_remote_code=False)
     if c.get("chat_template_file"):
         tokenizer.chat_template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_text()

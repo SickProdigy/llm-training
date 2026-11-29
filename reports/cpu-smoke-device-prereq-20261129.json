@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "random_tiny_model_only": true,
+  "no_weights_downloaded": true,
+  "architecture": "gpt2",
+  "real_tokenizer": false,
+  "data_is_synthetic_fixture": true,
+  "data_source_sha256": "2db0f12bd8d5c35a232523a5eb4b77375e0dafdc9633bdf2516befddee56fadd",
+  "train_records": 2,
+  "eval_records": 1,
+  "max_length": 1024,
+  "trainer_source_sha256": "910a609d8f4825bdba29b8585af9db6e1d8c3a2fd28eb6c2b175ec01fb221d1e",
+  "training_and_inference_rendering_equal": null,
+  "processed_and_collated_source_correspondence_passed": true,
+  "source_token_lengths": {
+    "train": [
+      115,
+      162,
+      115,
+      158,
+      188
+    ],
+    "eval": [
+      115,
+      162
+    ]
+  },
+  "GPU_training_qualified": false,
+  "real_Hermes_quality_tested": false,
+  "optimizer_steps_initial": 2,
+  "resumed_from_step": 1,
+  "global_step_after_resume": 2,
+  "prompt_masking_guard_passed": true,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  }
+}
