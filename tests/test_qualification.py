@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -60,3 +61,25 @@ class QualificationTests(unittest.TestCase):
             with self.assertRaises(DataError):
                 qualification_plan(ROOT / "configs/qwen35-4b-lora.json", data, root / "not-created")
             self.assertFalse((root / "not-created").exists())
+
+
+class AlternateQualificationTests(unittest.TestCase):
+    def test_all_commands_use_selected_project_without_root_train_extra(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            data=QualificationTests().fixture(root)
+            source=root/"alternate.json"
+            original=json.loads((ROOT/"configs/qwen35-4b-lora.json").read_text())
+            lock=ROOT/"experiments/p100-cu126/uv.lock"
+            original.update(dtype="fp16", dependency_lock_file="experiments/p100-cu126/uv.lock",
+                            dependency_lock_sha256=hashlib.sha256(lock.read_bytes()).hexdigest())
+            source.write_text(json.dumps(original))
+            with patch("hermes_training.qualification.shutil.disk_usage", return_value=SimpleNamespace(free=200*1024**3)):
+                result=qualification_plan(source,data,root/"out")
+            self.assertEqual(result["dependency_lock_file"],original["dependency_lock_file"])
+            self.assertEqual(result["dependency_lock_sha256"],original["dependency_lock_sha256"])
+            self.assertEqual(result["changed_config_fields"],["max_steps","save_steps"])
+            for command in result["commands"].values():
+                self.assertEqual(command[:5],["uv","run","--project",str(ROOT/"experiments/p100-cu126"),"--frozen"])
+                self.assertNotIn("--extra",command)
+            self.assertFalse(result["starts_training"])

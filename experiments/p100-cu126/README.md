@@ -4,7 +4,10 @@ Status: **metadata resolution only, not a qualified training environment**.
 This separate project preserves a reproducible alternative to the main
 CUDA13.2/BF16 stack. No packages from it have been installed or run on the GPU.
 The main `pyproject.toml`, `uv.lock`, configs and CPU-smoke environment remain
-unchanged. See [actual evidence](../../reports/p100-cu126-stack-metadata.json).
+unchanged. See the [initial metadata evidence](../../reports/p100-cu126-stack-metadata.json)
+from commit81825ed and the [integrated79-package software receipt](../../reports/explicit-dependency-lock-software.json).
+The earlier78-package snapshot is historical; current identity comes from
+the integrated lock and its recorded SHA-256.
 
 Pinned candidate:
 
@@ -16,7 +19,9 @@ Pinned candidate:
 - Python3.12; actual qualification target is Linuxx86-64/P100, not every
   platform represented in the resolver's lock.
 
-The candidate resolves78packages and passes the relocated lock check. Official
+The standalone metadata probe originally resolved78packages. The integrated
+candidate now resolves79packages, including the local training CLI as an
+editable dependency, and passes its frozen lock check. Official
 wheel URL/SHA-256 and metadata hashes are recorded. Resolution fetched metadata,
 not model weights or an installed CUDA environment.
 
@@ -39,10 +44,12 @@ stack.
 ## Current limits and next gates
 
 The existing runner rejects `quantization`, so installing bitsandbytes would
-not silently enable QLoRA. It also hashes the root dependency lock in run
-contracts. Alternate-lock selection must be explicit and content-pinned before
-using this stack with that runner; never report an alternate-stack run as
-covered by the main lock.
+not silently enable QLoRA. The runner now supports explicit, content-pinned alternate lock selection.
+It checks the installed core training-package versions, including Torch CUDA
+build tags, before importing the training libraries. Qualification commands
+use this project without injecting the main `train` extra. See the
+[actual software checks](../../reports/explicit-dependency-lock-software.json).
+This corrects lock attribution; it does not qualify CUDA or enable QLoRA.
 
 Before real training, qualify an isolated installation and its compiled GPU
 targets; capture fresh full production/Codex/model/runtime state; pass the tiny
@@ -68,3 +75,34 @@ UV_CACHE_DIR=artifacts/p100-stack-metadata-20261129/uv-cache \
 
 This command does not qualify CUDA or install the environment. No training
 command is supplied here while the gates above remain incomplete.
+
+
+## Explicit lock selection
+
+An experimental config selects both `dependency_lock_file` and
+`dependency_lock_sha256`. Paths must name a repository-local regular `uv.lock`
+with an adjacent project, without traversal or symlink redirection. A changed
+lock or installed core-package mismatch stops before model loading. Omitting
+both fields retains the main lock; providing only one is rejected.
+
+```json
+{
+  "dependency_lock_file": "experiments/p100-cu126/uv.lock",
+  "dependency_lock_sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+}
+```
+
+These fields supplement a complete config; the fragment is not a runnable
+model config. A prospective P100 config must explicitly choose FP16 instead
+of the unchanged BF16 model defaults. No such GPU run has been qualified.
+Run/resume contracts carry lock identity/hash and actual core versions;
+qualification plans preserve that identity, while merge receipts/export
+plans retain the training lock and merge receipts record actual merge-library
+versions. Old checkpoints whose trainer/contract differs are not silently
+resumed under the changed runner.
+
+The new lock is metadata-resolved only. The new optimizer/save/resume check
+uses the existing CPU PyTorch2.15 environment and a tiny random fixture, not this
+PyTorch2.14/CUDA12.6 candidate. The negative test deliberately selects this candidate
+under the wrong installed CPU stack and confirms rejection before any
+training-library import or CUDA/model call.

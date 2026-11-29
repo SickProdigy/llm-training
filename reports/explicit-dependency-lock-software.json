@@ -1,0 +1,53 @@
+{
+  "classification": "Explicit lock software qualification; alternate CUDA stack still not installed or device-qualified",
+  "passed": true,
+  "default_lock_CPU_optimizer_save_resume": true,
+  "default_run_contract_lock_file": "uv.lock",
+  "default_run_contract_lock_sha256": "cbd8f27af29f1be3ef84a3e106eee593f15d09c5fb1d0b67b318c4ce45c52e45",
+  "installed_CPU_torch": "2.15.0+cpu",
+  "wrong_installed_stack_rejection": {
+    "message": "Installed training package differs from selected dependency lock: torch",
+    "tokenizer_calls": 0,
+    "model_loader_calls": 0,
+    "CUDA_probe_calls": 0,
+    "output_created": false
+  },
+  "prospective_p100_plan": {
+    "dtype": "fp16",
+    "dependency_lock_file": "experiments/p100-cu126/uv.lock",
+    "dependency_lock_sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989",
+    "changed_fields": [
+      "max_steps",
+      "save_steps"
+    ],
+    "all_commands_use_alternate_project": true,
+    "root_train_extra_not_injected": true,
+    "real_eight_record_prepared_bundle": "curated-components-with-pyramid-20261129",
+    "starts_training": false
+  },
+  "alternate_resolved_package_count": 79,
+  "main_lock_and_production_configs_changed": false,
+  "safe_merge_actual_random_tiny_model": true,
+  "merge_training_lock_attribution": "uv.lock",
+  "merge_packages_recorded": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "peft": "0.22.0"
+  },
+  "export_plan_carries_training_lock": true,
+  "GGUF_conversion_repeated": false,
+  "software_tests": 70,
+  "alternate_packages_installed": false,
+  "pretrained_or_GPU_training_started": false,
+  "GPU_fit_or_quality_qualified": false,
+  "trainer_source_sha256": "fe334c49971b16798c826a2edfbd19a342ea0f2c09ceefab631549aa36024500",
+  "cold_process_actual_wrong_stack_guard": {
+    "passed": true,
+    "actual_installed_metadata_used": true,
+    "Torch_imported": false,
+    "attempted_training_library_imports": [],
+    "CUDA_context_or_weights_loaded": false,
+    "output_created": false,
+    "message": "Installed training package differs from selected dependency lock: torch"
+  }
+}

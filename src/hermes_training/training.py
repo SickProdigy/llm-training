@@ -10,11 +10,58 @@ import re
 import shutil
 import subprocess
 import time
+import tomllib
 from collections.abc import Mapping
 from pathlib import Path
 
 from .data import DataError, canonical, digest, verify_prepared
 from .device import check_device
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+
+
+def dependency_lock(c, packages=None):
+    """Bind a repository-local lock; optional package checks preserve CUDA tags."""
+    explicit = "dependency_lock_file" in c or "dependency_lock_sha256" in c
+    relative = c.get("dependency_lock_file", "uv.lock")
+    pinned = c.get("dependency_lock_sha256")
+    if explicit and not {"dependency_lock_file", "dependency_lock_sha256"} <= c.keys():
+        raise DataError("Explicit dependency lock requires both its file and SHA-256 pin")
+    if explicit and (not isinstance(pinned, str) or not re.fullmatch(r"[0-9a-f]{64}", pinned)):
+        raise DataError("Explicit dependency lock requires its SHA-256 pin")
+    if (not isinstance(relative, str) or not relative or "\\" in relative
+            or Path(relative).is_absolute() or ".." in Path(relative).parts
+            or Path(relative).as_posix() != relative or Path(relative).name != "uv.lock"):
+        raise DataError("Dependency lock must be a normalized repository-relative uv.lock path")
+    root = REPOSITORY_ROOT
+    path = root
+    for part in Path(relative).parts:
+        path = path / part
+        if path.is_symlink():
+            raise DataError("Dependency lock path must not use symlinks")
+    if not path.is_file() or not (path.parent / "pyproject.toml").is_file():
+        raise DataError("Dependency lock and its adjacent project must exist")
+    raw = path.read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    if explicit and sha != pinned:
+        raise DataError("Selected dependency lock changed after selection")
+    try:
+        parsed = tomllib.loads(raw.decode())
+        entries = parsed["package"]
+        if not isinstance(entries, list) or not entries:
+            raise ValueError("missing packages")
+        versions = {}
+        for entry in entries:
+            versions.setdefault(entry["name"], set()).add(entry["version"])
+    except (ValueError, KeyError, TypeError, UnicodeError) as error:
+        raise DataError("Invalid selected dependency lock") from error
+    if packages is not None:
+        from packaging.version import Version
+
+        for name, version in packages.items():
+            if Version(version) not in {Version(v) for v in versions.get(name, ())}:
+                raise DataError(f"Installed training package differs from selected dependency lock: {name}")
+    return {"file": relative, "sha256": sha}
 
 
 def hardware():
@@ -49,6 +96,7 @@ def config(path):
         raise DataError("Lengths, steps, rank and reserve must be positive integers")
     if c.get("quantization") is not None:
         raise DataError("This first pipeline uses unquantized LoRA; QLoRA needs separate qualification")
+    dependency_lock(c)
     if c.get("chat_template_file"):
         template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_bytes()
         if hashlib.sha256(template).hexdigest() != c.get("chat_template_sha256"):
@@ -65,7 +113,7 @@ def config(path):
 def plan(config_path, data_path):
     c = config(config_path)
     manifest = verify_prepared(data_path)
-    return {"config": c, "dataset_manifest_sha256": digest(manifest),
+    return {"config": c, "dependency_lock": dependency_lock(c), "dataset_manifest_sha256": digest(manifest),
             "train_conversations": len(manifest["train_ids"]), "eval_conversations": len(manifest["eval_ids"]),
             "synthetic_only_smoke": manifest["synthetic_only_smoke"], "hardware": hardware(),
             "starts_training": False, "downloads_weights": False,
@@ -149,6 +197,8 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
             raise DataError("Training output/cache free-space floor not met")
     os.environ.setdefault("HF_HOME", str(cache))
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    packages = {n: importlib.metadata.version(n) for n in ("torch", "transformers", "trl", "peft", "datasets", "accelerate")}
+    selected_lock = dependency_lock(c, packages)
     import torch
     from datasets import Dataset
     from peft import LoraConfig
@@ -163,9 +213,9 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     if c["dtype"] == "bf16" and (cpu or not torch.cuda.is_bf16_supported(including_emulation=False)):
         raise DataError("The selected training device does not support BF16")
     dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[c["dtype"]]
-    packages = {n: importlib.metadata.version(n) for n in ("torch", "transformers", "trl", "peft", "datasets", "accelerate")}
     contract = {"config": c, "dataset_manifest_sha256": digest(manifest), "packages": packages,
-                "dependency_lock_sha256": hashlib.sha256((Path(__file__).resolve().parents[2] / "uv.lock").read_bytes()).hexdigest(),
+                "dependency_lock_file": selected_lock["file"],
+                "dependency_lock_sha256": selected_lock["sha256"],
                 "trainer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "device_prerequisite_source_sha256": hashlib.sha256(Path(__file__).with_name("device.py").read_bytes()).hexdigest(),
                 "training_scope": "assistant completions only; tool results and prompts masked"}
@@ -271,6 +321,8 @@ def export_plan(run_dir, llama_root, output_dir, quant="Q6_K"):
         conversion.append("--no-mtp")
     # Return argv arrays only; do not invoke a shell or silently build/update llama.cpp.
     return {"base_model": contract["config"]["model_id"], "base_revision": contract["config"]["revision"],
+            "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
+            "training_dependency_lock_sha256": contract["dependency_lock_sha256"],
             "llama_cpp_revision": revision, "quant": quant,
             "steps": ["Merge the adapter into its exact original BF16/FP16 training checkpoint using PEFT merge_and_unload(safe_merge=True). Save tokenizer/chat template alongside merged weights.",
                       conversion,
@@ -311,6 +363,9 @@ def merge(run_dir, output_dir):
     model.save_pretrained(output, safe_serialization=True)
     AutoTokenizer.from_pretrained(adapter, trust_remote_code=False).save_pretrained(output)
     result = {"merged": True, "base_model": c["model_id"], "base_revision": c["revision"],
+              "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
+              "training_dependency_lock_sha256": contract["dependency_lock_sha256"],
+              "merge_packages": {n: importlib.metadata.version(n) for n in ("torch", "transformers", "peft")},
               "files": {str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
                         for p in sorted(output.rglob("*")) if p.is_file()},
               "adapter_files": {str(p.relative_to(adapter)): hashlib.sha256(p.read_bytes()).hexdigest()

@@ -7,11 +7,12 @@ import shutil
 from pathlib import Path
 
 from .data import DataError, digest, verify_prepared
-from .training import config
+from .training import config, dependency_lock
 
 
 def qualification_plan(config_path, data_path, output):
     original = config(config_path)
+    selected_lock = dependency_lock(original)
     data = Path(data_path).resolve()
     manifest = verify_prepared(data)
     destination = Path(output)
@@ -26,7 +27,12 @@ def qualification_plan(config_path, data_path, output):
     # Only duration/checkpoint cadence change; no model is loaded by this command.
     bounded_path = destination / "bounded-config.json"
     run = destination / "run"
-    command = ["uv", "run", "--frozen", "--extra", "train", "hermes-train", "train",
+    if selected_lock["file"] == "uv.lock":
+        prefix = ["uv", "run", "--frozen", "--extra", "train", "hermes-train"]
+    else:
+        project = Path(__file__).resolve().parents[2] / Path(selected_lock["file"]).parent
+        prefix = ["uv", "run", "--project", str(project), "--frozen", "hermes-train"]
+    command = prefix + ["train",
                str(bounded_path), str(data), str(run)]
     if manifest["synthetic_only_smoke"]:
         command.append("--allow-synthetic")
@@ -37,15 +43,15 @@ def qualification_plan(config_path, data_path, output):
         "planner_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "trainer_source_sha256": hashlib.sha256(Path(__file__).with_name("training.py").read_bytes()).hexdigest(),
         "device_source_sha256": hashlib.sha256(Path(__file__).with_name("device.py").read_bytes()).hexdigest(),
-        "dependency_lock_sha256": hashlib.sha256((Path(__file__).resolve().parents[2] / "uv.lock").read_bytes()).hexdigest(),
+        "dependency_lock_file": selected_lock["file"],
+        "dependency_lock_sha256": selected_lock["sha256"],
         "original_config": original, "bounded_config": bounded,
         "dataset_manifest_sha256": digest(manifest),
         "source_sha256": manifest["source_sha256"],
         "synthetic_only_smoke": manifest["synthetic_only_smoke"],
         "changed_config_fields": [key for key in sorted(bounded) if bounded[key] != original.get(key)],
         "commands": {
-            "device_prerequisite": ["uv", "run", "--frozen", "--extra", "train",
-                                    "hermes-train", "check-device", "--dtype", original["dtype"]],
+            "device_prerequisite": prefix + ["check-device", "--dtype", original["dtype"]],
             "initial_two_steps": command,
             "resume_from_step_one": command + ["--resume", str(run / "checkpoint-1")],
         },

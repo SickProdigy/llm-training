@@ -164,7 +164,26 @@ The actual read-only inventory remains P10016GB/driver535.261.03.
 [Metadata and resolution receipt](../reports/p100-cu126-stack-metadata.json).
 No alternate packages, pretrained weights, model loader or CUDA kernels were
 installed/executed, and no root lock/config or production driver changed.
-Actual FP16/Pascal/kernel/memory qualification remains required. Current
-trainer lock attribution and its rejection of quantization must be explicitly
-addressed before any alternate-stack/QLoRA training. This option is worth
+Actual FP16/Pascal/kernel/memory qualification remains required. Explicit alternate-lock attribution and installed core-package checks are
+now implemented; the [software receipt](../reports/explicit-dependency-lock-software.json)
+includes a cold-process mismatch rejection and a real tiny CPU resume/merge.
+Quantized training remains rejected until separately implemented/qualified. This option is worth
 qualifying before treating purchase of another GPU as necessary.
+
+
+### Bind the selected environment to the run
+
+For an alternate stack, provide both the repository-relative lock path and
+its exact SHA-256 in the complete model config. The runner rejects incomplete
+pins, modified locks, redirected paths and installed core packages outside
+that lock, including a wrong Torch CUDA build. Checks precede optional
+training-library imports. Default configs still use root `uv.lock`.
+
+`qualification-plan` uses the selected project's frozen environment for its
+device, initial and resume commands. Alternate plans omit `--extra train`,
+which would reselect the root CUDA13stack. The current CUDA12experiment
+includes the local CLI as an editable base dependency without requesting
+its root training extras. Run/resume contracts and merge/export metadata
+retain actual lock identity; merge-library versions are reported separately.
+A new prospective P100 FP16 plan was generated against the actual eight-record
+prepared dataset without executing it. Hardware/model fit remains unqualified.
