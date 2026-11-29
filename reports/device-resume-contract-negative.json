@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "actual_run_resume_path_exercised": true,
+  "only_changed_contract_field": "device_prerequisite_source_sha256",
+  "tokenizer_load_calls": 0,
+  "model_load_calls": 0,
+  "CUDA_kernels_run": false,
+  "original_completed_smoke_contract_preserved": true,
+  "synthetic_tiny_CPU_fixture_only": true,
+  "training_hardware_qualified": false,
+  "trainer_source_sha256": "910a609d8f4825bdba29b8585af9db6e1d8c3a2fd28eb6c2b175ec01fb221d1e",
+  "device_source_sha256": "6bafa9fa446f242a68b1b3f69f921bbebb6c244818c5ebe0649e34925019027c"
+}

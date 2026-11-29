@@ -17,7 +17,7 @@ The BF16 route requires native support using `including_emulation=False`; [PyTor
 
 A passing report contains `device_prerequisite_passed=true` but deliberately keeps `training_hardware_qualified=false`, `model_fit_tested=false` and `pretrained_weights_loaded=false`. A missing CUDA runtime, unsupported native BF16, kernel error, non-finite result or ineffective update stops the command. A CPU-only software test exercises the math implementation; it is not a GPU pass.
 
-The training runner repeats this prerequisite before tokenizer/model loading on every non-CPU invocation, including resume. Separate `device-prerequisite-*.json` receipts retain each invocation's device/runtime evidence. CPU pipeline smokes skip the CUDA prerequisite. A failed prerequisite never reaches pretrained model loading.
+The training runner repeats this prerequisite before tokenizer/model loading on every non-CPU invocation, including resume. Separate `device-prerequisite-*.json` receipts retain each invocation's device/runtime evidence. CPU pipeline smokes skip the CUDA prerequisite. A failed prerequisite never reaches pretrained model loading. A separate [actual resume negative check](../reports/device-resume-contract-negative.json) changes only the device-source hash in a copied tiny CPU run contract and confirms rejection before tokenizer/model loaders, preserving the original completed smoke.
 
 ## Full-model qualification remains separate
 
