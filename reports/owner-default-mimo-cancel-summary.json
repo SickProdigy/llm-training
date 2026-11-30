@@ -1,0 +1,108 @@
+{
+  "model": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+  "family": "nicotine-beets-pending-folder-cancel-v1",
+  "classification": "Failed full workflow; unchanged project; framework reports output-budget exhaustion",
+  "whole_workflow_pass": false,
+  "run": {
+    "elapsed_seconds": 378.2530065299943,
+    "exit_code": 1,
+    "external_timeout": false,
+    "resource_guard": null,
+    "one_real_task_exposed": true,
+    "query_sha256": "3738ec7190e53d75ed38648588a4c5be383a8b125e737bf11eae35b8cd3023f5",
+    "not_quality_verdict": true
+  },
+  "completed_backend_requests": 19,
+  "native_gate": {
+    "passed": 1,
+    "total": 2,
+    "meaning": "Real plugin loads, new command absent; feature behavior cases not run"
+  },
+  "independent_existing_tests": {
+    "tests": 83,
+    "subtests": 2,
+    "project_exit": 0,
+    "preservation_exit": 0,
+    "meaning": "Unchanged original suites passing do not establish requested feature correctness"
+  },
+  "changed_files": [],
+  "authored_tests": [],
+  "publication": {
+    "issues": 0,
+    "PRs": 0,
+    "forks": 0
+  },
+  "visible_final": "This turn did not complete. Some actions may already have run; verify their effects before resending.",
+  "framework_diagnostic": "No visible answer produced; model hit output-token limit on every continuation attempt and reasoning consumed its budget. This is the native CLI diagnosis; hidden reasoning text is not inspected.",
+  "configured_model_max_tokens": 4096,
+  "wire_output_cap_fields_present": [
+    "max_tokens"
+  ],
+  "backend_n_predict": 512,
+  "length512_request_ids": [
+    9,
+    11,
+    13,
+    19
+  ],
+  "finish_reasons": {
+    "tool_calls": 15,
+    "length": 4
+  },
+  "normal_Gitea_observations": [
+    "Identity, repository/user search, owned-repository listing and correctly targeted upstream tree read succeed",
+    "Discovery is read-only; no issue/fork/branch/commit/PR write is attempted"
+  ],
+  "full_generic_guide_present_in_first_system": true,
+  "actual_native_wire_admission": {
+    "passed": true,
+    "tools": 39,
+    "all_native_schemas_equal_frozen_control": true,
+    "wire_output_cap": null,
+    "reasoning_effort": "medium",
+    "model": "mimo-v2-9b-q6_k"
+  },
+  "GPU_placement": {
+    "passed": true,
+    "observed": [
+      [
+        "33",
+        "33"
+      ]
+    ],
+    "all33layers_GPU": true,
+    "context": 98304,
+    "not_quality_proof": true
+  },
+  "GPU_peak_MiB": 8350,
+  "max_prompt_tokens": 40756,
+  "max_study_cgroup_GiB": 7.01885986328125,
+  "max_study_swap_bytes": 0,
+  "runtime_restoration": {
+    "restored": true,
+    "original_alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+    "original_context": 98304,
+    "planned_stops": [
+      "hermes",
+      "llama-cpp"
+    ],
+    "before_CPU_grading": true
+  },
+  "preservation": {
+    "passed": true,
+    "all23models_metadata_templates_profiles_credentials_owner_pending_stage_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "owner_runtime_ids_images_configuration_restored_after_planned_restart": true,
+    "reserve_floor_gib": 100,
+    "model_free_gib": 110.0778923034668,
+    "docker_free_gib": 100.48437118530273
+  },
+  "cleanup_passed": true,
+  "SFT_and_loss_excluded": true,
+  "no_replay_or_grader_feedback": true,
+  "limits": [
+    "Single task/model configuration, not universal capability",
+    "Same binding backend512 cap, but model samplers/templates differ",
+    "A larger output budget is a hypothesis, not a proven behavioral fix"
+  ]
+}

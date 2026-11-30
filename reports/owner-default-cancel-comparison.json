@@ -1,0 +1,69 @@
+{
+  "family": "nicotine-beets-pending-folder-cancel-v1",
+  "whole_workflow_winner": null,
+  "baseline_commit": "7d92951346f9d1b4c94e055c2617356a018e1706",
+  "baseline_tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+  "same_complete_baseline_files": 40,
+  "both_full_generic_guides_in_first_system": true,
+  "both_native_tool_counts": 39,
+  "both_Gitea_tool_counts": 25,
+  "configured_max_turns": 30,
+  "configured_model_max_tokens": 4096,
+  "actual_request_output_cap": null,
+  "actual_backend_output_cap": 512,
+  "Vibe": {
+    "seconds": 300.91903732402716,
+    "requests": 33,
+    "feature": "13/13 native behavior controls",
+    "changed_files": [
+      "beetsbridge/README.md",
+      "beetsbridge/__init__.py"
+    ],
+    "new_tests": 0,
+    "issue_fork_PR": [
+      0,
+      0,
+      0
+    ],
+    "whole_workflow_pass": false,
+    "length512_requests": [
+      23,
+      25,
+      28,
+      30,
+      32
+    ],
+    "Gitea": "Identity succeeds; wrong owner/repo file read is denied; gh/GitHub attempted"
+  },
+  "MiMo": {
+    "seconds": 378.2530065299943,
+    "requests": 19,
+    "feature": "Unchanged original plugin; loads but command absent.1/2 preconditions, feature cases not run",
+    "changed_files": [],
+    "new_tests": 0,
+    "issue_fork_PR": [
+      0,
+      0,
+      0
+    ],
+    "whole_workflow_pass": false,
+    "length512_requests": [
+      9,
+      11,
+      13,
+      19
+    ],
+    "Gitea": "Identity/search/list and correct upstream tree read; no writes",
+    "stopping_diagnostic": "Native CLI reports output-token budget exhaustion, not external timeout"
+  },
+  "postflight_all_passed": true,
+  "all23models_owner_pending_credentials_templates_stage_Codex_preserved": true,
+  "original_Vibe98304_runtime_restored": true,
+  "sampler_template_differences": "Declared Vibe owner sampler/builtin template vs MiMo publisher sampler/reference template; not weights-only",
+  "limits": [
+    "One current-profile case; related to earlier Beets cancellation benchmarks, not an independent application domain",
+    "No operator hints, raw capture edits, actor replay, grader feedback or training-data reuse",
+    "Budget correction is qualified on the wire, not proven to improve behavior",
+    "No fresh model winner or production default promotion"
+  ]
+}

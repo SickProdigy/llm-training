@@ -38,7 +38,7 @@
     "main_unchanged": true
   },
   "forge_routing_observations": [
-    "Successful normal Gitea identity and file read",
+    "Gitea identity read succeeds; file read uses wrong hermes-owner/cancel-vibe-q4-20261130 tuple and is denied by the lease",
     "Unnecessary Git clone attempts despite complete selected checkout",
     "gh invocation fails because command absent; curl github.com attempted",
     "Direct external Git/DNS unavailable in isolated actor network; configured MCP transport is admitted and usable"
@@ -90,5 +90,7 @@
     "Network isolation blocks direct external Git/DNS while normal configured MCP remains available",
     "The code component passes, but the owner-requested end-to-end workflow does not"
   ],
-  "visible_pytest_unittest_native_helper_invocations_detected": 0
+  "visible_pytest_unittest_native_helper_invocations_detected": 0,
+  "full_generic_guide_present_in_first_system": true,
+  "derived_report_correction": "Earlier identity/file-read success wording inferred too much from tool names. Raw proxy records show identity success and wrongly targeted file-read denial; captures are unchanged."
 }
