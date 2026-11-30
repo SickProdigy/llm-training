@@ -164,7 +164,7 @@ The actual read-only inventory remains P10016GB/driver535.261.03.
 [Metadata and resolution receipt](../reports/p100-cu126-stack-metadata.json).
 That initial metadata review did not install packages or execute a loader or
 CUDA kernels. The subsequent isolated installation and binary inspection are
-recorded below; no pretrained weights or physical GPU job have run, and the
+recorded below; tiny physical GPU prerequisites subsequently pass in the final section, no pretrained weights have loaded, and the
 root lock/config and production driver remain unchanged.
 Actual FP16/Pascal/kernel/memory qualification remains required. Explicit alternate-lock attribution and installed core-package checks are
 now implemented; the [software receipt](../reports/explicit-dependency-lock-software.json)
@@ -217,3 +217,27 @@ weights or memory fit. The actual CUDA-flavoured package ran entirely without
 GPU access. Main-stack70tests also pass. The optional adapter snapshot missed
 its observation window and refused to make an equality claim; actual step
 states, finite updates and final-versus-resumed-checkpoint equality were checked.
+
+
+## Physical P100 kernel qualification (2026-11-30)
+
+[Physical receipt](../reports/p100-cu126-gpu-kernel-qualification.json). The isolated CUDA12.6 stack now passes three
+actual P100 stages: two FP16 matmul/backward/FP32 AdamW updates; two tiny
+random Qwen3.5 hybrid updates with FP16 base and FP32 adapters; and two NF4
+linear updates with input backward and FP32 low-rank adapters. Losses,
+gradients and weights were finite. All eight Qwen adapter tensors and both
+NF4 adapter tensors changed. No pretrained weights loaded.
+
+Torch peak allocated/reserved was17,797,120/23,068,672bytes for these tiny
+probes only; this does not estimate full-model fit. Ordinary Hermes and
+llama.cpp were reserved after idle checks and restored with the original
+model alias and98,304context. The offline helper exited0 and was removed.
+All23models, templates, profiles/credentials, pending owner work, stage
+volume and full Codex runtime passed preservation checks. Model storage
+retained164.11GiB and Docker root110.41GiB free, above the100GiB floor.
+
+This supersedes earlier pending status for tiny physical kernels only.
+Pretrained4B/9B loading, intended-context/batch optimizer and save/resume
+peak GPU/host memory fit remain unqualified. The runner still rejects
+quantization: standalone NF4 math does not enable QLoRA. No production
+driver/config change or agent-quality improvement is claimed.

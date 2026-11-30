@@ -1,10 +1,10 @@
 # P100 CUDA 12.6 candidate stack
 
-Status: **installed; compiled targets and CPU Qwen optimizer/resume qualify;
-physical GPU training remains unqualified**.
+Status: **physical FP16/Qwen/NF4 kernel prerequisites pass;
+pretrained-model training remains unqualified**.
 This separate project preserves a reproducible alternative to the main
 CUDA13.2/BF16 stack. Its packages are now installed in a separate ignored
-environment; no physical GPU kernel or pretrained-model training has run.
+environment. Physical kernel prerequisites now pass; pretrained-model training has not run.
 The main `pyproject.toml`, `uv.lock`, configs and CPU-smoke environment remain
 unchanged. See the [initial metadata evidence](../../reports/p100-cu126-stack-metadata.json)
 from commit81825ed and the [integrated79-package software receipt](../../reports/explicit-dependency-lock-software.json).
@@ -99,7 +99,7 @@ both fields retains the main lock; providing only one is rejected.
 
 These fields supplement a complete config; the fragment is not a runnable
 model config. A prospective P100 config must explicitly choose FP16 instead
-of the unchanged BF16 model defaults. No such GPU run has been qualified.
+of the unchanged BF16 model defaults. Tiny physical FP16 probes pass; pretrained-model GPU runs remain unqualified.
 Run/resume contracts carry lock identity/hash and actual core versions;
 qualification plans preserve that identity, while merge receipts/export
 plans retain the training lock and merge receipts record actual merge-library
@@ -169,7 +169,7 @@ two CPUs. It completed in316.7seconds including cold imports/setup, exited0
 without OOM and was removed after terminal-state capture. That duration and
 memory cap describe a CPU software fixture, not actual P100performance or
 real-model fit. Metadata/library inspection alone is no longer the only
-evidence, but physical FP16/NF4/device tests remain pending.
+evidence; physical FP16/NF4/device prerequisites subsequently pass below.
 
 `scripts/cpu_smoke.py` accepts explicit `--dependency-lock-file` and
 `--dependency-lock-sha256`, plus fresh `--work-output` and `--report-output`
@@ -179,3 +179,27 @@ standard artifact/report directories; existing reports are not overwritten.
 The completed candidate command is retained in
 `artifacts/p100-cu126-install-20261129/cpu-model-qualification/launch.json`.
 Its raw checkpoints/report remain there; the sanitized receipt is linked above.
+
+
+## Physical P100 kernel qualification (2026-11-30)
+
+[Physical receipt](../../reports/p100-cu126-gpu-kernel-qualification.json). The isolated CUDA12.6 stack now passes three
+actual P100 stages: two FP16 matmul/backward/FP32 AdamW updates; two tiny
+random Qwen3.5 hybrid updates with FP16 base and FP32 adapters; and two NF4
+linear updates with input backward and FP32 low-rank adapters. Losses,
+gradients and weights were finite. All eight Qwen adapter tensors and both
+NF4 adapter tensors changed. No pretrained weights loaded.
+
+Torch peak allocated/reserved was17,797,120/23,068,672bytes for these tiny
+probes only; this does not estimate full-model fit. Ordinary Hermes and
+llama.cpp were reserved after idle checks and restored with the original
+model alias and98,304context. The offline helper exited0 and was removed.
+All23models, templates, profiles/credentials, pending owner work, stage
+volume and full Codex runtime passed preservation checks. Model storage
+retained164.11GiB and Docker root110.41GiB free, above the100GiB floor.
+
+This supersedes earlier pending status for tiny physical kernels only.
+Pretrained4B/9B loading, intended-context/batch optimizer and save/resume
+peak GPU/host memory fit remain unqualified. The runner still rejects
+quantization: standalone NF4 math does not enable QLoRA. No production
+driver/config change or agent-quality improvement is claimed.

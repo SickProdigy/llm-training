@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "device": "Tesla P100-PCIE-16GB",
+  "compute_capability": [
+    6,
+    0
+  ],
+  "native_BF16": false,
+  "torch": "2.14.0+cu126",
+  "CUDA": "12.6",
+  "cuDNN": 91002,
+  "dependency_lock": {
+    "file": "experiments/p100-cu126/uv.lock",
+    "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+  },
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "stages": {
+    "fp16_device_prerequisite": {
+      "seconds": 13.865366663027089,
+      "device_prerequisite_passed": true,
+      "training_hardware_qualified": false,
+      "model_fit_tested": false,
+      "pretrained_weights_loaded": false,
+      "torch": "2.14.0+cu126",
+      "torch_cuda": "12.6",
+      "device_index": 0,
+      "device_name": "Tesla P100-PCIE-16GB",
+      "compute_capability": [
+        6,
+        0
+      ],
+      "device_total_bytes": 17066885120,
+      "free_bytes_after_probe": 16720068608,
+      "dtype": "fp16",
+      "optimizer_steps": 2,
+      "finite_loss_gradient_weights": true,
+      "parameter_updated": true,
+      "losses": [
+        0.006402734667062759,
+        0.005187094211578369
+      ],
+      "matrix_dtype": "torch.float16",
+      "optimizer_parameter_dtype": "torch.float32",
+      "scope": "Tiny selected-dtype matmul/backward/AdamW prerequisite only; exact model/LoRA/context/batch/save-resume peak fit still required"
+    },
+    "qwen_fp16_adapter_math": {
+      "seconds": 58.44407407997642,
+      "optimizer_steps": 2,
+      "losses": [
+        4.17061185836792,
+        4.170099258422852
+      ],
+      "finite_gradients_weights": true,
+      "trainable_parameter_tensors": 8,
+      "changed_parameter_tensors": 8,
+      "base_dtype": "fp16",
+      "adapter_dtype": "fp32",
+      "architecture": "Tiny random Qwen3.5 hybrid linear/full attention, sequence64",
+      "pretrained_weights": false
+    },
+    "nf4_fp16_adapter_math": {
+      "seconds": 1.5026681119925343,
+      "bitsandbytes": "0.49.0",
+      "quant_type": "nf4",
+      "compute_dtype": "fp16",
+      "input_gradient_checked": true,
+      "adapter_optimizer_dtype": "fp32",
+      "optimizer_steps": 2,
+      "losses": [
+        0.333182692527771,
+        0.33306804299354553
+      ],
+      "finite_gradients_weights": true,
+      "both_adapter_tensors_updated": true,
+      "tiny_matrix_only": true
+    }
+  },
+  "peak_torch_GPU_allocated_bytes": 17797120,
+  "peak_torch_GPU_reserved_bytes": 23068672,
+  "training_hardware_qualified": false,
+  "real_model_fit_or_training_quality_qualified": false,
+  "scope": "Physical P100 FP16, tiny hybrid architecture and NF4kernel prerequisites only; no pretrained weights, actual context/batch/save/resume fit or agent-quality claim",
+  "classification": "Actual physical P100 kernel prerequisites; not pretrained-model training qualification",
+  "preservation": {
+    "passed": true,
+    "models_retained": 23,
+    "all_current_models_and_templates_unchanged": true,
+    "profiles_and_credentials_unchanged": true,
+    "owner_source_pending_work_unchanged": true,
+    "container_ids_images_config_running_restarts_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "stage_volume_unchanged": true,
+    "owner_alias_context_restored": true,
+    "planned_owner_stop_start_changes_started_times_only": true,
+    "model_disk_free_GiB": 164.11098861694336,
+    "docker_root_free_GiB": 110.40710830688477,
+    "exact_helper_removed": true
+  },
+  "private_evidence_sha256": {
+    "probe.py": "f25f8b096b8ceb12c1a75c523861e8635febe8cadd79e5dd2b1489b1db3556a4",
+    "controller.py": "fe66a5f1396cc23e4fc252bc28472b3ec0d5edf270fd2e6b97fe16ea539bb017",
+    "kernel-results.json": "37b0f75b7de61df0818949d99b3ff19c747cf221799a5fb7cdbe520494ce7cd2",
+    "preservation.json": "63fa9e0baa200bd62f277cc19b3d13072f2f0f1b326ceda2e712f65878a5eb89",
+    "kernel-terminal.json": "1f8bb841d667578ab1eab173b16e50757d6a9b7ab9db623134ad5bb8b2af21ec",
+    "cleanup-runtime.json": "4d55d8b9d41f6754f41816e600d518ce189b6aa70fae889a786bc95edd2998cd"
+  },
+  "next_gate": "Pretrained-model loader, intended context/batch optimizer, checkpoint save/resume and measured GPU/host memory fit. Runner still rejects quantization."
+}
