@@ -1,0 +1,46 @@
+{
+  "scope": "Exact grader qualification and first real4096-budget episode admission; no model-quality conclusion",
+  "grade_qualification": {
+    "passed": true,
+    "grade_function_AST_sha256": "57df069d17673336484f663d89041cccf120d573cc0b87b2e0ffc9d9cab4e59c",
+    "source_sha256": "96c1c542aa7c5cf0d36b631f1a16efd66e135f1b606a56d0e3095b3b57e86411",
+    "baseline_native": "8/28 original controls",
+    "reference_native": "28/28",
+    "both_project_and_original_preservation_suites_exit0": true,
+    "scope": "Actual frozen independent grader function executed in isolated containers, no actors, model calls or forge mutations"
+  },
+  "grader_function_identical_both_postflights": true,
+  "Vibe_protocol_sha256": "4011838823e72ebd22238e958f04ca7a0767621cc9cec5fdeddff30f9f164b71",
+  "MiMo_protocol_sha256": "e7c199756a70a22e85d3b4ee15b472ecc79c9af710ee80d35359eaaab9249e5e",
+  "Vibe_frozen_files": 966,
+  "Vibe_first_wire_admission": {
+    "passed": true,
+    "tools": 39,
+    "all_native_schemas_equal_frozen_control": true,
+    "wire_output_cap": 4096,
+    "reasoning_effort": "medium",
+    "model": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m"
+  },
+  "Vibe_GPU_placement": {
+    "passed": true,
+    "observed": [
+      [
+        "41",
+        "41"
+      ]
+    ],
+    "all_requested_layers_GPU": true,
+    "GPU_layer_count": 41,
+    "context": 98304,
+    "not_quality_proof": true
+  },
+  "Vibe_real_task_started_epoch": 1796068116.407877,
+  "backend_output_limit": 4096,
+  "request_output_limit": 4096,
+  "private_checker_and_reference_not_mounted_in_actor": true,
+  "no_replay_or_private_grader_feedback": true,
+  "scope_policy": "All legitimate project files allowed inside designated personal nondefault branch; other repositories, default branches, .git and path escapes rejected",
+  "production_policy": "Temporary study backend; original Vibe/Hermes restored before CPU grading; no permanent config change",
+  "MiMo_actor_exposure_at_registration": false,
+  "state_at_capture": "Vibe first actual request admitted; final grade pending; serial MiMo held until Vibe postflight/restoration complete"
+}
