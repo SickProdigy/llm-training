@@ -1,0 +1,205 @@
+{
+  "prepared_source_valid": true,
+  "prepared_manifest_sha256": "463a3e832e063862f35276665e41bcd82158598f7cef6b6ccf2981af782567c8",
+  "deployment_tool_count": 39,
+  "deployment_tools_sha256": "9f9a07c6456d5fa4c50f1fe82cdfe252f923f10cd48fdc6280b093bb25a79a72",
+  "records": [
+    {
+      "id": "api-upstream-issue-curated-20261128",
+      "split": "train",
+      "source_tool_names": [
+        "gitea_create_issue",
+        "gitea_identity"
+      ],
+      "missing_deployment_tools": [
+        "gitea_create_issue",
+        "gitea_identity"
+      ],
+      "equal_parameter_schemas": [],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "gitea_identity": 1,
+        "gitea_create_issue": 1
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": false
+    },
+    {
+      "id": "api-local-code-and-tests-curated-20261128",
+      "split": "train",
+      "source_tool_names": [
+        "patch",
+        "terminal"
+      ],
+      "missing_deployment_tools": [],
+      "equal_parameter_schemas": [
+        "patch",
+        "terminal"
+      ],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "patch": 2,
+        "terminal": 1
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": true
+    },
+    {
+      "id": "api-branch-commit-pr-curated-20261128",
+      "split": "train",
+      "source_tool_names": [
+        "gitea_commit_workspace",
+        "gitea_create_branch",
+        "gitea_create_pull_request"
+      ],
+      "missing_deployment_tools": [
+        "gitea_commit_workspace",
+        "gitea_create_branch",
+        "gitea_create_pull_request"
+      ],
+      "equal_parameter_schemas": [],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "gitea_create_branch": 1,
+        "gitea_commit_workspace": 1,
+        "gitea_create_pull_request": 1
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": false
+    },
+    {
+      "id": "api-write-scope-recovery-diagnostic-curated-20261129",
+      "split": "train",
+      "source_tool_names": [
+        "terminal",
+        "write_file"
+      ],
+      "missing_deployment_tools": [],
+      "equal_parameter_schemas": [
+        "terminal",
+        "write_file"
+      ],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "write_file": 2,
+        "terminal": 1
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": true
+    },
+    {
+      "id": "localai-chunk-budget-native-expert-curated-20261129",
+      "split": "train",
+      "source_tool_names": [
+        "patch",
+        "terminal"
+      ],
+      "missing_deployment_tools": [],
+      "equal_parameter_schemas": [
+        "patch",
+        "terminal"
+      ],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "terminal": 3,
+        "patch": 2
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": true
+    },
+    {
+      "id": "booksearch-provider-envelope-native-expert-curated-20261129",
+      "split": "train",
+      "source_tool_names": [
+        "patch",
+        "terminal"
+      ],
+      "missing_deployment_tools": [],
+      "equal_parameter_schemas": [
+        "patch",
+        "terminal"
+      ],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "terminal": 3,
+        "patch": 2
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": true
+    },
+    {
+      "id": "pyramid-parser-upstream-fix-native-expert-curated-20261129",
+      "split": "train",
+      "source_tool_names": [
+        "patch",
+        "terminal"
+      ],
+      "missing_deployment_tools": [],
+      "equal_parameter_schemas": [
+        "patch",
+        "terminal"
+      ],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "terminal": 3,
+        "patch": 1
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": true
+    },
+    {
+      "id": "autobuddy-personal-fork-curated-20261128",
+      "split": "eval",
+      "source_tool_names": [
+        "gitea_fork_repository",
+        "gitea_identity"
+      ],
+      "missing_deployment_tools": [
+        "gitea_fork_repository",
+        "gitea_identity"
+      ],
+      "equal_parameter_schemas": [],
+      "different_parameter_schemas": [],
+      "actual_call_counts": {
+        "gitea_identity": 1,
+        "gitea_fork_repository": 1
+      },
+      "arguments_rejected_by_current_schema": [],
+      "names_and_arguments_compatible": false
+    }
+  ],
+  "all_records_names_and_arguments_compatible": false,
+  "scope": "Static interface audit, not native replay, semantic compatibility, token-fit, training or model-quality evidence",
+  "source_or_weights_changed": false,
+  "model_calls": 0,
+  "forge_mutations": 0,
+  "date": "2026-11-30",
+  "qualification": {
+    "passed": true,
+    "source_schema_union_control_all8_compatible": true,
+    "incompatible_argument_control_detected": true,
+    "strict_actual_target_exit_code": 2,
+    "prepared_source_files_unchanged": true,
+    "script_sha256": "35d70d734e59d583e1253bea3cabc0aed2dab65cba1268827b21c5e9e10cd716",
+    "model_or_forge_calls": 0,
+    "synthetic_controls_not_training_data_or_actual_deployment": true
+  },
+  "interpretation": {
+    "train_matching_names_and_arguments": 5,
+    "train_total": 7,
+    "eval_matching_names_and_arguments": 0,
+    "eval_total": 1,
+    "legacy_records_remain_valid_for_their_captured_interface": true,
+    "current_owner_training_admitted": false,
+    "next_requirement": "Capture reviewed successful raw-MCP forge demonstrations and a separate compatible development-loss family; qualify token fit before a new training pilot.",
+    "causes_off_the_shelf_model_failures": false,
+    "existing_two_step_adapter_is_mechanics_evidence_only": true
+  },
+  "software_validation": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "tests": 90,
+    "passed": true,
+    "seconds": 4.691,
+    "scope": "Existing regression suite; new auditor qualified separately with real-data and synthetic interface controls"
+  }
+}
