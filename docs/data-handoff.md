@@ -66,3 +66,17 @@ The new record embeds upstream license/copyright notices in source metadata;
 retain that metadata when transferring source. All previous bundles remain
 preserved. [Source-bound review](../reports/curated-pyramid-parser-component.json).
 Actual receiving-PC hardware qualification remains required before training.
+
+
+## Current-tool-interface bundle — November30
+
+`data/private/handoffs/curated-components-current-mcp-20261130` supersedes the eight-record bundle for current-owner interface experiments. It contains10reviewed records:9train across4families and1separate Auto Buddy development-loss record. Five original local-code records are byte-for-byte unchanged; five new actual raw-MCP expert components replace the three incompatible legacy-wrapper records. Older source/prepared/bundle snapshots remain intact.
+
+```bash
+uv run --frozen --no-sync hermes-train verify-bundle data/private/handoffs/curated-components-current-mcp-20261130
+uv run --frozen --no-sync python scripts/audit_tool_interface.py \
+  data/private/handoffs/curated-components-current-mcp-20261130/prepared \
+  artifacts/current-deployment-request.json artifacts/receiving-interface-audit.json --require-compatible
+```
+
+The receiving request must contain the actual deployment tool schemas. Local validation passes all10records against the current39tools. All10fit4096tokens with actual MiMo/Qwen tokenizers and reference-equal rendering; role-opening/reasoning delimiters are not supervised. The forge components preserve actual raw call arguments and result payload bytes, use exact native bridge names/schemas, and disclose the deterministic owner presentation envelope. They are expert-authored components, not a full native CLI or autonomous model workflow. The new private bundle has not been transferred to another PC. Hardware qualification and broader useful data remain required before a new training pilot. [Source, encoding, compatibility and handoff receipt](../reports/current-mcp-curated-components.json).

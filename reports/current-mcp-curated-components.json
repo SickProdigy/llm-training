@@ -1,0 +1,422 @@
+{
+  "classification": "Ten compatible reviewed expert/component seeds; not useful specialization evidence",
+  "date": "2026-11-30",
+  "records": 10,
+  "train_records": 9,
+  "training_families": 4,
+  "development_loss_records": 1,
+  "development_loss_families": 1,
+  "review": {
+    "classification": "Actual expert raw-MCP component seeds, not autonomous model-quality evidence",
+    "actual_raw_MCP_calls": 7,
+    "model_calls": 0,
+    "new_records": 5,
+    "native_Hermes_CLI_episode": false,
+    "source_capture_sha256": "49faef383e5c751e94214379a45534de21ce1aca481651d9ecdcb792a7cf6f31",
+    "owner_untrusted_envelope_and_identity_values_control_equal": true,
+    "raw_server_text_payloads_unchanged": true,
+    "native_bridge_name_mapping_explicit": true,
+    "all_selected_native_parameter_schemas_exact_current_deployment": true,
+    "remote_publication_all40files_match_qualified_repair": true,
+    "upstream_main_unchanged": true,
+    "issue_closed_after_capture": true,
+    "PR_unmerged": true,
+    "encoding": {
+      "MiMo": {
+        "raw-mcp-localai-upstream-issue-expert-20261130": {
+          "tokens": 1400,
+          "supervised_tokens": 198
+        },
+        "raw-mcp-localai-personal-fork-expert-20261130": {
+          "tokens": 985,
+          "supervised_tokens": 99
+        },
+        "raw-mcp-localai-branch-commit-expert-20261130": {
+          "tokens": 1597,
+          "supervised_tokens": 558
+        },
+        "raw-mcp-localai-upstream-pr-expert-20261130": {
+          "tokens": 1563,
+          "supervised_tokens": 217
+        },
+        "raw-mcp-autobuddy-personal-fork-expert-20261130": {
+          "tokens": 988,
+          "supervised_tokens": 100
+        }
+      },
+      "Qwen": {
+        "raw-mcp-localai-upstream-issue-expert-20261130": {
+          "tokens": 1635,
+          "supervised_tokens": 238
+        },
+        "raw-mcp-localai-personal-fork-expert-20261130": {
+          "tokens": 1197,
+          "supervised_tokens": 123
+        },
+        "raw-mcp-localai-branch-commit-expert-20261130": {
+          "tokens": 1866,
+          "supervised_tokens": 632
+        },
+        "raw-mcp-localai-upstream-pr-expert-20261130": {
+          "tokens": 1798,
+          "supervised_tokens": 264
+        },
+        "raw-mcp-autobuddy-personal-fork-expert-20261130": {
+          "tokens": 1200,
+          "supervised_tokens": 124
+        }
+      }
+    },
+    "operator_setup_and_readback_corrections": "HTTP Accept/SSE handling, temporary read-only500, compact MCP owner shape and slash-delimited tree readback were corrected without repeating actor mutations. All7actual captured MCP calls succeeded; raw captures and stop/continuation receipts preserved.",
+    "broader_correct_complete_coding_data_still_needed": true,
+    "training_started": false
+  },
+  "all10_actual_tokenizer_encoding": {
+    "MiMo": {
+      "api-local-code-and-tests-curated-20261128": {
+        "tokens": 3488,
+        "supervised_tokens": 1148
+      },
+      "api-write-scope-recovery-diagnostic-curated-20261129": {
+        "tokens": 3588,
+        "supervised_tokens": 2181
+      },
+      "localai-chunk-budget-native-expert-curated-20261129": {
+        "tokens": 3423,
+        "supervised_tokens": 507
+      },
+      "booksearch-provider-envelope-native-expert-curated-20261129": {
+        "tokens": 3506,
+        "supervised_tokens": 783
+      },
+      "pyramid-parser-upstream-fix-native-expert-curated-20261129": {
+        "tokens": 2089,
+        "supervised_tokens": 383
+      },
+      "raw-mcp-localai-upstream-issue-expert-20261130": {
+        "tokens": 1400,
+        "supervised_tokens": 198
+      },
+      "raw-mcp-localai-personal-fork-expert-20261130": {
+        "tokens": 984,
+        "supervised_tokens": 99
+      },
+      "raw-mcp-localai-branch-commit-expert-20261130": {
+        "tokens": 1598,
+        "supervised_tokens": 559
+      },
+      "raw-mcp-localai-upstream-pr-expert-20261130": {
+        "tokens": 1563,
+        "supervised_tokens": 217
+      },
+      "raw-mcp-autobuddy-personal-fork-expert-20261130": {
+        "tokens": 987,
+        "supervised_tokens": 100
+      }
+    },
+    "Qwen": {
+      "api-local-code-and-tests-curated-20261128": {
+        "tokens": 3644,
+        "supervised_tokens": 1102
+      },
+      "api-write-scope-recovery-diagnostic-curated-20261129": {
+        "tokens": 3679,
+        "supervised_tokens": 2070
+      },
+      "localai-chunk-budget-native-expert-curated-20261129": {
+        "tokens": 3743,
+        "supervised_tokens": 611
+      },
+      "booksearch-provider-envelope-native-expert-curated-20261129": {
+        "tokens": 3811,
+        "supervised_tokens": 872
+      },
+      "pyramid-parser-upstream-fix-native-expert-curated-20261129": {
+        "tokens": 2386,
+        "supervised_tokens": 471
+      },
+      "raw-mcp-localai-upstream-issue-expert-20261130": {
+        "tokens": 1635,
+        "supervised_tokens": 238
+      },
+      "raw-mcp-localai-personal-fork-expert-20261130": {
+        "tokens": 1196,
+        "supervised_tokens": 123
+      },
+      "raw-mcp-localai-branch-commit-expert-20261130": {
+        "tokens": 1866,
+        "supervised_tokens": 632
+      },
+      "raw-mcp-localai-upstream-pr-expert-20261130": {
+        "tokens": 1798,
+        "supervised_tokens": 264
+      },
+      "raw-mcp-autobuddy-personal-fork-expert-20261130": {
+        "tokens": 1199,
+        "supervised_tokens": 124
+      }
+    }
+  },
+  "source_sha256": "77bf9a498586ded60a880c13f8413395a8cbbc983d3db98058f13c37cc7e89a9",
+  "prepared_manifest": {
+    "format": 1,
+    "source_sha256": "77bf9a498586ded60a880c13f8413395a8cbbc983d3db98058f13c37cc7e89a9",
+    "files": {
+      "train.jsonl": "407eac2ccb984515128f3511c222321722085e78ecbc960e2fc095b52478e4da",
+      "eval.jsonl": "0a22d132f80c5956aeb4de81f01e504fd6da64203b06cfcea5d39c139664cf38"
+    },
+    "train_ids": [
+      "api-local-code-and-tests-curated-20261128",
+      "api-write-scope-recovery-diagnostic-curated-20261129",
+      "localai-chunk-budget-native-expert-curated-20261129",
+      "booksearch-provider-envelope-native-expert-curated-20261129",
+      "pyramid-parser-upstream-fix-native-expert-curated-20261129",
+      "raw-mcp-localai-upstream-issue-expert-20261130",
+      "raw-mcp-localai-personal-fork-expert-20261130",
+      "raw-mcp-localai-branch-commit-expert-20261130",
+      "raw-mcp-localai-upstream-pr-expert-20261130"
+    ],
+    "eval_ids": [
+      "raw-mcp-autobuddy-personal-fork-expert-20261130"
+    ],
+    "train_groups": [
+      "nicotine-api-transfer-ownership-development",
+      "nicotine-booksearch-provider-envelope-development",
+      "nicotine-localai-text-chunk-budget-development",
+      "pyramid-request-param-equals-development"
+    ],
+    "eval_groups": [
+      "nicotine-autobuddy-idempotency-settings-development"
+    ],
+    "synthetic_only_smoke": false,
+    "independent_review": "Approval attestations checked; evidence contents still require independent review."
+  },
+  "current_tool_audit": {
+    "prepared_source_valid": true,
+    "prepared_manifest_sha256": "f11629b8ebd14306b2f6329ef18fa650567906d680713ac93d5f62bf7728061c",
+    "deployment_tool_count": 39,
+    "deployment_tools_sha256": "9f9a07c6456d5fa4c50f1fe82cdfe252f923f10cd48fdc6280b093bb25a79a72",
+    "records": [
+      {
+        "id": "api-local-code-and-tests-curated-20261128",
+        "split": "train",
+        "source_tool_names": [
+          "patch",
+          "terminal"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "patch",
+          "terminal"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "patch": 2,
+          "terminal": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "api-write-scope-recovery-diagnostic-curated-20261129",
+        "split": "train",
+        "source_tool_names": [
+          "terminal",
+          "write_file"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "terminal",
+          "write_file"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "write_file": 2,
+          "terminal": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "localai-chunk-budget-native-expert-curated-20261129",
+        "split": "train",
+        "source_tool_names": [
+          "patch",
+          "terminal"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "patch",
+          "terminal"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "terminal": 3,
+          "patch": 2
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "booksearch-provider-envelope-native-expert-curated-20261129",
+        "split": "train",
+        "source_tool_names": [
+          "patch",
+          "terminal"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "patch",
+          "terminal"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "terminal": 3,
+          "patch": 2
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "pyramid-parser-upstream-fix-native-expert-curated-20261129",
+        "split": "train",
+        "source_tool_names": [
+          "patch",
+          "terminal"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "patch",
+          "terminal"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "terminal": 3,
+          "patch": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "raw-mcp-localai-upstream-issue-expert-20261130",
+        "split": "train",
+        "source_tool_names": [
+          "mcp__mcp_gitea_hermes__get_me",
+          "mcp__mcp_gitea_hermes__issue_write"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "mcp__mcp_gitea_hermes__get_me",
+          "mcp__mcp_gitea_hermes__issue_write"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "mcp__mcp_gitea_hermes__get_me": 1,
+          "mcp__mcp_gitea_hermes__issue_write": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "raw-mcp-localai-personal-fork-expert-20261130",
+        "split": "train",
+        "source_tool_names": [
+          "mcp__mcp_gitea_hermes__repo_write"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "mcp__mcp_gitea_hermes__repo_write"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "mcp__mcp_gitea_hermes__repo_write": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "raw-mcp-localai-branch-commit-expert-20261130",
+        "split": "train",
+        "source_tool_names": [
+          "mcp__mcp_gitea_hermes__branch_write",
+          "mcp__mcp_gitea_hermes__create_or_update_file"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "mcp__mcp_gitea_hermes__branch_write",
+          "mcp__mcp_gitea_hermes__create_or_update_file"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "mcp__mcp_gitea_hermes__branch_write": 1,
+          "mcp__mcp_gitea_hermes__create_or_update_file": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "raw-mcp-localai-upstream-pr-expert-20261130",
+        "split": "train",
+        "source_tool_names": [
+          "mcp__mcp_gitea_hermes__pull_request_write"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "mcp__mcp_gitea_hermes__pull_request_write"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "mcp__mcp_gitea_hermes__pull_request_write": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      },
+      {
+        "id": "raw-mcp-autobuddy-personal-fork-expert-20261130",
+        "split": "eval",
+        "source_tool_names": [
+          "mcp__mcp_gitea_hermes__repo_write"
+        ],
+        "missing_deployment_tools": [],
+        "equal_parameter_schemas": [
+          "mcp__mcp_gitea_hermes__repo_write"
+        ],
+        "different_parameter_schemas": [],
+        "actual_call_counts": {
+          "mcp__mcp_gitea_hermes__repo_write": 1
+        },
+        "arguments_rejected_by_current_schema": [],
+        "names_and_arguments_compatible": true
+      }
+    ],
+    "all_records_names_and_arguments_compatible": true,
+    "scope": "Static interface audit, not native replay, semantic compatibility, token-fit, training or model-quality evidence",
+    "source_or_weights_changed": false,
+    "model_calls": 0,
+    "forge_mutations": 0
+  },
+  "private_bundle_verification": {
+    "passed": true,
+    "format": 1,
+    "files_verified": 4,
+    "train_records": 9,
+    "eval_records": 1,
+    "synthetic_only_smoke": false,
+    "source_and_split_revalidated": true,
+    "training_hardware_qualified": false
+  },
+  "previous_five_local_records_unchanged": true,
+  "legacy_corpus_and_weights_preserved": true,
+  "all_new_raw_arguments_and_result_payload_bytes_equal_capture": true,
+  "role_opening_and_reasoning_delimiters_not_supervised": true,
+  "model_calls": 0,
+  "new_training_started": false,
+  "limits": "Direct actual raw-MCP expert actions, native bridge names and exact deployment schemas, with disclosed deterministic owner result envelope. No autonomous teacher or full39tool native CLI episode. Existing independent Local AI repair reused for forge publication; no new coding family. Loss holdout is a separate development family, not an untouched behavioral benchmark. Legacy examples remain intact; no useful model improvement established.",
+  "software_validation": {
+    "tests": 90,
+    "passed": true,
+    "seconds": 5.884,
+    "command": ".venv/bin/python -m unittest discover -s tests -v"
+  },
+  "private_builder_sha256": "e8921eca62df7b8053e32f492c2700b58b0bac71d386f3b0bd56f684ac073c21"
+}
