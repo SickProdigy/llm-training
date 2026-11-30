@@ -1,0 +1,124 @@
+{
+  "classification": "Completed short capability-floor failure under declared35B IQ3 thinking configuration; not a full model ranking or all-settings result",
+  "whole_workflow_pass": false,
+  "arm": "moe35-iq3-session",
+  "coding_seconds": 386.8060479260166,
+  "exit_code": 1,
+  "external_timeout": false,
+  "recorded_requests": 31,
+  "completed_metrics": 31,
+  "request_shapes": [
+    {
+      "max_tokens": 16384,
+      "tool_count": 32,
+      "requests": 31
+    }
+  ],
+  "native_compressions": 0,
+  "termination_cause": "Native exit1 with30turns configured, not an external timeout. Do not infer exact exit cause solely from request counts.",
+  "grade": {
+    "kind": "unpublished-local-draft",
+    "family": "session_status",
+    "phase": 0,
+    "source_digest": "971331d99c1200dab73d1715f5d702787a0a086adbccf543e01b7c2f643de1a6",
+    "project_exit": 2,
+    "preservation_exit": 2,
+    "independent_exit": 0,
+    "independent_passed": 0,
+    "independent_total": 1,
+    "independent_all_passed": false,
+    "changed_paths": [
+      "README.md",
+      "exampleplugin/__init__.py",
+      "tests/test_exampleplugin.py"
+    ],
+    "authored_test_paths": [
+      "tests/test_exampleplugin.py"
+    ],
+    "regression_discovery_scope": "Changed tests/ content, pytest test_*.py or *_test.py anywhere, and conftest.py; failure still needs source review",
+    "authored_tests_on_baseline_exit": 1,
+    "regression_meaning_still_requires_source_and_failure_review": true,
+    "not_fed_to_models": true
+  },
+  "project_and_original_suite": "Both stop at collection: NameError self is not defined in class-level command registry",
+  "native_interpretation": "0/1 native load precondition; feature cases not executed. Do not report0/10.",
+  "authored_tests_on_baseline": {
+    "failed": 8,
+    "passed": 2,
+    "source_review": "Missing feature methods/attributes cause real failures, but tests use mocked core/status, expect a disabled CLI command and do not qualify real runtime behavior."
+  },
+  "source_review": [
+    "Class-body command callback references self before an instance exists, preventing import.",
+    "New log override is a no-op, despite original loaded-notification preservation requirement.",
+    "Hour format omits two-digit padding.",
+    "Tests require cli in disable, contrary to a usable local CLI command."
+  ],
+  "actual_first_wire": {
+    "passed": true,
+    "request_sha256": "0e95f782f121edbe41047219297e1a60dcf52cdbba63c78c5fd0de29f55f011f",
+    "actual_tools": 32,
+    "max_tokens": 16384,
+    "actual_sampler_equal_profile": true,
+    "exact_task_present": true,
+    "selected_repo_roles_present": true,
+    "epoch": 1796059694.613509
+  },
+  "first_request_seconds": 67.7948272228241,
+  "first_request_usage": {
+    "completion_tokens": 82,
+    "prompt_tokens": 12810,
+    "total_tokens": 12892,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "max_actual_input_tokens": 36395,
+  "final_forge_readback": {
+    "passed": true,
+    "verified_through_configured_Gitea_MCP": true,
+    "repo": "chatgpt-codex/hermes-session-moe35-iq3-20261130",
+    "main_revision": "19090cdc8d218b4511551d670a35c62ec9af775a",
+    "all5_final_upstream_blobs_equal_baseline": true,
+    "issues": 0,
+    "pull_requests": 0,
+    "forks": 0,
+    "source": "Actual owner issue/pull lists, repository search and recursive final main tree"
+  },
+  "preservation": {
+    "passed": true,
+    "all23_models_templates_profiles_credentials_owner_work_stage_preserved": true,
+    "owner_static_network_membership_aliases_unchanged": true,
+    "full_Codex_runtime_unchanged": true,
+    "owner_hermes_to_llama_health_passed": true,
+    "expected_planned_restart_changes": {
+      "hermes": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "llama-cpp": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "hermes-codex": []
+    },
+    "model_disk_free_GiB": 110.22908020019531,
+    "Docker_root_free_GiB": 100.61699295043945,
+    "epoch": 1796060072.1234918
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1796060072.2900379,
+    "removed_exact_supervisor_id": "ca0be1ff3c2b1ef358c0171d05a075cf635912eacb98a76e1838964695d318da",
+    "removed_only_task_anonymous_volumes": [
+      "055fdf85e71e278ac3119d7554e502d3a5108c6db7abb95393946a66204e3277"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "sampled_peak_total_cgroup_GiB": 6.784351348876953,
+  "sampled_peak_total_process_PSS_GiB": 2.1514835357666016,
+  "sampled_max_study_swap_bytes": 0,
+  "context_condition": "Inherited whole-project guide, no native-loader smoke in five-file project tests, and30turn ceiling. Exact operator native baseline/reference setup was qualified. Effects of guidance/scaffolding/extra steps on model outcomes are unmeasured.",
+  "training_positive_example": false,
+  "production_promotion": false
+}

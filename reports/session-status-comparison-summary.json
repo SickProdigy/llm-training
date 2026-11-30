@@ -1,0 +1,82 @@
+{
+  "classification": "Completed bounded short configuration comparison; no winner",
+  "whole_workflow_winner": null,
+  "arms": [
+    {
+      "arm": "vibe-q4-session",
+      "coding_seconds": 325.82978772796923,
+      "native_passed": 2,
+      "native_total_executed": 10,
+      "changed_paths": [],
+      "published": false,
+      "whole_workflow_pass": false,
+      "native_compressions": 0,
+      "max_actual_input_tokens": 52758
+    },
+    {
+      "arm": "mimo-q6-session",
+      "coding_seconds": 585.6468497189926,
+      "native_passed": 2,
+      "native_total_executed": 10,
+      "changed_paths": [],
+      "published": false,
+      "whole_workflow_pass": false,
+      "native_compressions": 0,
+      "max_actual_input_tokens": 48090
+    },
+    {
+      "arm": "moe35-iq3-session",
+      "coding_seconds": 386.8060479260166,
+      "native_passed": 0,
+      "native_total_executed": 1,
+      "changed_paths": [
+        "README.md",
+        "exampleplugin/__init__.py",
+        "tests/test_exampleplugin.py"
+      ],
+      "published": false,
+      "whole_workflow_pass": false,
+      "native_compressions": 0,
+      "max_actual_input_tokens": 36395
+    }
+  ],
+  "independent_forge_and5upstream_blobs_verified_each": true,
+  "all3restoration_preservation_exactcleanup_pass": true,
+  "serial_queue_reconciliation": {
+    "epoch": 1796060207.3676353,
+    "passed": true,
+    "all_three_mechanical_postflights_complete": true,
+    "arms": {
+      "vibe-q4-session": {
+        "exact_supervisor_removed": true,
+        "restoration_preservation_cleanup_passed": true
+      },
+      "mimo-q6-session": {
+        "exact_supervisor_removed": true,
+        "restoration_preservation_cleanup_passed": true
+      },
+      "moe35-iq3-session": {
+        "exact_supervisor_removed": true,
+        "restoration_preservation_cleanup_passed": true
+      }
+    },
+    "queue_process_missing": true,
+    "queue_session_80498_terminal_exit": 143,
+    "original_queue_status_file_preserved": true,
+    "interpretation": "Queue process ended after launching third arm. Independent durable postflight completed that arm. Reconciled actual receipts/absent exact IDs rather than trusting stale following-arm status. No trial restarted.",
+    "new_trials_started": false
+  },
+  "cache_reclaim_attempts": {
+    "reclaimed_bytes": 0,
+    "detail": "Immutable-admission first rejected a mutable record; exact-ID attempts on another old record returned0B. No broader prune or model/image/container/volume deletion."
+  },
+  "limitations": [
+    "One task per configuration, not a reliability rate",
+    "Existing model samplers/templates differ",
+    "30turn limit can terminate before the900second coding budget; no continuation/replay performed",
+    "Inherited guide describes absent full-repository modules",
+    "Five-file project omits the full repository native-test helper; real-loader initialization has to be discovered from installed read-only source",
+    "Reference controls show gradeability/environment availability, not ordinary model ease or profile optimality"
+  ],
+  "next": "Use correctly scoped normal project guidance and existing native-test support in a new independent full coding/Gitea case. Prospectively qualify an essential-tool profile and adequate action budget; do not replay these exposed actors or substitute this floor for full-workflow qualification. Training base-control actual export remains separate pending."
+}

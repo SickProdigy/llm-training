@@ -1,6 +1,6 @@
 # Hermes tool training
 
-The [35B IQ3 diagnostic is complete](reports/native-moe35-iq3-wolfram-summary.json):33.65coding minutes, failed real plugin loading and no issue/fork/PR. Its98k/all41GPU capacity pass remains valid, but a confirmed evaluator Python-routing defect confounds quality ranking. The separate correction passes actual CLI controls; unexposed MiMoQ6/VibeQ4 comparators stay held pending a new independent case. No improved agent or default promotion is established.
+The [short native comparison is complete](reports/session-status-comparison-summary.json):VibeQ4/MiMoQ6 make no edits;35B IQ3 writes a plugin that cannot import. None publishes an issue/fork/PR. All three preserve/restore the owner setup. The30turn ceiling, inherited full-project guide and missing native-test scaffold limit generalization. No improved agent or production promotion is established.
 
 Specialize an instruction checkpoint for local coding and the configured Gitea workflow, then measure actual Hermes behavior. The repository provides reviewed-data validation, task-family splits, pinned training environments, resumable LoRA and GGUF export tooling. No improved agent or replacement production model is established yet.
 
