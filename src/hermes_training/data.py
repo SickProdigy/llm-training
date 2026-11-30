@@ -17,6 +17,7 @@ RESERVED_BEHAVIORAL_FAMILIES = frozenset({
     "nicotine-arr-worker-admission-cooldown-v1",
     "nicotine-wolfram-queryresult-error-envelope-v1",
     "nicotine-example-local-session-status-v1",
+    "nicotine-beets-pending-folder-cancel-v1",
 })
 
 
