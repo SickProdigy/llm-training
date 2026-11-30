@@ -10,3 +10,5 @@
 The concrete target is more consistent tool routing, correct arguments, local development, error recovery and truthful completion for the owner's workflows. The CPU checks and small dataset seeds do not establish that specialization improves agent behavior.
 
 A [pinned public-source audit](public-trajectory-sources.md) now measures491released OpenHands histories and a bounded9-row NVIDIA prefix. Only8/491OpenHands histories fit4096tokens; none of the NVIDIA prefix does. Public source data remains separate and unapproved. Prioritize a small reviewed structured-call pilot rather than bulk import, random row splitting or unqualified training-context increases.
+
+Owner-supplied follow-up: [larger MoE inference with selective expert placement/cache](moe-inference-followup.md), queued after the current corrected training qualification. The linked CPU4K speed measurement is not an agent-quality result; check historical candidates and actual pinned-build support before acquisition.
