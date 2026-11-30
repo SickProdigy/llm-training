@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-30",
+  "family": "nicotine-booksearch-local-limit-option-v1",
+  "family_and_slash_children_excluded_from_SFT_and_loss": true,
+  "both_source_validation_and_prepared_manifest_negative_controls": true,
+  "all90tests_passed": true,
+  "seconds": 142.964,
+  "source_data_or_weights_changed": false,
+  "model_exposed": false,
+  "scope": "Fresh local-command result-limit feature, distinct from existing provider-envelope training data. Guard is published before model exposure."
+}
