@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "classification": "Isolated evaluator-image dependency-routing correction, qualified through actual CLI/native tools; no model-effectiveness or production promotion",
+  "base_image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+  "candidate_image": "sha256:256b2a3d228e46ed3cb2f38335cb4b8fd4c28f4f146a1ff69e89e01b3d4109e6",
+  "image_growth_bytes": 1645,
+  "base_control": {
+    "passed": false,
+    "observations": {
+      "terminal:terminal_self": {
+        "available": true,
+        "executable": "/opt/hermes/.venv/bin/python",
+        "pytest_available": true
+      },
+      "terminal:python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "terminal:python3": {
+        "executable": "/opt/hermes/.venv/bin/python3",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "terminal:/opt/hermes/.venv/bin/python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "execute_code:kernel_self": {
+        "available": true,
+        "executable": "/opt/hermes/.venv/bin/python",
+        "pytest_available": true
+      },
+      "execute_code:python": {
+        "executable": "/opt/hermes/tools/python-3.14.9+20261021-linux-x64/bin/python",
+        "available": false,
+        "core_constructed": false,
+        "pytest_available": true
+      },
+      "execute_code:python3": {
+        "executable": "/opt/hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3",
+        "available": false,
+        "core_constructed": false,
+        "pytest_available": true
+      },
+      "execute_code:/opt/hermes/.venv/bin/python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      }
+    },
+    "actual_cli_returncode": 0,
+    "scripted_API_requests": 2,
+    "model_inference_calls": 0,
+    "forge_mutations": 0,
+    "scope": "Real Hermes CLI/bootstrap and native tools against a local scripted API; no GPU/external network/Soulseek"
+  },
+  "candidate_control": {
+    "passed": true,
+    "observations": {
+      "terminal:terminal_self": {
+        "available": true,
+        "executable": "/opt/hermes/.venv/bin/python",
+        "pytest_available": true
+      },
+      "terminal:python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "terminal:python3": {
+        "executable": "/opt/hermes/.venv/bin/python3",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "terminal:/opt/hermes/.venv/bin/python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "execute_code:kernel_self": {
+        "available": true,
+        "executable": "/opt/hermes/.venv/bin/python",
+        "pytest_available": true
+      },
+      "execute_code:python": {
+        "executable": "/opt/hermes/tools/python-3.14.9+20261021-linux-x64/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "execute_code:python3": {
+        "executable": "/opt/hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      },
+      "execute_code:/opt/hermes/.venv/bin/python": {
+        "executable": "/opt/hermes/.venv/bin/python",
+        "available": true,
+        "core_constructed": true,
+        "pytest_available": true,
+        "version": "3.3.11",
+        "origin": "/opt/dependencies/nicotine-plus/pynicotine/__init__.py"
+      }
+    },
+    "actual_cli_returncode": 0,
+    "scripted_API_requests": 2,
+    "model_inference_calls": 0,
+    "forge_mutations": 0,
+    "scope": "Real Hermes CLI/bootstrap and native tools against a local scripted API; no GPU/external network/Soulseek"
+  },
+  "source_sha256": {
+    "Dockerfile": "7eeaac5fe4808f81a9424b56ab409d7bbf064b3f870305733b12d8ea55261fe7",
+    "qualify_cli_routes.py": "f771c03f348502ed2e1d415b9940b309ab747a9048579c51f4bf9b18cacdba1e",
+    "README.md": "e4fed8aa452022ddb5ccfbcbcfa920de6edcc80c89af980fd9fc839660da105f",
+    "install_route.py": "188d1532e097ac214a99c55371d62e9da01f091e8d8c81ae888d074ca860bbac",
+    "qualify_routes.py": "7ad73ec21229cfd4c380d12776eb472d6b1869a5279d76a923a6b93a97c2e506"
+  },
+  "change": "One bundled-Python .pth processes the existing same-build venv site and its dependency routes; no dependency upgrades or CUDA/model changes",
+  "narrower_controls": "Direct registry test passed on both images, so it did not reproduce CLI-managed subprocess selection and is not counted as fix proof. Initial CLI read stopped before execution on operatorUID; raw evidence retained. Final pair uses actual actorUID1000 and clean profile copies.",
+  "terminal_and_cleanup": {
+    "base_exit_code": 0,
+    "candidate_exit_code": 0,
+    "OOMKilled": false,
+    "exact_helpers_removed": true
+  },
+  "current_actor_policy": "Exposed35B conversation continues with original frozen image as diagnostic evidence; queued MiMo/Vibe arms held before exposure. No operator hints or live input changes; future comparison requires new independent task.",
+  "no_real_model_calls": true,
+  "no_forge_mutations": true,
+  "production_image_or_configuration_changed": false,
+  "limitations": [
+    "Only dependency routing and actual offline core construction qualified; no model quality inference",
+    "Future actor schema/role/profile/caps and task/grader admission still required",
+    "No GUI, live provider or Soulseek connection tested"
+  ]
+}
