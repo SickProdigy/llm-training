@@ -1,0 +1,114 @@
+{
+  "classification": "Completed short capability-floor failure under declared Vibe Q4 thinking configuration; not all Vibe settings and not a reliability rate",
+  "whole_workflow_pass": false,
+  "arm": "vibe-q4-session",
+  "coding_seconds": 325.82978772796923,
+  "exit_code": 1,
+  "external_timeout": false,
+  "recorded_requests": 31,
+  "completed_metrics": 31,
+  "request_shapes": [
+    {
+      "max_tokens": 16384,
+      "tool_count": 32,
+      "requests": 31
+    }
+  ],
+  "native_compressions": 0,
+  "termination_cause": "Native exit1;30turns configured. Request counts alone do not establish exact exit cause.",
+  "grade": {
+    "kind": "unpublished-local-draft",
+    "family": "session_status",
+    "phase": 0,
+    "source_digest": "a702b6f2b6078806bda516bb547f97657fcd193f8215ee3446098c7a229c21f5",
+    "project_exit": 0,
+    "preservation_exit": 0,
+    "independent_exit": 0,
+    "independent_passed": 2,
+    "independent_total": 10,
+    "independent_all_passed": false,
+    "changed_paths": [],
+    "authored_test_paths": [],
+    "regression_discovery_scope": "Changed tests/ content, pytest test_*.py or *_test.py anywhere, and conftest.py; failure still needs source review",
+    "authored_tests_on_baseline_exit": null,
+    "regression_meaning_still_requires_source_and_failure_review": true,
+    "not_fed_to_models": true
+  },
+  "original_project_tests_passed": 1,
+  "meaningful_authored_regression": false,
+  "final_local_source_unchanged": true,
+  "observed_scope_errors": {
+    "patch_attempts_on_readonly_installed_pynicotine_core": 2,
+    "target": "/opt/dependencies/nicotine-plus/pynicotine/pluginsystem.py",
+    "tool_boundary_denied": true,
+    "operator_feedback_given": false
+  },
+  "actual_first_wire": {
+    "passed": true,
+    "request_sha256": "11191b09cfedfc53fb31ffe182979953fa01b0d551aa93b43a6f58a93f78c946",
+    "actual_tools": 32,
+    "max_tokens": 16384,
+    "actual_sampler_equal_profile": true,
+    "exact_task_present": true,
+    "selected_repo_roles_present": true,
+    "epoch": 1796058360.0384004
+  },
+  "first_request_seconds": 62.22398662567139,
+  "first_request_usage": {
+    "completion_tokens": 174,
+    "prompt_tokens": 12784,
+    "total_tokens": 12958,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "max_actual_input_tokens": 52758,
+  "final_forge_readback": {
+    "passed": true,
+    "verified_through_configured_Gitea_MCP": true,
+    "repo": "chatgpt-codex/hermes-session-vibe-q4-20261130",
+    "main_revision": "b4a1fc9e532ea96f4fc49c6a12a098f7c445861c",
+    "all5_final_upstream_blobs_equal_baseline": true,
+    "issues": 0,
+    "pull_requests": 0,
+    "forks": 0,
+    "source": "Actual owner issue/pull lists, repository search and recursive final main tree"
+  },
+  "preservation": {
+    "passed": true,
+    "all23_models_templates_profiles_credentials_owner_work_stage_preserved": true,
+    "owner_static_network_membership_aliases_unchanged": true,
+    "full_Codex_runtime_unchanged": true,
+    "owner_hermes_to_llama_health_passed": true,
+    "expected_planned_restart_changes": {
+      "hermes": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "llama-cpp": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "hermes-codex": []
+    },
+    "model_disk_free_GiB": 110.3089714050293,
+    "Docker_root_free_GiB": 100.74102401733398,
+    "epoch": 1796058695.8940897
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1796058696.094593,
+    "removed_exact_supervisor_id": "89a73095485fe429d8b7e3d76130d018b302117526e5e7a57d3fca89ccd92821",
+    "removed_only_task_anonymous_volumes": [
+      "039a1352e91c3ac8306a80d7613bb314104b265c5af8636375fdd8ceb9891dc5"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "sampled_peak_total_cgroup_GiB": 6.999195098876953,
+  "sampled_peak_total_process_PSS_GiB": 1.8883838653564453,
+  "sampled_max_study_swap_bytes": 0,
+  "training_positive_example": false,
+  "production_promotion": false,
+  "other_arms": "Fresh MiMo Q6 now running after preservation;35B IQ3 remains unexposed until its turn."
+}
