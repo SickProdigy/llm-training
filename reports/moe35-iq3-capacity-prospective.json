@@ -1,0 +1,60 @@
+{
+  "classification": "Prospective P100 GPU-first capacity/native-tool compatibility; no coding quality claim",
+  "registered_epoch": 1796006847.0497837,
+  "candidate": {
+    "file": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "publisher_revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "full_file_bytes": 13676723168,
+    "full_file_sha256": "66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66"
+  },
+  "prior_retired_quant": "22.36GB Q4_K_XL; full coding failures remain relevant",
+  "new_rationale": "13.68GB IQ3_S may fit with98kcontext largely onGPU rather than the failed slower CPU-expert configuration",
+  "full_download_and_sha_required": true,
+  "backend": "Use pinned installed owner image advertised in larger-moe-inference-prospective report; no upgrade or image pull",
+  "fixed_primary_layout": {
+    "context": 98304,
+    "parallel": 1,
+    "GPU_layers_requested": 99,
+    "expected_GPU_layers": 41,
+    "expected_GPU_layer_basis": "40GGUF blocks plus output; actual loader log required",
+    "cache_type_k": "q4_0",
+    "cache_type_v": "q4_0",
+    "fit": "off",
+    "batch": 512,
+    "ubatch": 64,
+    "thinking": false,
+    "probe_output_cap": 256
+  },
+  "admission": [
+    "All23retained GGUF file records and templates preserved",
+    "Owner default aliases/context/profile/credential signatures unchanged",
+    "Independent Hermes-Codex full runtime unchanged",
+    "No competing study GPU job; owner slots idle before planned serial stop",
+    "No training concurrently with inference",
+    "Model and Docker-root reserves each above100GiB",
+    "Verified exact source SHA and pinned native template before requests"
+  ],
+  "measurements": [
+    "Actual loader offloaded X/Y layers, no inferred placement",
+    "Actual loaded context and template identity",
+    "GPU used/free samples during load and requests",
+    "Cgroup current/peak, RSS/PSS, file cache and swap measured separately",
+    "Prompt ingestion/decode/request elapsed time",
+    "Both stdout and stderr captured",
+    "Terminal state, OOM status, exact owned helper/network cleanup and owner restoration"
+  ],
+  "host_budget": {
+    "study_working_memory_limit_bytes": 8589934592,
+    "swap_allowed": false,
+    "accounting": "Report file cache separately; do not claim a13GBmmap implies13GBanonymous host overspill"
+  },
+  "compatibility_requests": [
+    "One actual function call with schema-validated decoded arguments",
+    "Append result under the actual call ID and preserve actual assistant reply",
+    "Dependent followup retaining actual history; exact record readback"
+  ],
+  "context_capacity": "98k loaded is not proof of98k useful attention; measure long input independently before quality claims",
+  "failure_policy": "No silent context reduction, automatic CPU fallback, prompt retries or sampled-answer selection; classify capacity/template/native-call failures separately. A different expert-cache/IQ4 layout requires a separate prospective protocol.",
+  "quality_next": "Fresh independent real Gitea upstream issue/personal fork/branch/code/regression/commit/upstream PR workflow versus retained default under matched scope; independent behavior/doc verification. Do not reuse completed scored conversations or reveal private graders.",
+  "production_changes": "None yet. Future GPU stage must restore original containers/config and verify full preservation in finally."
+}
