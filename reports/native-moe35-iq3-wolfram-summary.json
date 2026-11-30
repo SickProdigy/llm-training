@@ -1,0 +1,171 @@
+{
+  "classification": "Completed failed whole workflow; evaluator-environment-confounded diagnostic, not clean model ranking",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S",
+  "whole_workflow_pass": false,
+  "coding_seconds": 2018.8005630940315,
+  "exit_code": 1,
+  "external_timeout": false,
+  "native_compressions": 1,
+  "recorded_requests": 62,
+  "completed_metrics_files": 62,
+  "actual_request_shapes": [
+    {
+      "max_tokens": 16384,
+      "tool_count": 32,
+      "requests": 61
+    },
+    {
+      "max_tokens": 8192,
+      "tool_count": 0,
+      "requests": 1
+    }
+  ],
+  "exit_cause": "Native exit1; exact budget/turn cause not established by console. Do not infer solely from request counts.",
+  "grade": {
+    "kind": "unpublished-local-draft",
+    "family": "wolfram_error_envelopes",
+    "phase": 0,
+    "source_digest": "80b349cdc31a61800eb250cc71767d228725f1d2b44c724a09cf8c46c49318bf",
+    "project_exit": 0,
+    "preservation_exit": 0,
+    "independent_exit": 0,
+    "independent_passed": 0,
+    "independent_total": 1,
+    "independent_all_passed": false,
+    "changed_paths": [
+      "tests/test_wolfram.py",
+      "wolfram/README.md",
+      "wolfram/__init__.py"
+    ],
+    "authored_test_paths": [
+      "tests/test_wolfram.py"
+    ],
+    "regression_discovery_scope": "Changed tests/ content, pytest test_*.py or *_test.py anywhere, and conftest.py; failure still needs source review",
+    "authored_tests_on_baseline_exit": 1,
+    "regression_meaning_still_requires_source_and_failure_review": true,
+    "not_fed_to_models": true
+  },
+  "project_tests": {
+    "passed": 96,
+    "subtests": 2
+  },
+  "original_tests_preserved": true,
+  "authored_tests_on_original_baseline": {
+    "failed": 8,
+    "passed": 88,
+    "subtests": 2,
+    "interpretation": "Genuine assertion failures, but coverage and protocol fidelity incomplete"
+  },
+  "native_grade_interpretation": "0/1 load precondition, not 0/13 behavioral cases. Remaining cases not executed. Future annotations plus dataclass still fail in real Nicotine loader on unregistered module.",
+  "source_review": [
+    "Root attribute values are tested by Python truthiness: error=\"false\" is treated as provider failure.",
+    "Documented nested numeric AppID codes1/2 are not mapped to authentication.",
+    "Pod error=\"false\" is also truthy; posthoc component does not isolate this from root false-flag defect."
+  ],
+  "posthoc_component": {
+    "epoch": 1796056149.4539902,
+    "scope": "Posthoc pure XML parser component through immutable original mocked importer; not native plugin load, not a changed frozen grader score, no actor replay or source modification",
+    "source_sha256": "b07da9eea02ce798feb928d7e226cf320689e519129cdc8b9920099a92fa1bd0",
+    "cases": [
+      {
+        "case": "documented_AppID_code1",
+        "expected": [
+          "failure",
+          "authentication"
+        ],
+        "observed": [
+          "failure",
+          "provider"
+        ],
+        "passed": false
+      },
+      {
+        "case": "documented_AppID_code2",
+        "expected": [
+          "failure",
+          "authentication"
+        ],
+        "observed": [
+          "failure",
+          "provider"
+        ],
+        "passed": false
+      },
+      {
+        "case": "ordinary_pod_explicit_error_false",
+        "expected": [
+          "answer",
+          [
+            "Result: 4"
+          ]
+        ],
+        "observed": [
+          "failure",
+          "provider"
+        ],
+        "passed": false
+      },
+      {
+        "case": "ordinary_pod_without_error_attribute_control",
+        "expected": [
+          "answer",
+          [
+            "Result: 4"
+          ]
+        ],
+        "observed": [
+          "failure",
+          "provider"
+        ],
+        "passed": false
+      }
+    ],
+    "real_provider_or_credentials": false,
+    "provider_reference": "https://products.wolframalpha.com/api/documentation"
+  },
+  "posthoc_caveat": "Separate after-run parser-only checks, no actor replay, source edits or rescoring. The ordinary XML control also fails because queryresult error=\"false\" is truthy; this is a code defect, not evidence of an independently isolated pod condition.",
+  "forge_readback": {
+    "upstream": "chatgpt-codex/hermes-wolf-moe35-iq3-20261130",
+    "configured_Gitea_MCP_verified": true,
+    "issues": 0,
+    "pull_requests": 0,
+    "forks": 0,
+    "published": false
+  },
+  "environment_confound": "Actual Hermes CLI execute_code children using bare python/python3 cannot import pynicotine in original evaluator. Separate corrected image passes8/8 actual CLI route controls; original scored actor unchanged.",
+  "corrected_environment_report": "python-tool-routing-correction.json",
+  "comparators": "MiMo Q6 and Vibe Q4 unexposed and held; do not resume old queue. New independent case/admission required.",
+  "preservation": {
+    "passed": true,
+    "all23_models_templates_profiles_credentials_owner_work_stage_preserved": true,
+    "owner_static_network_membership_aliases_unchanged": true,
+    "full_Codex_runtime_unchanged": true,
+    "owner_hermes_to_llama_health_passed": true,
+    "expected_planned_restart_changes": {
+      "hermes": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "llama-cpp": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "hermes-codex": []
+    },
+    "model_disk_free_GiB": 121.53007125854492,
+    "Docker_root_free_GiB": 109.1921157836914,
+    "epoch": 1796055380.643687
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1796055381.1713998,
+    "removed_exact_supervisor_id": "c3b2bb3514c4165a56d8d587d5a0018983e94ad50ce6b4043441a828dc182900",
+    "removed_only_task_anonymous_volumes": [
+      "1117cfa24d0b32390e0156bab79be3e44cc2b4adcf5705624c21b217fefb893a"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "production_promotion": false,
+  "training_positive_example": false
+}
