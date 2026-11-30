@@ -150,7 +150,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-autospam-rate-enforcement-transition-v1",
                       "nicotine-autospam-rate-enforcement-transition-v1/manual-unignore",
                       "nicotine-arr-worker-admission-cooldown-v1",
-                      "nicotine-arr-worker-admission-cooldown-v1/remote-cooldown"):
+                      "nicotine-arr-worker-admission-cooldown-v1/remote-cooldown",
+                      "nicotine-wolfram-queryresult-error-envelope-v1",
+                      "nicotine-wolfram-queryresult-error-envelope-v1/pod-errors"):
             row = self.record(); row["task_group"] = group
             with self.subTest(group=group), self.assertRaisesRegex(DataError, "Reserved behavioral"):
                 validate(self.seal(row), allow_synthetic=True)
@@ -160,7 +162,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-autospam-rate-enforcement-transition-v1",
                       "nicotine-autospam-rate-enforcement-transition-v1/manual-unignore",
                       "nicotine-arr-worker-admission-cooldown-v1",
-                      "nicotine-arr-worker-admission-cooldown-v1/remote-cooldown"):
+                      "nicotine-arr-worker-admission-cooldown-v1/remote-cooldown",
+                      "nicotine-wolfram-queryresult-error-envelope-v1",
+                      "nicotine-wolfram-queryresult-error-envelope-v1/pod-errors"):
             for split in ("train_groups", "eval_groups"):
                 with self.subTest(group=group, split=split), tempfile.TemporaryDirectory() as directory:
                     output = Path(directory)/"prepared"

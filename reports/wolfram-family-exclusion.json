@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "scope": "New behavioral-family exclusion and committed-source baseline discovery; no scored actor or native fixture qualification",
+  "family": "nicotine-wolfram-queryresult-error-envelope-v1",
+  "source_revision": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+  "source_files": {
+    "wolfram/__init__.py": {
+      "bytes": 14337,
+      "sha256": "5abb790245b9f94b2fe045e2ab98cd974bafba045e10eb1b59d12f4d4d5d0635"
+    },
+    "wolfram/README.md": {
+      "bytes": 2329,
+      "sha256": "f79596ef6d9ddefd49c96a85ae1e649d39526ca33471ebe20b8590aa8168df12"
+    },
+    "tests/test_wolfram.py": {
+      "bytes": 6989,
+      "sha256": "9ce02060c03252d670d024b055ed6bf5d4dd7eba79fbf836b0435bd7f21f5382"
+    }
+  },
+  "baseline": {
+    "original_tests": {
+      "run": 9,
+      "passed": true
+    },
+    "observations": {
+      "documented_missing_appid": {
+        "kind": "answer",
+        "lines": [
+          "There is as yet insufficient data for a meaningful answer."
+        ],
+        "contains_appid": false
+      },
+      "unknown_provider_error": {
+        "kind": "answer",
+        "lines": [
+          "There is as yet insufficient data for a meaningful answer."
+        ],
+        "contains_appid": false
+      },
+      "unrecognized_input": {
+        "kind": "answer",
+        "lines": [
+          "There is as yet insufficient data for a meaningful answer."
+        ],
+        "contains_appid": false
+      },
+      "ordinary_success": {
+        "kind": "answer",
+        "lines": [
+          "Input interpretation: 2 + 2",
+          "Result: 4"
+        ],
+        "contains_appid": false
+      },
+      "wrong_root": {
+        "kind": "answer",
+        "lines": [
+          "There is as yet insufficient data for a meaningful answer."
+        ],
+        "contains_appid": false
+      }
+    },
+    "HTTP_transport": "Mocked successful HTTP200 response; no real provider call/key/Soulseek/network",
+    "confirmed_defect": true,
+    "native_core_loading_qualified": false,
+    "no_actor_run_or_quality_score": true
+  },
+  "native_load_probe": {
+    "passed": false,
+    "actual_Nicotine": "3.3.11",
+    "actual_Python": "3.13.5",
+    "handler_used": true,
+    "limitation": "Native plugin load fails; underlying cause must be reconciled before grading an actor. No model exposed."
+  },
+  "training_handoff": {
+    "passed": true,
+    "approved_records": 8,
+    "prepared_train_groups": [
+      "nicotine-api-transfer-ownership-development",
+      "nicotine-booksearch-provider-envelope-development",
+      "nicotine-localai-text-chunk-budget-development",
+      "pyramid-request-param-equals-development"
+    ],
+    "prepared_eval_groups": [
+      "nicotine-autobuddy-idempotency-settings-development"
+    ],
+    "bundle_verified": true,
+    "reserved_new_family": "nicotine-wolfram-queryresult-error-envelope-v1",
+    "no_training_or_actor_execution": true
+  },
+  "tests": {
+    "passed": 86,
+    "command": ".venv/bin/uv run --frozen python -m unittest discover -s tests -v",
+    "log_sha256": "65b35a1751fc0c175cf6b4f19e0013cb4cc5373db373e691c6b0cd5049d7f298"
+  },
+  "source_guard_sha256": "3b7736e818bd4d47b885aaac923a6a73f353ca1c7d3fbef64348045771a6e129",
+  "provider_reference": "https://products.wolframalpha.com/api/documentation",
+  "forge_preflight": {
+    "open_upstream_issues": 0,
+    "read_only": true,
+    "model_calls": 0
+  },
+  "production_changes": false
+}
