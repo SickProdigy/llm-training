@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 import platform
 import re
@@ -354,6 +355,20 @@ def export_plan(run_dir, llama_root, output_dir, quant="Q6_K"):
 
 
 def merge(run_dir, output_dir):
+    return _save_checkpoint(run_dir, output_dir, with_adapter=True)
+
+
+def base_checkpoint(run_dir, output_dir, *, minimum_free_gib=None):
+    """Serialize the exact training base through the merge loader, without LoRA.
+
+    An explicit export-only storage floor never changes the training contract.
+    The selected adapter tokenizer supplies metadata, not learned model weights.
+    """
+    return _save_checkpoint(run_dir, output_dir, with_adapter=False,
+                            minimum_free_gib=minimum_free_gib)
+
+
+def _save_checkpoint(run_dir, output_dir, *, with_adapter, minimum_free_gib=None):
     run_dir, output = Path(run_dir).resolve(), Path(output_dir).resolve()
     contract = json.loads((run_dir / "run-contract.json").read_text())
     c = contract["config"]
@@ -362,10 +377,14 @@ def merge(run_dir, output_dir):
     if adapter_config.get("base_model_name_or_path") != c["model_id"]:
         raise DataError("Adapter base identity does not match its original run contract")
     if output.exists():
-        raise DataError("Refusing to overwrite an existing merged checkpoint")
+        raise DataError("Refusing to overwrite an existing exported checkpoint")
     output.parent.mkdir(parents=True, exist_ok=True)
-    if shutil.disk_usage(output.parent).free < c["minimum_free_GiB"] * 1024**3:
-        raise DataError("Merge output free-space floor not met")
+    floor = c["minimum_free_GiB"] if minimum_free_gib is None else minimum_free_gib
+    if (isinstance(floor, bool) or not isinstance(floor, (int, float))
+            or not math.isfinite(floor) or floor < 100):
+        raise DataError("Checkpoint export requires a finite storage floor of at least 100 GiB")
+    if shutil.disk_usage(output.parent).free < floor * 1024**3:
+        raise DataError("Checkpoint export free-space floor not met")
     # Recheck local smoke fixtures by content; real HF bases use their pinned revision.
     local = Path(c["model_id"])
     if local.is_dir():
@@ -374,17 +393,23 @@ def merge(run_dir, output_dir):
         if c.get("local_source_sha256") != digest(files):
             raise DataError("Original local checkpoint changed after training")
     import torch
-    from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
     dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[c["dtype"]]
     loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
     model = loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype, trust_remote_code=False)
-    model = PeftModel.from_pretrained(model, adapter).merge_and_unload(safe_merge=True)
+    if with_adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, adapter).merge_and_unload(safe_merge=True)
     output.mkdir()
     model.save_pretrained(output, safe_serialization=True)
     AutoTokenizer.from_pretrained(adapter, trust_remote_code=False).save_pretrained(output)
-    result = {"merged": True, "base_model": c["model_id"], "base_revision": c["revision"],
+    result = {"merged": with_adapter, "base_control": not with_adapter,
+              "adapter_weights_loaded": with_adapter,
+              "model_loader": c["loader"], "requested_dtype": c["dtype"],
+              "export_minimum_free_GiB": floor,
+              "training_minimum_free_GiB": c["minimum_free_GiB"],
+              "base_model": c["model_id"], "base_revision": c["revision"],
               "training_chunked_loss_backend": contract.get("chunked_loss_backend", {"policy": "historical-unrecorded"}),
             "training_fp16_initial_scale": contract["config"].get("fp16_initial_scale"),
             "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
@@ -395,5 +420,6 @@ def merge(run_dir, output_dir):
               "adapter_files": {str(p.relative_to(adapter)): file_sha256(p)
                                 for p in sorted(adapter.rglob("*")) if p.is_file()},
               "real_Hermes_quality_tested": False}
-    (output / "merge-receipt.json").write_text(json.dumps(result, indent=2) + "\n")
+    receipt_name = "merge-receipt.json" if with_adapter else "base-control-receipt.json"
+    (output / receipt_name).write_text(json.dumps(result, indent=2) + "\n")
     return result

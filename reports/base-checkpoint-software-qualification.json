@@ -1,0 +1,27 @@
+{
+  "classification": "Software-only qualification for same-loader no-adapter base checkpoint export",
+  "passed": true,
+  "full_unit_suite": {
+    "tests": 90,
+    "seconds": 120.823,
+    "command": ".venv/bin/python -m unittest discover -s tests -v"
+  },
+  "targeted_tests": 4,
+  "CLI_help_checked": true,
+  "source_sha256": {
+    "src/hermes_training/training.py": "9dfffa9409a70077e2cf09e46d7a8e0e43bdb7d86fcbb77a7649dde79e963d0c",
+    "src/hermes_training/cli.py": "f2744816aedd0802cbf17040c1574327773e341e89b57099f3598d53919315bf",
+    "tests/test_base_checkpoint.py": "d36461ec74c3d08b0b5ab80b86ffbddaaf10938f21a5b367b1fcde3e946db9b4"
+  },
+  "controls": [
+    "Base and merge share original model ID/revision, requested dtype/loader, selected adapter tokenizer and safe serialization",
+    "No-adapter path never calls PEFT loader/merge; merge still requests safe_merge=True",
+    "Changed local original checkpoint and mismatched adapter/base identity stop before loading",
+    "Existing output and invalid/below100GiB export floor refused",
+    "Export-only explicit floor recorded separately; original training contract remains unchanged"
+  ],
+  "real_pretrained_base_control_executed": false,
+  "actual143non_target_differences_resolved": false,
+  "new_GPU_training_or_agent_quality_result": false,
+  "next": "After storage admission, serialize original4B using new base-checkpoint command and identical pinned environment; compare non-target HF/GGUF tensors with trained export before behavioral attribution."
+}

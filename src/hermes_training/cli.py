@@ -9,7 +9,7 @@ from .curation import stage
 from .evaluation import compare
 from .device import check_device
 from .qualification import qualification_plan
-from .training import export_plan, hardware, merge, plan, run
+from .training import base_checkpoint, export_plan, hardware, merge, plan, run
 
 
 def main():
@@ -28,6 +28,9 @@ def main():
     comparison.add_argument("before"); comparison.add_argument("after")
     merging = sub.add_parser("merge")
     merging.add_argument("run"); merging.add_argument("output")
+    base = sub.add_parser("base-checkpoint", help="Serialize the identical training base without loading LoRA weights")
+    base.add_argument("run"); base.add_argument("output")
+    base.add_argument("--minimum-free-gib", type=float, help="Explicit export-only storage floor; at least100GiB")
     validate = sub.add_parser("validate")
     validate.add_argument("source")
     validate.add_argument("--allow-synthetic", action="store_true")
@@ -64,6 +67,9 @@ def main():
             result = compare(args.before, args.after)
         elif args.command == "merge":
             result = merge(args.run, args.output)
+        elif args.command == "base-checkpoint":
+            result = base_checkpoint(args.run, args.output,
+                                     minimum_free_gib=args.minimum_free_gib)
         elif args.command == "validate":
             result = {"valid_records": len(load_records(args.source, allow_synthetic=args.allow_synthetic)), "synthetic_allowed": args.allow_synthetic}
         elif args.command == "prepare":

@@ -11,3 +11,11 @@ Then use converter `abca6920035ed77c1d80eaf23d066e9d3a7c5b23`, `--outtype f16 --
 Use offline CPU-only helpers with immutable original mounts, no GPU devices, fixed packages and explicit host-memory/storage bounds. Account for temporary HF weights and both outputs before launch. Maintain100GiB on every filesystem and monitor Docker root separately. Never overwrite previous receipts or restart because observation timed out. Retire only specifically identified reproducible task artifacts when needed for space; preserve the original checkpoints, useful models and trained adapter/export.
 
 The completed direct-conversion helper exits0 without OOM, runs a1024-context/plain one-token CPU smoke, preserves all23production models/profiles/credentials/owner work/staging/fullCodex, and is removed exactly. No inference service stops or restarts. Postflight leaves110.44GiB on the model disk and103.89GiB on Docker root. The matched HF-loader control, GPU large-context qualification and independent native Hermes base/adapter quality comparison remain pending.
+
+## Reproducible base serialization
+
+`hermes-train base-checkpoint RUN OUTPUT` now shares the merge command's original-source check, model class, requested dtype, revision, safe serialization and selected tokenizer path. It omits `PeftModel.from_pretrained` and `merge_and_unload`. A separate `base-control-receipt.json` records `adapter_weights_loaded: false`, package versions and output hashes. It refuses existing outputs and mismatched adapter/base identity.
+
+The default free-space requirement comes from the unchanged training contract. An explicit `--minimum-free-gib 110` can declare a separate export-stage floor, never below100GiB; both the original and effective limits are recorded. This does not budget the subsequent F16/Q6 files: reserve their peak footprint separately before launching. The command does not modify training settings or automatically convert/quantize.
+
+Status: all90repository checks and four targeted loader/control checks pass; a fresh real pretrained serialization/export/tensor comparison is still pending. [Software receipt](../reports/base-checkpoint-software-qualification.json). Do not treat this software change as proof that the143non-target differences are resolved, or as a model-quality gain.
