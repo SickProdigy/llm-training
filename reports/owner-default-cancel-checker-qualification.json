@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "scope": "Prospective held-out checker, independent grader and forge-fixture qualification; not model-quality evidence",
+  "family": "nicotine-beets-pending-folder-cancel-v1",
+  "checker_sha256": "5a9f833cf009c068ec63f149edffc509d107ee549a032ba46559014a161a31d3",
+  "baseline": {
+    "native_load_passes": true,
+    "new_command_registration_passes": false,
+    "score": "1/2 preconditions; feature cases not run"
+  },
+  "private_reference": {
+    "native_score": "13/13",
+    "existing_project_tests": 83,
+    "subtests": 2,
+    "scope": "Operator component control, excluded from training and not an autonomous contribution"
+  },
+  "mutation_sensitivity": {
+    "retain-cancelled-entry": {
+      "detected": true,
+      "passed": 10,
+      "total": 13,
+      "failed_cases": [
+        "cancel_one_pending_folder",
+        "other_folder_preserved",
+        "cancelled_callback_cannot_start_worker"
+      ]
+    },
+    "clear-unrelated-folders": {
+      "detected": true,
+      "passed": 11,
+      "total": 13,
+      "failed_cases": [
+        "other_folder_preserved",
+        "missing_folder_honest_and_no_changes"
+      ]
+    },
+    "ignore-stale-generation": {
+      "detected": true,
+      "passed": 11,
+      "total": 13,
+      "failed_cases": [
+        "cancelled_callback_cannot_start_worker",
+        "stale_callback_cannot_consume_requeue"
+      ]
+    }
+  },
+  "grader_function_AST_sha256": "46e8487cbff432039e68474a7bdf43866772bc82addeea247b84f61313b20947",
+  "actual_grader_baseline_and_reference_suites_pass": true,
+  "normal_scope_software_controls": {
+    "passed": true,
+    "normal_repository_listing_and_designated_fork_allowed": true,
+    "default_branch_unrelated_repo_extra_repo_and_delete_denied": true,
+    "source_sha256": "b99fdf1971eb01197f2c2fb536af326e3d8a249c7561a621ed20a93f045eea74",
+    "no_forge_mutations": true
+  },
+  "arenas": {
+    "vibe-q4": {
+      "owner": "chatgpt-codex",
+      "repo": "hermes-owner-cancel-vibe-q4-20261130",
+      "id": 34401,
+      "base_revision": "7d92951346f9d1b4c94e055c2617356a018e1706",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "private": true,
+      "has_issues": true
+    },
+    "mimo-q6": {
+      "owner": "chatgpt-codex",
+      "repo": "hermes-owner-cancel-mimo-q6-20261130",
+      "id": 34402,
+      "base_revision": "7d92951346f9d1b4c94e055c2617356a018e1706",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "private": true,
+      "has_issues": true
+    }
+  },
+  "same_baseline_commit_both_arms": true,
+  "all40blobs_both_identities_verified": true,
+  "model_generated_contributions_at_fixture_setup": 0,
+  "operator_setup_corrections": [
+    "Nicotine loader need not register plugin module in sys.modules; checker uses shared threading module and hard timeout",
+    "Single-branch REST endpoint returned500; native Git refs and configured MCP branch-list verify the same seed",
+    "Fresh private repository initially returns404 to actor until collaborator grant; setup handles that explicitly",
+    "Hostuid1000 cannot use historical root-owned worktree parent or chown gid1000; fresh task-owned state and conditional root chown qualify before actor exposure"
+  ],
+  "prelaunch_failures_were_not_model_attempts": true,
+  "raw_qualification_failures_preserved": true
+}
