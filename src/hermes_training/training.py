@@ -17,6 +17,7 @@ from pathlib import Path
 from .data import DataError, canonical, digest, verify_prepared
 from .device import check_device
 from .loss_backend import configure_chunked_loss_backend
+from .precision import fp16_initial_scale, configure_fp16_scaler
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
@@ -105,6 +106,7 @@ def config(path):
         raise DataError("This first pipeline uses unquantized LoRA; QLoRA needs separate qualification")
     if c.get("chunked_loss_backend", "auto") not in ("auto", "torch"):
         raise DataError("chunked_loss_backend must be auto or torch")
+    fp16_initial_scale(c)
     dependency_lock(c)
     if c.get("chat_template_file"):
         template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_bytes()
@@ -229,6 +231,7 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
                 "dependency_lock_sha256": selected_lock["sha256"],
                 "trainer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "loss_selector_source_sha256": hashlib.sha256(Path(__file__).with_name("loss_backend.py").read_bytes()).hexdigest(),
+                "precision_source_sha256": hashlib.sha256(Path(__file__).with_name("precision.py").read_bytes()).hexdigest(),
                 "device_prerequisite_source_sha256": hashlib.sha256(Path(__file__).with_name("device.py").read_bytes()).hexdigest(),
                 "training_scope": "assistant completions only; tool results and prompts masked"}
     if resume:
@@ -285,6 +288,9 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
                      report_to="none", dataloader_num_workers=0, optim="adamw_torch")
     trainer = SFTTrainer(model=model, args=args, train_dataset=datasets["train"],
                          eval_dataset=datasets["eval"], processing_class=tokenizer, peft_config=lora)
+    scaler_policy = configure_fp16_scaler(trainer, c, torch_module=torch)
+    with (output / f"fp16-scaler-init-{time.time_ns()}.json").open("x") as receipt:
+        receipt.write(json.dumps(scaler_policy, indent=2) + "\n")
     for split, actual in (("train", trainer.train_dataset), ("eval", trainer.eval_dataset)):
         if len(actual) != len(expected_tokens[split]):
             raise DataError("Trainer changed the number of reviewed tokenized examples")
@@ -308,6 +314,8 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     tokenizer.save_pretrained(output / "adapter")
     metrics = trainer.evaluate()
     report = {"completed": True, "metrics": metrics, "global_step": trainer.state.global_step,
+              "fp16_scaler_policy": scaler_policy,
+              "final_fp16_scale": trainer.accelerator.scaler.get_scale() if trainer.accelerator.scaler is not None else None,
               "synthetic_pipeline_smoke": manifest["synthetic_only_smoke"],
               "processed_and_collated_source_correspondence_passed": True,
               "source_token_lengths": {k: [len(r["input_ids"]) for r in rows] for k, rows in expected_tokens.items()},
@@ -334,6 +342,7 @@ def export_plan(run_dir, llama_root, output_dir, quant="Q6_K"):
     # Return argv arrays only; do not invoke a shell or silently build/update llama.cpp.
     return {"base_model": contract["config"]["model_id"], "base_revision": contract["config"]["revision"],
             "training_chunked_loss_backend": contract.get("chunked_loss_backend", {"policy": "historical-unrecorded"}),
+            "training_fp16_initial_scale": contract["config"].get("fp16_initial_scale"),
             "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
             "training_dependency_lock_sha256": contract["dependency_lock_sha256"],
             "llama_cpp_revision": revision, "quant": quant,
@@ -377,6 +386,7 @@ def merge(run_dir, output_dir):
     AutoTokenizer.from_pretrained(adapter, trust_remote_code=False).save_pretrained(output)
     result = {"merged": True, "base_model": c["model_id"], "base_revision": c["revision"],
               "training_chunked_loss_backend": contract.get("chunked_loss_backend", {"policy": "historical-unrecorded"}),
+            "training_fp16_initial_scale": contract["config"].get("fp16_initial_scale"),
             "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
               "training_dependency_lock_sha256": contract["dependency_lock_sha256"],
               "merge_packages": {n: importlib.metadata.version(n) for n in ("torch", "transformers", "peft")},

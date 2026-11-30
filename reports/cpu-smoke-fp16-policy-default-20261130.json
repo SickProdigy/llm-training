@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "random_tiny_model_only": true,
+  "no_weights_downloaded": true,
+  "dependency_lock_file": "uv.lock",
+  "dependency_lock_sha256": "cbd8f27af29f1be3ef84a3e106eee593f15d09c5fb1d0b67b318c4ce45c52e45",
+  "architecture": "gpt2",
+  "real_tokenizer": false,
+  "template_family": null,
+  "selected_template_sha256": null,
+  "data_is_synthetic_fixture": true,
+  "data_source_sha256": "2db0f12bd8d5c35a232523a5eb4b77375e0dafdc9633bdf2516befddee56fadd",
+  "train_records": 2,
+  "eval_records": 1,
+  "max_length": 1024,
+  "trainer_source_sha256": "2f92ab967846783be84567623e491fd5b65dc0aad20288c24cd0f012532f3e34",
+  "training_and_inference_rendering_equal": null,
+  "processed_and_collated_source_correspondence_passed": true,
+  "source_token_lengths": {
+    "train": [
+      115,
+      162,
+      115,
+      158,
+      188
+    ],
+    "eval": [
+      115,
+      162
+    ]
+  },
+  "GPU_training_qualified": false,
+  "real_Hermes_quality_tested": false,
+  "optimizer_steps_initial": 2,
+  "resumed_from_step": 1,
+  "global_step_after_resume": 2,
+  "prompt_masking_guard_passed": true,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  }
+}

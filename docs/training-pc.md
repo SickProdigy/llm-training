@@ -352,3 +352,45 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python scripts/cpu_smoke.py \
 Next run the corrected full-model memory probe with explicit training mode,
 this selected backend, the same4096context/rank16/batch/accumulation, and
 fresh preservation/terminal receipts. Its fit remains unqualified.
+
+
+### Corrected full-window backward and FP16 scaling (2026-11-30)
+
+The [corrected actual P100 attempt](../reports/qwen35-4b-corrected-backward.json)
+records zero eval children,58active training/checkpoint modules and explicit
+Torch loss selection. Its4096-token forward/backward passes with finite
+gradients: loss4.0340,55.68seconds,13.21GiBpeak Torch allocation and14.82GiB
+reservation. This includes a conservative synthetic full-window diagnostic,
+not an admitted training example. An allocator retry warning is retained;
+long-run memory stability is not established.
+
+The first actual optimizer-attempt gradient guard then fails on nonfinite
+gradients. No optimizer step or checkpoint completes. The probe aborts before
+testing ordinary scaler recovery, and did not record its exact initial scale.
+Treat this as an incomplete numerical qualification, not a capacity failure.
+Auxiliary `nvidia-smi` telemetry also failed while the helper was still running;
+the controller forcibly removed that exact helper and restored all owner
+services/models/Codex/work. No natural helper terminal exit was captured.
+Future controllers must retain telemetry errors and poll the same job.
+
+A prospective CUDA FP16 config may now explicitly request:
+
+```json
+{ "fp16_initial_scale": 128 }
+```
+
+This fragment is a proposed numerical adjustment, not a qualified model
+config. The helper replaces only an enabled, unused single-process CUDA FP16
+scaler before optimizer preparation. It preserves the scaler's growth/backoff
+policy. BF16/FP32/CPU configs, invalid values, sharded plugins, used scalers
+and prepared optimizers are rejected. Omission retains the normal default.
+Run contracts pin precision-helper source and config; per-invocation receipts
+record requested/effective initialization, and checkpoint scaler restoration
+still belongs to the trainer. Merge/export metadata retain the requested
+initial scale.
+
+[Software evidence](../reports/fp16-scale-software.json):86tests pass and a
+fresh actual CPU FP32 optimizer/checkpoint/resume regression passes without a
+scaler. This does not qualify the explicit CUDA128policy. A fresh physical
+run must measure the effective optimizer scaler, finite updates and restored
+scaler state, keeping4096context/rank16/accumulation4 unchanged.

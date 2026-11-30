@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "FP16 initialization-policy software guards and unchanged CPU FP32 default regression; explicit CUDA scaling remains unqualified",
+  "unit_tests": 86,
+  "unit_tests_pass": true,
+  "CPU_actual_initial_steps": 2,
+  "CPU_actual_resumed_from_step": 1,
+  "CPU_final_step": 2,
+  "CPU_scaler_policy": {
+    "policy": "default"
+  },
+  "CPU_final_scale": null,
+  "processed_and_collated_source_labels_preserved": true,
+  "precision_source_sha256": "cfc10e2f8b6fb8187e8561588d65f0cffa194b830203089b9b21873a55ee7b25",
+  "guarded_cases": [
+    "positive finite FP32-representable scale",
+    "CUDA FP16 only",
+    "single process and no sharded plugins",
+    "enabled unused scaler",
+    "no prepared optimizer",
+    "requested constructor value effective before replacement"
+  ],
+  "explicit_initial_scale_128_actual_GPU_tested": false,
+  "training_hardware_qualified": false,
+  "test_log_sha256": "944bbe77dcffb6aa8bcdb868885db2560695094385c2ac5ec37d1b60da071b1b"
+}

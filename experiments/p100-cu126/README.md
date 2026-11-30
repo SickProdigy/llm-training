@@ -228,3 +228,16 @@ TRL1.19.0 source without changing vendor files. Policy, vendor identity and
 selector source enter the run contract; resume/merge/export retain identity.
 [79tests and actual CPU optimizer/resume/merge](../../reports/chunked-loss-backend-software.json)
 pass. Full pretrained GPU training fit and useful specialization remain pending.
+
+
+## Corrected full-window result
+
+The [mode-corrected full4096forward/backward](../../reports/qwen35-4b-corrected-backward.json)
+now passes on the real pretrained4Bmodel. The subsequent first optimizer
+attempt has nonfinite gradients and is stopped before any update. This
+passes a memory/backward prerequisite, not optimizer/save/resume training
+qualification. An explicit lower `fp16_initial_scale: 128` is now a guarded
+prospective policy; [86tests and CPU-default regression](../../reports/fp16-scale-software.json)
+pass, but its actual CUDA effect remains untested. Retest in a fresh artifact
+subtree, record the effective scaler and checkpoint state, and preserve
+all original failure/observer receipts. No QLoRA or agent-quality claim.

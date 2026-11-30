@@ -1,0 +1,106 @@
+{
+  "classification": "Corrected real Qwen4B full4096 backward prerequisite passes; first optimizer-attempt gradient-finiteness guard fails. Training/save/resume qualification incomplete.",
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "selected_loss_backend": {
+    "policy": "torch",
+    "trl": "1.19.0",
+    "kernel_source_sha256": "64dc966dfbb4ddc730a089fdebb204b9cf37b984eb56c35fb2b641739b6e8074",
+    "selection": "TRL built-in Torch forward/backward tiles",
+    "vendor_files_changed": false
+  },
+  "max_length": 4096,
+  "rank": 16,
+  "gradient_accumulation_steps": 4,
+  "placement": {
+    "devices": [
+      "cuda:0"
+    ],
+    "parameter_counts_by_dtype": {
+      "frozen:torch.float16": 4539265536,
+      "trainable:torch.float32": 3145728
+    },
+    "adapter_only_training": true
+  },
+  "mode": {
+    "training": true,
+    "eval_child_count": 0,
+    "training_checkpoint_modules": 58,
+    "explicit_torch_loss_selected": true,
+    "qualification_source_sha256": "98c2f41de28215a491274196389d51a5a2a64ec32557f4af6cba4bf8667e5dee"
+  },
+  "full_window_diagnostic": {
+    "tokens": 4096,
+    "batch_size": 1,
+    "source_tokens": 3811,
+    "synthetic_padding": true,
+    "all_positions_supervised": true,
+    "loss_path": "TRL patched fused_lm_head and same nll normalization; no full-vocabulary logits",
+    "optimizer_update": false,
+    "loss": 4.034038543701172,
+    "finite_gradients": true,
+    "peak_allocated_bytes": 14181186048,
+    "peak_reserved_bytes": 15908995072,
+    "seconds": 55.6830321860034
+  },
+  "allocator_warning_count": 0,
+  "allocator_warning_scope": "Full-window backward completed; allocator warning is retained separately from uncaught errors. It does not establish long-run headroom.",
+  "optimizer_attempt": {
+    "completed_steps": 0,
+    "failure_type": "AssertionError",
+    "message": "Nonfinite gradient",
+    "location": "qualification callback on_pre_optimizer_step",
+    "fp16_policy": "Default; exact initial scale was not recorded in this attempt",
+    "default_scaler_recovery_tested": false,
+    "next_hypothesis": "Explicit lower initial FP16 loss scale, measured before optimizer preparation, with same model/context/adapters/data. Not yet proven."
+  },
+  "controller_observation": {
+    "error": [
+      {
+        "type": "RuntimeError",
+        "message": "Docker exec failed: "
+      }
+    ],
+    "helper_running_at_cleanup": true,
+    "natural_terminal_exit_observed": false,
+    "provisional_running_state_exit_code_is_not_success": true,
+    "owned_helper_forcibly_removed": true,
+    "Docker_event_readback_available": false,
+    "next_controller_fix": "Auxiliary telemetry failure must be recorded and repoll the same helper rather than interpreted as job terminal."
+  },
+  "preservation": {
+    "passed": true,
+    "models_retained": 23,
+    "all_current_models_and_templates_unchanged": true,
+    "profiles_and_credentials_unchanged": true,
+    "owner_source_pending_work_unchanged": true,
+    "container_ids_images_config_running_restarts_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "stage_volume_unchanged": true,
+    "owner_alias_context_restored": true,
+    "planned_owner_stop_start_changes_started_times_only": true,
+    "model_disk_free_GiB": 155.30292892456055,
+    "docker_root_free_GiB": 111.53016662597656,
+    "exact_helper_removed": true
+  },
+  "training_hardware_qualified": false,
+  "agent_quality_tested": false,
+  "private_evidence_sha256": {
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/probe.py": "61e7ce5a3ff41fa7f0fb95a3af413f07e01460bbb40732d077ef543ae80b36c9",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/controller.py": "11763f65470cd1e35eba34c38077d6584d4a89636cf3677b918ded170145c087",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/execution/full-window-memory.json": "289928ed3f27c3295069ee9d57aa3d3041ad6abadb3c29ef784b969acbdf76d9",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/execution/diagnostic-mode-0.json": "0c602d84932705ee4b7d6d944291bca2b40d9f7ea7661570a5d5b7a4b785c47f",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/execution/failure.json": "d118d2bbf3da4bfd0f7f2c4fcb536c237f073b6b0753308ca7dd570fad2cce21",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/cleanup-runtime.json": "91af097eb29c94e258230cefcfcdeeddc709c16efcd476607a44337fee050260",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/preservation.json": "5203119bf21253908c8fa01ae26f6dc1b757e9713c7730c9c3c4e05a587c92b1",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/terminal-event-reconciliation.json": "0dd3417026dbac17e451a0dd2aa2141760a63b0a52fe70dc466d481c05abffe4"
+  }
+}
