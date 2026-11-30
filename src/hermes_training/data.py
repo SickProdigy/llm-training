@@ -18,6 +18,7 @@ RESERVED_BEHAVIORAL_FAMILIES = frozenset({
     "nicotine-wolfram-queryresult-error-envelope-v1",
     "nicotine-example-local-session-status-v1",
     "nicotine-beets-pending-folder-cancel-v1",
+    "nicotine-api-search-response-pagination-v1",
 })
 
 
