@@ -58,9 +58,21 @@
     "note": "Host uv unavailable; used existing project environment. Initial uv attempt did not start tests."
   },
   "pending": [
-    "Private forge fixtures and exact source/tree provenance",
-    "Frozen prompt/model profiles/bounds and actual source/schema/CLI environment admission",
+    "Private forge fixtures and exact tree/commit provenance",
+    "Fresh model profiles and actual source/schema/CLI environment/cap admission",
+    "Versioned controller binding and resource admission",
     "Fresh serial model trials and independent final publication/behavior review"
   ],
-  "production_changed": false
+  "production_changed": false,
+  "baseline_fixture_files": 5,
+  "baseline_project_tests": {
+    "passed": 1,
+    "actual_corrected_image": true
+  },
+  "declared_bounds": {
+    "max_turns": 30,
+    "coding_seconds": 900,
+    "external_stop_seconds": 1020
+  },
+  "prompt_sha256": "07c7eae2d3c6d46d21315f919caecd1420781e7c8426774ffc03ce4dc156c679"
 }

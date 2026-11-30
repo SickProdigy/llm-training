@@ -1,0 +1,102 @@
+{
+  "classification": "Direct original-base conversion mechanics pass; NOT admitted as an isolated base/adapter quality comparator",
+  "mechanical_export_pass": true,
+  "controlled_training_attribution_qualified": false,
+  "agent_quality_measured": false,
+  "reason": "175 GGUF tensors differ, including143 non-LoRA-target tensors. Shared metadata and converter are insufficient when checkpoint tensor dtypes differ.",
+  "original_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "converter_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "phases": [
+    {
+      "phase": "convert",
+      "exit_code": 0,
+      "seconds": 411.8274567127228
+    },
+    {
+      "phase": "quantize",
+      "exit_code": 0,
+      "seconds": 73.59830975532532
+    }
+  ],
+  "GGUF_files": {
+    "model-Q6_K.gguf": {
+      "bytes": 3464052608,
+      "sha256": "dd0ec656bd110be31f518ddbd5e4470b11471d50ca8d477fee9146fa872f7680"
+    },
+    "model-f16.gguf": {
+      "bytes": 8424390528,
+      "sha256": "9b9db0e35db4ca3e595198632dfefcda6d02f5444c0088bceef4ee96bc6eec87"
+    }
+  },
+  "actual_artifact_comparison": {
+    "model-f16.gguf": {
+      "tensor_count": 378,
+      "different_tensor_count": 175,
+      "different_LoRA_target_tensors": 32,
+      "different_non_target_tensors": 143,
+      "same_names_shapes_types": true,
+      "same_template_and_EOS": true,
+      "tensor_types": {
+        "F16": 201,
+        "F32": 177
+      }
+    },
+    "model-Q6_K.gguf": {
+      "tensor_count": 378,
+      "different_tensor_count": 175,
+      "different_LoRA_target_tensors": 32,
+      "different_non_target_tensors": 143,
+      "same_names_shapes_types": true,
+      "same_template_and_EOS": true,
+      "tensor_types": {
+        "F32": 177,
+        "Q6_K": 201
+      }
+    }
+  },
+  "actual_source_header_samples": {
+    "original": {
+      "layer0.A_log": "F32",
+      "layer0.linear_attn.norm.weight": "F32",
+      "layer0.input_layernorm.weight": "BF16",
+      "layer0.linear_attn.conv1d.weight": "BF16"
+    },
+    "trained_merged": {
+      "same_four_tensors": "F16"
+    }
+  },
+  "converter_source_review": "Pinned converter promotes unsupported BF16 inputs toF32 before architecture transforms; nativeF16 inputs retainF16. Qwen transforms include norm+1 and -exp(A_log). Input conversion/re-save differences therefore confound this comparison; exact contribution to all143 tensors remains unproven until a matched-loader control.",
+  "runtime": {
+    "exit_code": 0,
+    "seconds": 11.2575204372406,
+    "CPU_only": true,
+    "context": 1024,
+    "requested_tokens": 1,
+    "GPU_nodes": false,
+    "quality_measured": false
+  },
+  "terminal": {
+    "id": "e30404ed3f063983f09ad85e71899f81aded9af4dd8c486d02fce68dd47081a1",
+    "exit_code": 0,
+    "OOMKilled": false,
+    "started": "2026-11-30T16:35:09.028063806Z",
+    "finished": "2026-11-30T16:46:10.406623661Z"
+  },
+  "preservation": {
+    "passed": true,
+    "production_services_stopped_or_restarted": false,
+    "all_owner_and_Codex_runtime_records_unchanged": true,
+    "all23_models_templates_profiles_credentials_owner_work_stage_preserved": true,
+    "model_disk_free_GiB": 110.43870162963867,
+    "Docker_root_free_GiB": 103.89157104492188,
+    "exact_helper_removed": true
+  },
+  "separate_reserve_guard": {
+    "enabled": true,
+    "stop_threshold_GiB": 101.5,
+    "triggered": false
+  },
+  "next": "Use identical HF loader, requested dtype and base serialization path for the no-adapter control before GGUF conversion; validate non-target tensors directly. Never label the143 non-target differences as training gains.",
+  "production_promotion": false,
+  "training_adapter_benefit": null
+}
