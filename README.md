@@ -1,6 +1,6 @@
 # Hermes tool training
 
-The short comparison found no winner, but the [prompt audit](reports/model-guidance-alias-audit.json) shows its aliases disabled guidance enabled by the owner’s normal Qwen model name. These are configuration-specific failures, not faithful owner-default controls. The corrected base-export pair now has zero non-target tensor differences; agent-quality gains remain unproven. Production defaults remain unchanged.
+The [completed owner-profile4096-budget comparison](reports/api-pagination-comparison.json) finds no replacement: VibeQ4 andMiMo9BQ6 each pass4/28native pagination checks, leave broken search reads, and add no tests or issue/fork/PR. The output cap now reaches both models correctly; neither hits it. All production restoration/preservation/cleanup gates pass. The [current-interface training seed](reports/current-mcp-curated-components.json) is now validated, while useful specialization and controlled base/adapter agent-quality gains remain unproven.
 
 Specialize an instruction checkpoint for local coding and the configured Gitea workflow, then measure actual Hermes behavior. The repository provides reviewed-data validation, task-family splits, pinned training environments, resumable LoRA and GGUF export tooling. No improved agent or replacement production model is established yet.
 

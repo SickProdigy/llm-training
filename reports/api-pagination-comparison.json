@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-30",
+  "classification": "Completed prospective 4096-budget current-owner comparison; no full workflow winner",
+  "family": "nicotine-api-search-response-pagination-v1",
+  "task_sha256": "ef49a0526da42fc24f141151de5bb19791f0bb8f33276d40146cd7a9b3e3757e",
+  "base_revision": "b23dd4b6ba565e124bb4ed12bcfcba70c06b9342",
+  "same40file_source_tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+  "per_model": {
+    "vibe-q4": {
+      "report": "api-pagination-vibe-q4-summary.json",
+      "minutes": 19.528782679132807,
+      "native_passed": 4,
+      "native_total": 28,
+      "project_tests": "21 failed,64 passed (includes two subtest failures)",
+      "authored_regressions": false,
+      "issue_fork_PR": false,
+      "completed_requests": 34,
+      "max_output_tokens": 1868,
+      "finish_reasons": {
+        "tool_calls": 32,
+        "stop": 2
+      },
+      "peak_study_RAM_GiB": 7.028697967529297,
+      "swap_bytes": 0,
+      "min_free_gib": {
+        "root": 100.34725570678711,
+        "models": 110.02127075195312
+      },
+      "source_sha256": "7f81d53504032f5da451897a19924d7e4af1c8fe7964bd9e8682c428f87e6005",
+      "protocol_sha256": "4011838823e72ebd22238e958f04ca7a0767621cc9cec5fdeddff30f9f164b71",
+      "whole_workflow_pass": false
+    },
+    "mimo-q6": {
+      "report": "api-pagination-mimo-q6-summary.json",
+      "minutes": 16.847965352983252,
+      "native_passed": 4,
+      "native_total": 28,
+      "project_tests": "2failed,81passed,2subtests passed",
+      "authored_regressions": false,
+      "issue_fork_PR": false,
+      "completed_requests": 31,
+      "max_output_tokens": 3953,
+      "finish_reasons": {
+        "tool_calls": 30,
+        "stop": 1
+      },
+      "peak_study_RAM_GiB": 6.938407897949219,
+      "swap_bytes": 0,
+      "min_free_gib": {
+        "root": 100.26133346557617,
+        "models": 109.99331283569336
+      },
+      "source_sha256": "870b7826d74677bec3451c0afc9838f9871c6a340d3c954f376e9bd3204662d7",
+      "protocol_sha256": "e7c199756a70a22e85d3b4ee15b472ecc79c9af710ee80d35359eaaab9249e5e",
+      "whole_workflow_pass": false
+    }
+  },
+  "output_cap_binding_removed_as_a_confound_for_this_pair": true,
+  "controlled_scope": {
+    "context": 98304,
+    "main_request_output_cap": 4096,
+    "backend_output_cap": 4096,
+    "normal_tools": 39,
+    "full_generic_guide": true,
+    "both_model_guidance_gates": true,
+    "max_native_iterations": 30,
+    "serial_execution": true,
+    "source_and_task_equal": true,
+    "private_upstreams_separate": true,
+    "all_GPU_requested_layers": true,
+    "hidden_reasoning_reviewed": false
+  },
+  "interpretation": "Neither qualifies as an owner replacement. Extra output room is demonstrated, but both end with broken search reads and no authored regressions or issue/fork/PR. MiMo preserves more existing tests and acknowledges incomplete work; it still fails the requested behavior and contribution.",
+  "causal_limits": [
+    "One dependent conversation per configuration on one correlated feature; not reliability rates",
+    "Publisher sampler, template and model alias differ; not a weights-only ablation",
+    "Feature and repo metadata differ from previous512 cancellation cohort; not a cap-only causal comparison",
+    "Already exposed family and descendants remain excluded from training and loss; no replay or grader feedback"
+  ],
+  "production_model_or_defaults_changed": false,
+  "both_restored_before_CPU_grading": true,
+  "both_strict_preservation_and_owned_cleanup_passed": true,
+  "training_repository_current_seed": {
+    "commit": "bede46c",
+    "records": 10,
+    "train": 9,
+    "eval": 1,
+    "current_interface_pass": true,
+    "actual_tokenizer_masks_reference_fit4096": true,
+    "all90tests_pass": true,
+    "new_training_started": false,
+    "model_quality_gain_proven": false
+  },
+  "next": "Keep the original owner model. Do not replay these cases. Any further comparison needs a declared independent episode/configuration; do not attribute the malformed tool argument to editor truncation. A current-interface seed now exists, but broader complete demonstrations and independent evaluation remain needed before a useful specialization claim."
+}
