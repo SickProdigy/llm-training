@@ -50,3 +50,10 @@ The [provider reference](https://products.wolframalpha.com/api/documentation)
 distinguishes error envelopes from unrecognized inputs and individual pod
 failures. Private source fixtures, references, graders and future actor captures
 for this family must stay outside SFT and loss evaluation.
+
+The Wolfram [native fixture controls](../reports/wolfram-native-fixture-qualification.json)
+now distinguish the original load failure, an import-only control (7/13) and
+a reference (13/13). Six targeted negative variants fail the intended checks.
+The actual cached environment is Nicotine3.3.11/Python3.13.5; no GUI, real
+provider or Soulseek connection was used. Native actor admission, fresh forge
+fixtures and a frozen matched model protocol remain separate prerequisites.

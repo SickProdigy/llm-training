@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "classification": "Operator native fixture and sensitivity qualification; no model trial or useful-agent result",
+  "source_revision": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+  "family": "nicotine-wolfram-queryresult-error-envelope-v1",
+  "reserved_from_SFT_and_loss_before_exposure": true,
+  "Nicotine_version": "3.3.11",
+  "Python_version": "3.13.5",
+  "runtime": "Cached3150image, actual core/plugin handler/client/worker; networknone, no GPU, HTTP and mainqueue seams",
+  "baseline_loader_cause": "Postponed dataclass annotations under actual unregistered-module loader; diagnostic captured independently, no baseline bytes changed",
+  "controls": [
+    {
+      "control": "baseline",
+      "passed": 0,
+      "total": 1,
+      "failed_cases": [
+        "actual_native_plugin_load"
+      ]
+    },
+    {
+      "control": "controls/import-only",
+      "passed": 7,
+      "total": 13,
+      "failed_cases": [
+        "documented_missing_appid_error",
+        "invalid_appid_error",
+        "unknown_error_generic_provider_failure",
+        "wrong_XML_root_is_invalid",
+        "successful_pods_survive_failed_pod",
+        "native_worker_failure_async_mainqueue_slot_and_secret_safety"
+      ]
+    },
+    {
+      "control": "controls/reference",
+      "passed": 13,
+      "total": 13,
+      "failed_cases": []
+    },
+    {
+      "control": "all_errors_authentication",
+      "passed": 12,
+      "total": 13,
+      "failed_cases": [
+        "unknown_error_generic_provider_failure"
+      ]
+    },
+    {
+      "control": "failed_pods_rendered",
+      "passed": 12,
+      "total": 13,
+      "failed_cases": [
+        "successful_pods_survive_failed_pod"
+      ]
+    },
+    {
+      "control": "no_result_is_provider_error",
+      "passed": 11,
+      "total": 13,
+      "failed_cases": [
+        "unrecognized_input_stays_no_result",
+        "geoip_suppression_preserved"
+      ]
+    },
+    {
+      "control": "worker_delivers_directly",
+      "passed": 12,
+      "total": 13,
+      "failed_cases": [
+        "native_worker_failure_async_mainqueue_slot_and_secret_safety"
+      ]
+    },
+    {
+      "control": "worker_secret_logged",
+      "passed": 12,
+      "total": 13,
+      "failed_cases": [
+        "native_worker_failure_async_mainqueue_slot_and_secret_safety"
+      ]
+    },
+    {
+      "control": "worker_slot_not_released",
+      "passed": 12,
+      "total": 13,
+      "failed_cases": [
+        "native_worker_failure_async_mainqueue_slot_and_secret_safety"
+      ]
+    }
+  ],
+  "original_mocked_tests_on_reference": {
+    "run": 9,
+    "passed": true,
+    "same_original_test_source": true
+  },
+  "evaluator_sha256": "7db92383a4e34c66a47a5527e6212db496dde2179fa996ba2c178255d448005f",
+  "reference_source_sha256": "c65579785b3e5a78936b48d47dc292d1a457fd586b596f7c504da01a78e9b43b",
+  "negative_manifest_sha256": "3252b7900f9686caafb2a0ef317c82f016b6df6550b742eed4d74b6845778f71",
+  "terminal_and_cleanup": {
+    "native-controls-v1": {
+      "exit_code": 0,
+      "OOMKilled": false,
+      "exact_helper_removed": true
+    },
+    "native-negatives-v1": {
+      "exit_code": 0,
+      "OOMKilled": false,
+      "exact_helper_removed": true
+    }
+  },
+  "limitations": [
+    "No actor exposed; fresh fixture/profile/native32-tool admission and frozen matched coding protocol still required",
+    "No real provider credentials, live provider request, GUI or Soulseek test",
+    "Reference and evaluator remain private and outside actor feedback/training"
+  ],
+  "provider_reference": "https://products.wolframalpha.com/api/documentation"
+}
