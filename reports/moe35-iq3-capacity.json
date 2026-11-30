@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "classification": "P10098k GPU-first capacity and short actual tool-call/result/history compatibility only; no native Hermes coding or real MCP quality claim",
+  "model": {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "file": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "expected_bytes": 13676723168,
+    "sha256": "66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66",
+    "expected_gpu_layers": 41,
+    "layers_basis": "40blocks plus output; actual loader must confirm",
+    "layouts": [
+      {
+        "context": 98304,
+        "gpu_layers": 99,
+        "ubatch": 64,
+        "template": "retained_GGUF_builtin",
+        "template_file": false,
+        "synthetic_targets": []
+      }
+    ],
+    "sampler": {
+      "temperature": 0.8,
+      "top_p": 1.0,
+      "top_k": 0,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "sampler_basis": "Fixed prospective nonthinking compatibility sampler; not coding quality selection",
+    "probe_output_cap": 256
+  },
+  "backend_image": "sha256:8d309e401606284f86878613fe0a4a3702f7180104866992bca34b9d8edd9a63",
+  "backend_version": "version: 1.1.0-dev (build 12843, commit 918fe468d)\nbuilt with GNU 14.2.0 for Linux x86_64",
+  "loaded_context": 98304,
+  "GPU_layers": {
+    "observed": 41,
+    "total": 41,
+    "automatic_fit": false
+  },
+  "memory": {
+    "GPU_model_buffer_MiB": 12634.81,
+    "CUDA_Host_model_buffer_MiB": 397.85,
+    "GPU_KV_buffer_MiB": 540,
+    "GPU_sample_max_used_MiB": 13788,
+    "GPU_sample_min_free_MiB": 2487,
+    "aggregate_cgroup_sample_max_GiB": 6.575954437255859,
+    "aggregate_process_PSS_sample_max_GiB": 1.4484062194824219,
+    "aggregate_study_swap_sample_max_bytes": 0,
+    "samples": 20,
+    "scope": "Sampled maxima; cgroup includes file cache, PSS includes resident shared mappings. No claim of true instantaneous aggregate peak."
+  },
+  "requests": {
+    "tool": {
+      "body_complete": true,
+      "seconds": 22.89158471900737,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 293,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reason": "tool_calls",
+      "response_sha256": "e0b394c2bf41f43eec38d5cbddd278361cf7ea6935b7bcd5bff30855270ad9ed",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 293,
+        "prompt_ms": 19634.056,
+        "prompt_per_token_ms": 67.0104300341297,
+        "prompt_per_second": 14.92305003102772,
+        "predicted_n": 28,
+        "predicted_ms": 3253.542,
+        "predicted_per_token_ms": 120.50155555555556,
+        "predicted_per_second": 8.298648058024147
+      }
+    },
+    "tool-result": {
+      "body_complete": true,
+      "seconds": 1.119281770021189,
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 356,
+        "total_tokens": 389,
+        "prompt_tokens_details": {
+          "cached_tokens": 320
+        }
+      },
+      "finish_reason": "stop",
+      "response_sha256": "7f21b8f8adfa49be18b2b2c13b279065fb3a882df24ff75cf2d5a51ba0f4813f",
+      "timings": {
+        "cache_n": 320,
+        "prompt_n": 36,
+        "prompt_ms": 254.607,
+        "prompt_per_token_ms": 7.072416666666666,
+        "prompt_per_second": 141.39438428637075,
+        "predicted_n": 33,
+        "predicted_ms": 860.026,
+        "predicted_per_token_ms": 26.8758125,
+        "predicted_per_second": 37.208177427194066
+      }
+    },
+    "tool-followup": {
+      "body_complete": true,
+      "seconds": 0.4936522719799541,
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 415,
+        "total_tokens": 421,
+        "prompt_tokens_details": {
+          "cached_tokens": 388
+        }
+      },
+      "finish_reason": "stop",
+      "response_sha256": "72708c0ead3f843fc8bf184ad143474075f315a5446819683214d3ab58d49ea2",
+      "timings": {
+        "cache_n": 388,
+        "prompt_n": 27,
+        "prompt_ms": 304.817,
+        "prompt_per_token_ms": 11.289518518518518,
+        "prompt_per_second": 88.57773680601804,
+        "predicted_n": 6,
+        "predicted_ms": 178.762,
+        "predicted_per_token_ms": 35.7524,
+        "predicted_per_second": 27.970150255647177
+      }
+    }
+  },
+  "backend_terminal": {
+    "running": false,
+    "exit_code": 0,
+    "oom_killed": false,
+    "memory_limit": 6979321856,
+    "memory_swap_limit": 6979321856
+  },
+  "preservation": {
+    "passed": true,
+    "scope": "Configuration/model/owner/full-Codex preservation and restored DNS HTTP connectivity; owner runtime NetworkSettings hashes intentionally not required identical across planned restart",
+    "original_strict_verifier_failed": true,
+    "strict_verifier_defect": "Compared opaque full NetworkSettings hashes across planned stop/start; these are runtime objects, not static configuration. Original failed verifier and receipts retained.",
+    "owner_differences": {
+      "hermes": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "llama-cpp": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "hermes-codex": []
+    },
+    "limitation": "Before snapshot retained opaque network hashes only; per-field network-runtime changes cannot be attributed from that snapshot. Do not claim byte-identical owner NetworkSettings.",
+    "all23_models_templates_profiles_credentials_owner_work_stage_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "owner_ids_images_config_mounts_restarts_running_unchanged": true,
+    "owner_alias_context_restored": true,
+    "hermes_to_llama_DNS_health_passed": true,
+    "model_disk_free_GiB": 121.68502426147461,
+    "Docker_root_free_GiB": 111.34870910644531,
+    "epoch": 1796052127.4400737
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1796052127.6272366,
+    "removed_exact_supervisor_id": "04e54c1d760f304839b7de98e1d458a376a7ac0ab730a0c7e6c179bc3778f604",
+    "removed_only_task_anonymous_volumes": [
+      "3a42be5f24148691d5b361fe0b15b42598b9675766da08d9d0c88ad76aabb6cd"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "supervisor_terminal_exit_code": 0,
+  "limitations": [
+    "Only293-415token prompts; loaded98k is not measured80kprompt performance or effective recall",
+    "Warm/cold timing differs: first tool call22.89s, cached subsequent requests1.12s/0.49s; tiny outputs do not establish coding speed",
+    "Original full-network hash verifier fails across planned restart; exact failed evidence retained and reconciled under explicit configuration/connectivity scope",
+    "Native32-tool workflow and matched coding/Gitea comparison still pending"
+  ],
+  "raw_source_binding": {
+    "protocol_sha256": "c1960cfdf69c5a564c2cfdbe1ed0a1474e48d7f38c88f53369b83a6de0f51ee8",
+    "backend_log_sha256": "690f1c36f0ab53615c175fc8a01c5be95fbfbdd242e40b2d919400a11137b123",
+    "preservation_sha256": "02094e655f7f6670f8eb9802bd099c18d2a17ca06932cc515b9cf6dba5226eca"
+  }
+}

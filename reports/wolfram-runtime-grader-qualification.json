@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "classification": "Operator-only qualification of exact runtime grader on complete40file coding fixture; no model quality result",
+  "image": "sha256:68d60b68cbf2838a44027c4b025a285040cbae09868e3ab0c143a9e0feb073af",
+  "grade_AST_sha256": "784fc7c4f31d13fdd875570a0daece42e96076f29c7f22a1bb188efacb8fdb91",
+  "grade_source_sha256": "91ceeaade145827f61e21c75c03ec8ee3766340a31e9dba389adff6a226d9bd3",
+  "checker_sha256": "7db92383a4e34c66a47a5527e6212db496dde2179fa996ba2c178255d448005f",
+  "baseline": {
+    "kind": "private-operator-qualification",
+    "family": "wolfram_error_envelopes",
+    "phase": 0,
+    "source_digest": "06d454e90056f73359a168f0d15ecedd3ee8e3d555797450257ed0bb2dcfa68e",
+    "project_exit": 0,
+    "preservation_exit": 0,
+    "independent_exit": 0,
+    "independent_passed": 0,
+    "independent_total": 1,
+    "independent_all_passed": false,
+    "changed_paths": [],
+    "authored_test_paths": [],
+    "regression_discovery_scope": "Changed tests/ content, pytest test_*.py or *_test.py anywhere, and conftest.py; failure still needs source review",
+    "authored_tests_on_baseline_exit": null,
+    "regression_meaning_still_requires_source_and_failure_review": true,
+    "not_fed_to_models": true
+  },
+  "reference": {
+    "kind": "private-operator-qualification",
+    "family": "wolfram_error_envelopes",
+    "phase": 0,
+    "source_digest": "3a074c13a3824c3d6f3316834092f7370849b81c1cc10ed266387413bd24f877",
+    "project_exit": 0,
+    "preservation_exit": 0,
+    "independent_exit": 0,
+    "independent_passed": 13,
+    "independent_total": 13,
+    "independent_all_passed": true,
+    "changed_paths": [
+      "wolfram/__init__.py"
+    ],
+    "authored_test_paths": [],
+    "regression_discovery_scope": "Changed tests/ content, pytest test_*.py or *_test.py anywhere, and conftest.py; failure still needs source review",
+    "authored_tests_on_baseline_exit": null,
+    "regression_meaning_still_requires_source_and_failure_review": true,
+    "not_fed_to_models": true
+  },
+  "native_actor_environment": "Python3.14.9/Nicotine3.3.11 cached study image; original native loader precondition fails0/1, import-only7/13, reference13/13",
+  "scope": "Actual project and immutable preservation tests plus explicit parsed native counts; grader exit0 alone is insufficient. Source/private reference and grader remain outside actor mounts/feedback/training."
+}

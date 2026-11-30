@@ -43,3 +43,20 @@ The completed CPU export leaves about135.84GiB free on the model disk. Recheck r
 A proper candidate still needs measured98k placement/headroom, native tool
 history, and fresh independent coding/Gitea behavior versus the retained
 default. Neither a smaller file nor advertised cache flags is a quality win.
+
+## Resumed measured result
+
+The pinned IQ3_S download is complete and its whole-file SHA matches.
+[Actual capacity receipt](../reports/moe35-iq3-capacity.json):98kcontext,
+41/41GPUlayers,13,788MiB sampled GPU maximum and2,487MiB sampled minimum
+free, with zero measured study swap. All three short call/result/history
+requests pass. These293-415token prompts do not qualify long-input speed or
+recall. The owner runtime has been restored after the capacity stage; its
+full-network hash checker needed a documented restart-scope reconciliation.
+
+The candidate is stored on the fast model filesystem inside llama.cpp at
+`.git/hermes-mimo-local-20261127/Qwen3.6-35B-A3B-UD-IQ3_S.gguf`, outside
+the production models directory. A fresh one-task Wolfram coding/Gitea
+comparison with MiMoQ6 and retained VibeQ4 is registered. Each arm has45minutes,
+independent source/fork context and no private grader feedback; native operator
+controls remain separate from model results. No production default is changed.
