@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Bounded-memory local checkpoint admission and merge receipt hashing",
+  "hash_algorithm_unchanged": "SHA-256; existing file-map digest semantics retained",
+  "regression": "32MiB shard checksum matches incremental reference, peak Python allocation below2MiB, middle-file mutation changes checksum",
+  "unit_tests": 71,
+  "unit_result": "pass",
+  "test_log_sha256": "8cab0e1abe52a85eb6a79e3245d232a07095f2d471c3aaecb167d94ee47b8f59",
+  "physical_GPU_or_pretrained_training_executed": false,
+  "reason": "Pinned Qwen4B first weight shard is5,329,398,688bytes; reading entire shard for validation creates unnecessary host memory pressure."
+}

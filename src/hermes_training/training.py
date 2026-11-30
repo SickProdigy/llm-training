@@ -20,6 +20,12 @@ from .device import check_device
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 
+def file_sha256(path):
+    """Hash weight shards without allocating a shard-sized host buffer."""
+    with Path(path).open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
 def dependency_lock(c, packages=None):
     """Bind a repository-local lock; optional package checks preserve CUDA tags."""
     explicit = "dependency_lock_file" in c or "dependency_lock_sha256" in c
@@ -103,7 +109,7 @@ def config(path):
             raise DataError("Selected training/inference template changed after selection")
     local = Path(c["model_id"])
     if local.is_dir():
-        files = {str(p.relative_to(local)): hashlib.sha256(p.read_bytes()).hexdigest()
+        files = {str(p.relative_to(local)): file_sha256(p)
                  for p in sorted(local.rglob("*")) if p.is_file()}
         if c.get("local_source_sha256") != digest(files):
             raise DataError("Local checkpoint files do not match the pinned source manifest")
@@ -347,7 +353,7 @@ def merge(run_dir, output_dir):
     # Recheck local smoke fixtures by content; real HF bases use their pinned revision.
     local = Path(c["model_id"])
     if local.is_dir():
-        files = {str(p.relative_to(local)): hashlib.sha256(p.read_bytes()).hexdigest()
+        files = {str(p.relative_to(local)): file_sha256(p)
                  for p in sorted(local.rglob("*")) if p.is_file()}
         if c.get("local_source_sha256") != digest(files):
             raise DataError("Original local checkpoint changed after training")
@@ -366,9 +372,9 @@ def merge(run_dir, output_dir):
               "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
               "training_dependency_lock_sha256": contract["dependency_lock_sha256"],
               "merge_packages": {n: importlib.metadata.version(n) for n in ("torch", "transformers", "peft")},
-              "files": {str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
+              "files": {str(p.relative_to(output)): file_sha256(p)
                         for p in sorted(output.rglob("*")) if p.is_file()},
-              "adapter_files": {str(p.relative_to(adapter)): hashlib.sha256(p.read_bytes()).hexdigest()
+              "adapter_files": {str(p.relative_to(adapter)): file_sha256(p)
                                 for p in sorted(adapter.rglob("*")) if p.is_file()},
               "real_Hermes_quality_tested": False}
     (output / "merge-receipt.json").write_text(json.dumps(result, indent=2) + "\n")
