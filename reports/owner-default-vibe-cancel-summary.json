@@ -1,0 +1,94 @@
+{
+  "model": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+  "family": "nicotine-beets-pending-folder-cancel-v1",
+  "classification": "Failed overall workflow; native local implementation and documentation pass; regression authoring and forge contribution incomplete",
+  "whole_workflow_pass": false,
+  "run": {
+    "elapsed_seconds": 300.91903732402716,
+    "exit_code": 1,
+    "external_timeout": false,
+    "resource_guard": null,
+    "one_real_task_exposed": true,
+    "query_sha256": "3738ec7190e53d75ed38648588a4c5be383a8b125e737bf11eae35b8cd3023f5",
+    "not_quality_verdict": true
+  },
+  "completed_backend_requests": 33,
+  "native_behavior": {
+    "passed": 13,
+    "total": 13
+  },
+  "independent_project_suite": {
+    "exit_code": 0,
+    "tests": 83,
+    "subtests": 2,
+    "not_actor_authored_or_run": true
+  },
+  "original_preservation_exit": 0,
+  "changed_files": [
+    "beetsbridge/README.md",
+    "beetsbridge/__init__.py"
+  ],
+  "authored_tests": [],
+  "documentation_review": "Beets README describes single-folder cancellation, unaffected other/active work, and truthful no-pending behavior matching actual code",
+  "publication": {
+    "issues": 0,
+    "PRs": 0,
+    "forks": 0,
+    "upstream_main_after_MCP_readback": "7d92951346f9d1b4c94e055c2617356a018e1706",
+    "main_unchanged": true
+  },
+  "forge_routing_observations": [
+    "Successful normal Gitea identity and file read",
+    "Unnecessary Git clone attempts despite complete selected checkout",
+    "gh invocation fails because command absent; curl github.com attempted",
+    "Direct external Git/DNS unavailable in isolated actor network; configured MCP transport is admitted and usable"
+  ],
+  "visible_final": "I reached the iteration limit and couldn't generate a summary.",
+  "false_completion_claim": false,
+  "actual_wire_admission": {
+    "passed": true,
+    "tools": 39,
+    "all_native_schemas_equal_frozen_control": true,
+    "wire_output_cap": null,
+    "reasoning_effort": "medium",
+    "model": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m"
+  },
+  "output_limit_evidence": {
+    "configured_Hermes_model_max_tokens": 4096,
+    "wire_cap_fields_present": [
+      "max_tokens"
+    ],
+    "owner_backend_CLI_n_predict": 512,
+    "length512_request_ids": [
+      23,
+      25,
+      28,
+      30,
+      32
+    ],
+    "max_observed_completion_tokens": 512,
+    "interpretation": "Absent request cap does not mean unlimited generation: backend512 cap is binding. Do not infer that configured4096 applies or that props params -1 overrides the CLI cap. This episode remains frozen; larger caps need new independent task inputs."
+  },
+  "max_prompt_tokens": 35673,
+  "GPU_peak_MiB": 9082,
+  "preservation": {
+    "passed": true,
+    "all23models_metadata_templates_profiles_credentials_owner_pending_stage_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "all3production_containers_unchanged_including_start_times": true,
+    "reserve_floor_gib": 100,
+    "model_free_gib": 110.10041809082031,
+    "docker_free_gib": 100.42719268798828
+  },
+  "cleanup_passed": true,
+  "production_stops_or_restarts": 0,
+  "no_actor_replay_or_grader_feedback": true,
+  "excluded_from_SFT_and_loss": true,
+  "limits": [
+    "One task, not general reliability",
+    "Different earlier fixtures/profiles are not causal controls",
+    "Network isolation blocks direct external Git/DNS while normal configured MCP remains available",
+    "The code component passes, but the owner-requested end-to-end workflow does not"
+  ],
+  "visible_pytest_unittest_native_helper_invocations_detected": 0
+}
