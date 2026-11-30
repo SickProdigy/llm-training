@@ -1,0 +1,158 @@
+{
+  "classification": "Confirmed test-alias prompt-policy mismatch; not a model-effectiveness result",
+  "epoch": 1796062248.590301,
+  "owner_read_only_gate_audit": {
+    "owner_default_model": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+    "configured_owner_gates": {
+      "tool_use_enforcement": "auto",
+      "execution_guidance": "auto"
+    },
+    "effective_gates_from_installed_exact_function": {
+      "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m": {
+        "tool_use_enforcement": true,
+        "execution_guidance": true
+      },
+      "gpuquant-vibe-q4-session": {
+        "tool_use_enforcement": false,
+        "execution_guidance": false
+      },
+      "gpuquant-mimo-q6-session": {
+        "tool_use_enforcement": false,
+        "execution_guidance": true
+      },
+      "gpuquant-moe35-iq3-session": {
+        "tool_use_enforcement": false,
+        "execution_guidance": false
+      }
+    },
+    "source_sha256": {
+      "/opt/hermes/agent/prompt_builder.py": "3ef07d0ccb6b55ac8d712641772a240397e3010356f7961a0e168251f00a816c",
+      "/opt/hermes/agent/system_prompt.py": "d9b4289c45144ad193fd179cc8c2b9f8053b41edfdc657e1768c061c3593e891",
+      "/opt/hermes/agent/agent_init.py": "0f231e8c9849b3978c1bcbcaa4ee9fd3fb1623b8787486ecb9739f7180167c28"
+    },
+    "gate_source_sha256": "db4692ec66b26c926ee97d6222a9a613cf25407f007a98af1bc3dd210adc57bc",
+    "model_calls": 0,
+    "scope": "Read-only owner config and installed pure model-name gate function; actual completed request block checks recorded separately"
+  },
+  "completed_actual_wire_headers": [
+    {
+      "arm": "vibe-q4-session",
+      "model_alias": "gpuquant-vibe-q4-session",
+      "actual_tool_use_enforcement_header": false,
+      "actual_execution_guidance_header": false,
+      "request_sha256": "11191b09cfedfc53fb31ffe182979953fa01b0d551aa93b43a6f58a93f78c946"
+    },
+    {
+      "arm": "mimo-q6-session",
+      "model_alias": "gpuquant-mimo-q6-session",
+      "actual_tool_use_enforcement_header": false,
+      "actual_execution_guidance_header": true,
+      "request_sha256": "ce3de708091ef66386c84439ab45ac559e23b74bbe4396dab29fac3787f5099f"
+    },
+    {
+      "arm": "moe35-iq3-session",
+      "model_alias": "gpuquant-moe35-iq3-session",
+      "actual_tool_use_enforcement_header": false,
+      "actual_execution_guidance_header": false,
+      "request_sha256": "0e95f782f121edbe41047219297e1a60dcf52cdbba63c78c5fd0de29f55f011f"
+    }
+  ],
+  "actual_CLI_override_qualification": {
+    "passed": true,
+    "actual_native_CLI": true,
+    "controls": [
+      {
+        "control": "opaque-auto",
+        "model": "local-guidance-control",
+        "setting": "auto",
+        "actual_headers": {
+          "tool_use_enforcement": false,
+          "execution_guidance": false
+        },
+        "native_CLI_exit": 0,
+        "scripted_API_requests": 1,
+        "system_UTF8_bytes": 3786,
+        "system_sha256": "b313951b228f976497c8668446d69aae9dc6418606afd0e4c89e4763ac93ba9d",
+        "tool_names": [
+          "terminal",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ]
+      },
+      {
+        "control": "opaque-on",
+        "model": "local-guidance-control",
+        "setting": true,
+        "actual_headers": {
+          "tool_use_enforcement": true,
+          "execution_guidance": true
+        },
+        "native_CLI_exit": 0,
+        "scripted_API_requests": 1,
+        "system_UTF8_bytes": 8600,
+        "system_sha256": "326e330c71155c5f501c61499621fbac0260f3fe69f71cfc0cde84c6080d1f5d",
+        "tool_names": [
+          "terminal",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ]
+      },
+      {
+        "control": "qwen-off",
+        "model": "qwen-guidance-control",
+        "setting": false,
+        "actual_headers": {
+          "tool_use_enforcement": false,
+          "execution_guidance": false
+        },
+        "native_CLI_exit": 0,
+        "scripted_API_requests": 1,
+        "system_UTF8_bytes": 3785,
+        "system_sha256": "144fd2618ee208e8d9fc8832794a6c836641a45bf7ac67c8441b1d5019be644d",
+        "tool_names": [
+          "terminal",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ]
+      }
+    ],
+    "model_inference_calls": 0,
+    "forge_mutations": 0,
+    "production_config_changed": false,
+    "source_sha256": {
+      "/opt/hermes/agent/prompt_builder.py": "3ef07d0ccb6b55ac8d712641772a240397e3010356f7961a0e168251f00a816c",
+      "/opt/hermes/agent/system_prompt.py": "d9b4289c45144ad193fd179cc8c2b9f8053b41edfdc657e1768c061c3593e891",
+      "/opt/hermes/agent/agent_init.py": "916d8e0c8d774e456f9cb2c3f3626893b1189c4e062041384af50a79aad5d813"
+    },
+    "scope": "Prompt-switch software qualification only, not a new task/model-quality result",
+    "helper_exit_code": 0,
+    "helper_OOMKilled": false,
+    "helper_memory_limit_GiB": 2
+  },
+  "matching_owner_evaluator_prompt_and_gate_sources": true,
+  "owner_evaluator_initializer_source_identical": false,
+  "interpretation": "Owner default qwen-containing name with auto enables both blocks. Study Vibe/35B aliases omit qwen and suppress both; MiMo alias enables execution guidance only. Thus completed configurations are not faithful owner-default controls or isolated weight comparisons. No causal claim that forcing guidance will fix code/publication.",
+  "other_verified_owner_conditions": {
+    "max_tokens": 4096,
+    "max_turns": 30,
+    "tool_search_enabled": "off"
+  },
+  "study_conditions": {
+    "max_tokens": 16384,
+    "max_turns": 30,
+    "tool_search_enabled": "off",
+    "focused_and_workspace_forge_plugins": "Optional evaluation profile, not current owner raw-MCP profile"
+  },
+  "future_required": "First qualify a faithful isolated owner-based baseline, or explicitly declare modified configuration. Pin both prompt gates and actual alias, include working normal native-test support and correct project guidance, compare actual emitted prompt/schema/source/caps before exposure. No replay of completed conversations.",
+  "operator_control_history": [
+    "v1 first native CLI exits0 but TemporaryDirectory teardown races a short-lived log writer; not qualified",
+    "v2 all3subcontrols pass, but helper OOMKilled true at768MiB; rejected",
+    "v3 three real CLI controls pass, helper exits0/OOMfalse at2GiB; exact helper removed"
+  ],
+  "production_config_changed": false,
+  "model_inference_calls": 0,
+  "actual_CLI_probe_source_sha256": "be997072fa93779399f8d0ded95f67b95b8800e701bbe5b3ec0459c01924f31a"
+}

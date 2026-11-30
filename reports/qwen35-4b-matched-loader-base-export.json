@@ -1,0 +1,237 @@
+{
+  "classification": "Real same-loader original-base F16/Q6 controlled export and bounded CPU load pass; no agent-quality claim",
+  "passed": true,
+  "controlled_non_target_tensor_comparison_qualified": true,
+  "training_run_sha256": "1a688a07a71d956b41a377d08a626acd3ed9c966c91bbaad75fe760b0b5edcd8",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "converter_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+  "software_source_commit": "6c34843",
+  "source_sha256": {
+    "src/hermes_training/training.py": "9dfffa9409a70077e2cf09e46d7a8e0e43bdb7d86fcbb77a7649dde79e963d0c",
+    "src/hermes_training/cli.py": "f2744816aedd0802cbf17040c1574327773e341e89b57099f3598d53919315bf",
+    "tests/test_base_checkpoint.py": "d36461ec74c3d08b0b5ab80b86ffbddaaf10938f21a5b367b1fcde3e946db9b4"
+  },
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "phases": [
+    {
+      "phase": "base-checkpoint",
+      "exit_code": 0,
+      "seconds": 383.6401698589325
+    },
+    {
+      "phase": "convert",
+      "exit_code": 0,
+      "seconds": 228.55379629135132
+    },
+    {
+      "phase": "quantize",
+      "exit_code": 0,
+      "seconds": 63.31898379325867
+    }
+  ],
+  "GGUF_files": {
+    "model-f16.gguf": {
+      "bytes": 8424390528,
+      "sha256": "a79d2e54a339a707ce2614d76b1acc5028b02a12b034c2833d93ebc2b6f16718"
+    },
+    "model-Q6_K.gguf": {
+      "bytes": 3464052608,
+      "sha256": "cef0ee8746b779298154f79f42eb00785178e6d9209b682c6f4a3eab79a0ae6c"
+    }
+  },
+  "tensor_comparison": {
+    "model-f16.gguf": {
+      "tensor_count": 378,
+      "different_tensor_count": 32,
+      "different_tensors": [
+        "blk.11.attn_k.weight",
+        "blk.11.attn_output.weight",
+        "blk.11.attn_q.weight",
+        "blk.11.attn_v.weight",
+        "blk.15.attn_k.weight",
+        "blk.15.attn_output.weight",
+        "blk.15.attn_q.weight",
+        "blk.15.attn_v.weight",
+        "blk.19.attn_k.weight",
+        "blk.19.attn_output.weight",
+        "blk.19.attn_q.weight",
+        "blk.19.attn_v.weight",
+        "blk.23.attn_k.weight",
+        "blk.23.attn_output.weight",
+        "blk.23.attn_q.weight",
+        "blk.23.attn_v.weight",
+        "blk.27.attn_k.weight",
+        "blk.27.attn_output.weight",
+        "blk.27.attn_q.weight",
+        "blk.27.attn_v.weight",
+        "blk.3.attn_k.weight",
+        "blk.3.attn_output.weight",
+        "blk.3.attn_q.weight",
+        "blk.3.attn_v.weight",
+        "blk.31.attn_k.weight",
+        "blk.31.attn_output.weight",
+        "blk.31.attn_q.weight",
+        "blk.31.attn_v.weight",
+        "blk.7.attn_k.weight",
+        "blk.7.attn_output.weight",
+        "blk.7.attn_q.weight",
+        "blk.7.attn_v.weight"
+      ],
+      "non_target_differences": [],
+      "same_names_shapes_types": true,
+      "same_template_and_EOS": true,
+      "tensor_types": {
+        "F16": 201,
+        "F32": 177
+      }
+    },
+    "model-Q6_K.gguf": {
+      "tensor_count": 378,
+      "different_tensor_count": 32,
+      "different_tensors": [
+        "blk.3.attn_k.weight",
+        "blk.3.attn_output.weight",
+        "blk.3.attn_q.weight",
+        "blk.3.attn_v.weight",
+        "blk.7.attn_k.weight",
+        "blk.7.attn_output.weight",
+        "blk.7.attn_q.weight",
+        "blk.7.attn_v.weight",
+        "blk.11.attn_k.weight",
+        "blk.11.attn_output.weight",
+        "blk.11.attn_q.weight",
+        "blk.11.attn_v.weight",
+        "blk.15.attn_k.weight",
+        "blk.15.attn_output.weight",
+        "blk.15.attn_q.weight",
+        "blk.15.attn_v.weight",
+        "blk.19.attn_k.weight",
+        "blk.19.attn_output.weight",
+        "blk.19.attn_q.weight",
+        "blk.19.attn_v.weight",
+        "blk.23.attn_k.weight",
+        "blk.23.attn_output.weight",
+        "blk.23.attn_q.weight",
+        "blk.23.attn_v.weight",
+        "blk.27.attn_k.weight",
+        "blk.27.attn_output.weight",
+        "blk.27.attn_q.weight",
+        "blk.27.attn_v.weight",
+        "blk.31.attn_k.weight",
+        "blk.31.attn_output.weight",
+        "blk.31.attn_q.weight",
+        "blk.31.attn_v.weight"
+      ],
+      "non_target_differences": [],
+      "same_names_shapes_types": true,
+      "same_template_and_EOS": true,
+      "tensor_types": {
+        "F32": 177,
+        "Q6_K": 201
+      }
+    }
+  },
+  "full_metadata_audit": {
+    "passed": true,
+    "scope": "Actual complete raw GGUF metadata-field comparison with sequential readers; no inference/quality claim",
+    "results": {
+      "model-f16.gguf": {
+        "fields_compared": 40,
+        "same_field_names": true,
+        "metadata_differences": {
+          "general.name": {
+            "base": "Base",
+            "trained": "Merged"
+          }
+        },
+        "only_descriptive_name_differences": true
+      },
+      "model-Q6_K.gguf": {
+        "fields_compared": 40,
+        "same_field_names": true,
+        "metadata_differences": {
+          "general.name": {
+            "base": "Base",
+            "trained": "Merged"
+          }
+        },
+        "only_descriptive_name_differences": true
+      }
+    }
+  },
+  "runtime": {
+    "exit_code": 0,
+    "seconds": 6.518035888671875,
+    "CPU_only": true,
+    "context": 1024,
+    "requested_tokens": 1,
+    "quality_measured": false
+  },
+  "terminal": {
+    "id": "a4153de62d766b07a01e9e3da1268132e525fdaaa60b502f4cd5eadf673a3401",
+    "exit_code": 0,
+    "OOMKilled": false,
+    "started": "2026-11-30T17:43:25.729253335Z",
+    "finished": "2026-11-30T17:57:16.117028178Z"
+  },
+  "preservation": {
+    "passed": true,
+    "production_services_stopped_or_restarted": false,
+    "all_owner_and_Codex_runtime_records_unchanged": true,
+    "all23_models_templates_profiles_credentials_owner_work_stage_preserved": true,
+    "model_disk_free_GiB": 110.20994186401367,
+    "Docker_root_free_GiB": 100.57412719726562,
+    "exact_helper_removed": true
+  },
+  "retired_unqualified_derived_outputs": {
+    "epoch": 1796060519.0308838,
+    "reason": "Unqualified derived direct-base GGUFs differ in143non-target tensors; reproducible source/pins/hashes/audits retained. No protected model or trained export removed.",
+    "targets": [
+      {
+        "file": ".git/hermes-mimo-local-20261127/p100-qwen4b-matched-base-export-20261130/model-Q6_K.gguf",
+        "bytes": 3464052608,
+        "sha256": "dd0ec656bd110be31f518ddbd5e4470b11471d50ca8d477fee9146fa872f7680"
+      },
+      {
+        "file": ".git/hermes-mimo-local-20261127/p100-qwen4b-matched-base-export-20261130/model-f16.gguf",
+        "bytes": 8424390528,
+        "sha256": "9b9db0e35db4ca3e595198632dfefcda6d02f5444c0088bceef4ee96bc6eec87"
+      }
+    ],
+    "free_before_GiB": 110.22882080078125,
+    "removed": [
+      ".git/hermes-mimo-local-20261127/p100-qwen4b-matched-base-export-20261130/model-Q6_K.gguf",
+      ".git/hermes-mimo-local-20261127/p100-qwen4b-matched-base-export-20261130/model-f16.gguf"
+    ],
+    "passed": true,
+    "free_after_GiB": 121.30080032348633,
+    "main_folder_model_count": 23
+  },
+  "temporary_base_HF_shards_retired_after_F16_audit": {
+    "passed": true,
+    "removed": [
+      {
+        "file": "model.safetensors",
+        "sha256": "93346cc555c1aa4bed5e69c48a0a02f99656371da108c98f191ba2788a558784"
+      }
+    ],
+    "original_base_and_trained_export_preserved": true,
+    "reason": "Actual F16 audit passes; keep receipt/metadata and reproducible original source, release temporary base serialization before Q6 allocation"
+  },
+  "prior_direct_conversion_remains_unqualified": "143non-target tensor differences, retained as separate historical diagnostic; only two derived outputs retired after full hash checks",
+  "extra_metadata_operator_attempts": "Initial simultaneous-reader1GiB diagnostic produced no qualified result; exact terminal was not retained by --rm. Corrected sequential2GiB audit passes, terminal0/OOMfalse retained. Core export worker already passed independently.",
+  "agent_quality_measured": false,
+  "limitations": [
+    "Only two training optimizer updates on small seed data",
+    "CPU smoke uses1024context/plain Hello/one requested token",
+    "No native tool-call, P100 large-context or held-out base/adapter quality result yet",
+    "GGUF descriptive general.name differs Base versus Merged; other39metadata fields and all non-target tensor payloads match"
+  ]
+}

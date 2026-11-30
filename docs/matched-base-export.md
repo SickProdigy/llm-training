@@ -1,6 +1,8 @@
 # Match the base before attributing adapter improvements
 
-The November30 direct-base conversion **passes export and CPU loading but fails admission as an isolated training comparison**. The F16 and Q6 artifacts each differ from the trained export in175tensors:32LoRA-target matrices and143other tensors. No quality gain is established. [Actual receipt](../reports/qwen35-4b-direct-base-export-confound.json).
+The corrected same-HF-loader control now passes: both F16 and Q6 have32changed LoRA-target tensors, zero non-target tensor differences, and39of40metadata fields identical; only the descriptive model name differs. CPU loading passes. [Actual controlled export](../reports/qwen35-4b-matched-loader-base-export.json). Agent-quality and large-context GPU comparisons remain pending.
+
+The earlier November30 direct-base conversion **passes export and CPU loading but fails admission as an isolated training comparison**. The F16 and Q6 artifacts each differ from the trained export in175tensors:32LoRA-target matrices and143other tensors. No quality gain is established. [Actual receipt](../reports/qwen35-4b-direct-base-export-confound.json).
 
 The original and trained exports use the same checkpoint revision, converter, selected tokenizer/template/EOS and F16/Q6 recipe. Nevertheless the source checkpoint contains mixed BF16/F32 tensors, whereas the HF-loaded/saved trained merge contains F16 for the inspected corresponding tensors. The pinned converter promotes BF16 inputs toF32 before architecture transforms but retainsF16 inputs. Qwen transforms include adding1to normalization weights and exponentiating A_log. These routes can therefore differ outside trained matrices; attribution of every observed difference still needs a matched-loader control.
 
@@ -10,7 +12,7 @@ Then use converter `abca6920035ed77c1d80eaf23d066e9d3a7c5b23`, `--outtype f16 --
 
 Use offline CPU-only helpers with immutable original mounts, no GPU devices, fixed packages and explicit host-memory/storage bounds. Account for temporary HF weights and both outputs before launch. Maintain100GiB on every filesystem and monitor Docker root separately. Never overwrite previous receipts or restart because observation timed out. Retire only specifically identified reproducible task artifacts when needed for space; preserve the original checkpoints, useful models and trained adapter/export.
 
-The completed direct-conversion helper exits0 without OOM, runs a1024-context/plain one-token CPU smoke, preserves all23production models/profiles/credentials/owner work/staging/fullCodex, and is removed exactly. No inference service stops or restarts. Postflight leaves110.44GiB on the model disk and103.89GiB on Docker root. The matched HF-loader control, GPU large-context qualification and independent native Hermes base/adapter quality comparison remain pending.
+The completed direct-conversion helper exits0 without OOM, runs a1024-context/plain one-token CPU smoke, preserves all23production models/profiles/credentials/owner work/staging/fullCodex, and is removed exactly. No inference service stops or restarts. Postflight leaves110.44GiB on the model disk and103.89GiB on Docker root. The matched HF-loader control now passes as recorded above. GPU large-context qualification and independent native Hermes base/adapter quality comparison remain pending.
 
 ## Reproducible base serialization
 
@@ -18,4 +20,6 @@ The completed direct-conversion helper exits0 without OOM, runs a1024-context/pl
 
 The default free-space requirement comes from the unchanged training contract. An explicit `--minimum-free-gib 110` can declare a separate export-stage floor, never below100GiB; both the original and effective limits are recorded. This does not budget the subsequent F16/Q6 files: reserve their peak footprint separately before launching. The command does not modify training settings or automatically convert/quantize.
 
-Status: all90repository checks and four targeted loader/control checks pass; a fresh real pretrained serialization/export/tensor comparison is still pending. [Software receipt](../reports/base-checkpoint-software-qualification.json). Do not treat this software change as proof that the143non-target differences are resolved, or as a model-quality gain.
+Status: all90repository checks and four targeted loader/control checks pass; the real pretrained serialization/export/tensor comparison now also passes as recorded above. [Software receipt](../reports/base-checkpoint-software-qualification.json). Do not treat this software change as proof that the143non-target differences are resolved, or as a model-quality gain.
+
+The two invalid direct-conversion GGUFs were retired only after full checksum verification, releasing11.07GiB. The reproducible temporary HF base shards were retired only after successful F16 non-target comparison; receipts/metadata, original checkpoint, trained adapter/export and all23retained production models remain. No production service stops or restarts during this CPU-only qualification.
