@@ -203,3 +203,15 @@ Pretrained4B/9B loading, intended-context/batch optimizer and save/resume
 peak GPU/host memory fit remain unqualified. The runner still rejects
 quantization: standalone NF4 math does not enable QLoRA. No production
 driver/config change or agent-quality improvement is claimed.
+
+
+## Full checkpoint loader and next diagnostic gate
+
+The pinned pretrained Qwen4B checkpoint now loads and places entirely on
+the P100 with FP16 base and FP32 adapters. The subsequent full-window
+OOM remains an [inconclusive training-fit diagnostic](../../reports/qwen35-4b-full-window-diagnostic.json):
+its extra `on_train_begin` callback omitted explicit recursive training mode.
+The [CPU audit](../../reports/qualification-probe-mode-audit.json) reproduces
+that hazard and validates the new mode/checkpoint guard. No pretrained
+optimizer step, save/resume or agent-quality improvement has passed. The next
+physical run must record correct modes, not interpret the old OOM as final fit.

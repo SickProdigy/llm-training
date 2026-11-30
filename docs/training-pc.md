@@ -266,3 +266,43 @@ nonzero exit and full successful restoration remain separate evidence. A
 subsequent no-GPU helper verifies the corrected mount, write access and floors:
 about866GiB output/cache and155GiB SSD. Model, context, dtype and adapter
 settings do not change to bypass that guard. Full model fit remains pending.
+
+
+### Full pretrained loader and diagnostic-mode guard (2026-11-30)
+
+[Actual attempt](../reports/qwen35-4b-full-window-diagnostic.json): pinned
+pretrained Qwen4B weights load and place entirely on the P100, with
+4,539,265,536 frozen FP16 parameters and3,145,728FP32 LoRA parameters. No
+CPU offload. A4096-token synthetic memory backward diagnostic then fails
+CUDA allocation in eager attention before any optimizer/save/resume.
+
+That failure does **not** prove the intended checkpointed training cannot fit.
+The extra callback ran in `on_train_begin`, before the normal training step's
+recursive `model.train()`, and did not establish/record child training modes.
+Loaded eval children can remain inside a training PEFT wrapper. Activation
+checkpointing depends on both checkpointing and training mode. Preserve the
+original OOM; qualify the corrected diagnostic separately.
+
+Before an extra training-memory backward, call
+`hermes_training.qualification.prepare_backward_diagnostic(model)` and retain
+its checkpoint-module observations. It recursively sets training mode and
+refuses an uncheckpointed measurement. Its receipt is a mode prerequisite,
+not model-fit evidence.74unit tests pass including mixed wrapper/child mode,
+no-checkpoint and ineffective training-mode regression cases. All original
+services,23models/templates/profiles/owner work/full Codex state were restored
+and verified after the actual attempt. No model-quality result is claimed.
+
+[Actual CPU callback/guard audit](../reports/qualification-probe-mode-audit.json)
+reproduces a training PEFT root with21eval children, including checkpointed
+blocks, at `on_train_begin`; the guard switches all children to training.
+It stops deliberately before any optimizer or GPU work. Reproduce in a
+prepared CPU environment with a fresh output:
+
+```sh
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python \
+  scripts/audit_training_probe_mode.py artifacts/new-probe-mode-audit
+```
+
+This actual fixture uses main CPU Torch2.15, not the candidate CUDA2.14
+stack. Trainer/PEFT mode mechanics and the guard pass here; a fresh physical
+qualification must record the corrected modes under the selected stack.

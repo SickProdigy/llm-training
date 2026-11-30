@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "guard_receipt": {
+    "training": true,
+    "checkpoint_modules": {
+      "base_model.model.transformer": {
+        "training": true,
+        "gradient_checkpointing": true
+      },
+      "base_model.model.transformer.h.0": {
+        "training": true,
+        "gradient_checkpointing": true
+      }
+    },
+    "scope": "Mode prerequisite only; not model fit or numerical qualification"
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0"
+  },
+  "qualification_source_sha256": "98c2f41de28215a491274196389d51a5a2a64ec32557f4af6cba4bf8667e5dee",
+  "scope": "Actual SFTTrainer callback mode audit with tiny random CPU GPT2+LoRA, no optimizer or GPU",
+  "before_explicit_train": {
+    "root_training": true,
+    "eval_module_names": [
+      "base_model.model",
+      "base_model.model.transformer",
+      "base_model.model.transformer.wte",
+      "base_model.model.transformer.wpe",
+      "base_model.model.transformer.drop",
+      "base_model.model.transformer.h",
+      "base_model.model.transformer.h.0",
+      "base_model.model.transformer.h.0.ln_1",
+      "base_model.model.transformer.h.0.attn",
+      "base_model.model.transformer.h.0.attn.c_attn.base_layer",
+      "base_model.model.transformer.h.0.attn.c_proj",
+      "base_model.model.transformer.h.0.attn.attn_dropout",
+      "base_model.model.transformer.h.0.attn.resid_dropout",
+      "base_model.model.transformer.h.0.ln_2",
+      "base_model.model.transformer.h.0.mlp",
+      "base_model.model.transformer.h.0.mlp.c_fc",
+      "base_model.model.transformer.h.0.mlp.c_proj",
+      "base_model.model.transformer.h.0.mlp.act",
+      "base_model.model.transformer.h.0.mlp.dropout",
+      "base_model.model.transformer.ln_f",
+      "base_model.model.lm_head"
+    ],
+    "checkpoint_modules": {
+      "base_model.model.transformer": {
+        "gradient_checkpointing": true,
+        "training": false
+      },
+      "base_model.model.transformer.h.0": {
+        "gradient_checkpointing": true,
+        "training": false
+      }
+    }
+  },
+  "after_explicit_train": {
+    "root_training": true,
+    "eval_module_names": [],
+    "checkpoint_modules": {
+      "base_model.model.transformer": {
+        "gradient_checkpointing": true,
+        "training": true
+      },
+      "base_model.model.transformer.h.0": {
+        "gradient_checkpointing": true,
+        "training": true
+      }
+    }
+  },
+  "conclusion": "on_train_begin does not guarantee every child is training; explicit model.train() required for this synthetic backward diagnostic; prior OOM is not complete intended-training-fit proof",
+  "classification": "CPU-only actual SFTTrainer mode counterexample plus corrected guard integration, not GPU or pretrained training",
+  "unit_tests": {
+    "passed": true,
+    "count": 74
+  },
+  "private_result_sha256": "63f0bb9254b40e6de757fb2f8af0128c91f75d4ede65d726e3f3e81521cfba9a",
+  "tested_audit_script_sha256": "8ec913f5d098c8d710aaf57d946a284d56e7d130f9a77f895838d6d0c7f2420f",
+  "unit_log_sha256": "ceba11555f2efc190d945b3d87efa9932dad2ae34a302aba0c946debcc0fcb4d"
+}

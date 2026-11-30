@@ -1,0 +1,82 @@
+{
+  "classification": "Pretrained loader/GPU-placement pass; CUDA OOM in full-window diagnostic with missing training-mode prerequisite. Intended checkpointed training fit remains unproven.",
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "dependency_lock_file": "experiments/p100-cu126/uv.lock",
+  "dependency_lock_sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989",
+  "dtype": "fp16",
+  "maximum_context": 4096,
+  "adapter_rank": 16,
+  "gradient_accumulation_steps": 4,
+  "placement": {
+    "devices": [
+      "cuda:0"
+    ],
+    "parameter_counts_by_dtype": {
+      "frozen:torch.float16": 4539265536,
+      "trainable:torch.float32": 3145728
+    },
+    "adapter_only_training": true
+  },
+  "diagnostic": {
+    "tokens": 4096,
+    "source_tokens": 3811,
+    "padding": "synthetic EOS; all positions supervised only for conservative memory diagnostic",
+    "loss_path": "TRL patched fused LM head with same nll normalization",
+    "failure_type": "OutOfMemoryError",
+    "failure_message": "CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 15.89 GiB of which 723.50 MiB is free. Process 3516716 has 15.18 GiB memory in use. Of the allocated memory 14.81 GiB is allocated by PyTorch, and 79.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+    "failure_location": "Qwen3.5 eager attention FP32 softmax",
+    "sampled_GPU_used_peak_MiB": 15552,
+    "optimizer_steps_completed": 0,
+    "save_resume_qualified": false,
+    "mode_defect": "on_train_begin memory callback did not explicitly establish recursive training mode or record child checkpoint modes; normal Trainer.training_step calls model.train later. Thus this OOM cannot establish intended checkpointed-training no-fit."
+  },
+  "terminal": {
+    "id": "bcfc97ecf2441712e06c0aad4b19535c90971745bca04694dff76d8b48c07c38",
+    "exit_code": 1,
+    "OOMKilled": false,
+    "started": "2026-11-30T00:37:43.276411943Z",
+    "finished": "2026-11-30T00:46:34.099922796Z"
+  },
+  "preservation": {
+    "passed": true,
+    "models_retained": 23,
+    "all_current_models_and_templates_unchanged": true,
+    "profiles_and_credentials_unchanged": true,
+    "owner_source_pending_work_unchanged": true,
+    "container_ids_images_config_running_restarts_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "stage_volume_unchanged": true,
+    "owner_alias_context_restored": true,
+    "planned_owner_stop_start_changes_started_times_only": true,
+    "model_disk_free_GiB": 155.40673828125,
+    "docker_root_free_GiB": 111.47729110717773,
+    "exact_helper_removed": true
+  },
+  "training_hardware_qualified": false,
+  "intended_unquantized_training_no_fit_proven": false,
+  "agent_quality_tested": false,
+  "new_mode_guard_unit_suite": {
+    "tests": 74,
+    "passed": true
+  },
+  "next_gate": "Validate actual callback-mode behavior on CPU, use prepare_backward_diagnostic and record modes, then fresh physical intended-training qualification. No scored actor conversations replayed.",
+  "private_evidence_sha256": {
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/probe.py": "fa38860e8b3d2b89c77f959cad26f315b32ff490f4dbd8bdd6a6246731b542b3",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/controller.py": "125ee541af1f040c55eb0c834a74dc395d4f0826e3cb128b297349ea79a77747",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/execution/failure.json": "6d104449454d6396433fd9653bed8768535eb6eb75230e1541ceac677cbd1c52",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/execution/placement-0.json": "befcb37682ed8ce5d8c6ec22fa3134cef6cecacbf07ea9f7ec89f3f9a31ce794",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/kernel-terminal.json": "e2436403676f31f522fd2bffd1da0115630f8ce78c039f029f2f95d3ff655e82",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/preservation.json": "4b645352590fd24537cff73ba8ea004226626e8684e04e44fb1f3ae8ec9ab2c7",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/resource-samples.jsonl": "e8fd69de23e52aaf4401b8eb555d0e58de83787529cb8e06e25941ab300a8b95"
+  },
+  "CPU_mode_counterexample": "reports/qualification-probe-mode-audit.json; root training=True with21evalchildren andcheckpointflagsTrue/trainingFalse; explicit guard makesallchildren training"
+}

@@ -80,3 +80,25 @@ def qualification_plan(config_path, data_path, output):
     for name, text in contents.items():
         (destination / name).write_text(text)
     return result
+
+
+def prepare_backward_diagnostic(model):
+    """Establish training/checkpointing mode before an extra memory backward.
+
+    Trainer's on_train_begin precedes training_step's recursive model.train().
+    A loaded base may retain eval children inside a training PEFT wrapper.
+    This helper must only be called for a diagnostic intended to match training.
+    """
+    model.train()
+    checkpoints = {
+        name: {"training": bool(module.training),
+               "gradient_checkpointing": bool(module.gradient_checkpointing)}
+        for name, module in model.named_modules()
+        if hasattr(module, "gradient_checkpointing")
+    }
+    if not model.training or not any(
+        row["training"] and row["gradient_checkpointing"] for row in checkpoints.values()
+    ):
+        raise DataError("Backward memory diagnostic requires active training-mode checkpointing")
+    return {"training": True, "checkpoint_modules": checkpoints,
+            "scope": "Mode prerequisite only; not model fit or numerical qualification"}
