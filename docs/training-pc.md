@@ -241,3 +241,28 @@ Pretrained4B/9B loading, intended-context/batch optimizer and save/resume
 peak GPU/host memory fit remain unqualified. The runner still rejects
 quantization: standalone NF4 math does not enable QLoRA. No production
 driver/config change or agent-quality improvement is claimed.
+
+
+### Pinned Qwen4B pretrained staging and cache admission (2026-11-30)
+
+[Staging receipt](../reports/qwen35-4b-pretrained-staging.json). Both pretrained
+weight shards from revision851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+(9,319,828,096bytes total) pass published LFS SHA-256 and SSD read-back checks.
+The model index also binds to its pinned Git blob. Tokenizer/config/license
+files retain the previously audited reference. This is not training evidence.
+
+The private SSD snapshot is under the llama.cpp checkout's
+`.git/hermes-mimo-local-20261127/p100-qwen4b-training-stage-20261130/snapshot`,
+separate from production `models/`. It retained155.4GiB free. The installed
+training environment and output/cache remain under this training repository's
+ignored `artifacts/` on the larger rotational disk. Source SSD weights mount
+read-only into qualification helpers. The initial complete HDD shard remains
+preserved after an intentional storage migration; no production model moved.
+
+Set `HF_HOME` to a writable qualification cache on the admitted output disk,
+not a small `/tmp` tmpfs. The first actual helper failed the140GiB cache guard
+before loading pretrained weights because of that incorrect mapping. Its
+nonzero exit and full successful restoration remain separate evidence. A
+subsequent no-GPU helper verifies the corrected mount, write access and floors:
+about866GiB output/cache and155GiB SSD. Model, context, dtype and adapter
+settings do not change to bypass that guard. Full model fit remains pending.

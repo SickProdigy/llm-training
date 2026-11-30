@@ -1,0 +1,106 @@
+{
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "snapshot": "/media/prodigy/Coding-Programming/docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/p100-qwen4b-training-stage-20261130/snapshot",
+  "files": [
+    {
+      "file": "LICENSE",
+      "bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    {
+      "file": "chat_template.jinja",
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    {
+      "file": "config.json",
+      "bytes": 3161,
+      "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+    },
+    {
+      "file": "merges.txt",
+      "bytes": 3353259,
+      "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 12807982,
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 16710,
+      "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    },
+    {
+      "file": "vocab.json",
+      "bytes": 6722759,
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    {
+      "file": "model.safetensors-00001-of-00002.safetensors",
+      "bytes": 5329398688,
+      "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+      "published_lfs_sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+      "source": "retained HDD shard"
+    },
+    {
+      "file": "model.safetensors-00002-of-00002.safetensors",
+      "bytes": 3990429408,
+      "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+      "published_lfs_sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+      "source": "pinned public HTTPS"
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "bytes": 76196,
+      "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+      "published_lfs_sha256": null,
+      "source": "pinned public HTTPS"
+    }
+  ],
+  "free_GiB": 155.4072265625,
+  "pretrained_weights_executed": false,
+  "original_first_shard_preserved": true,
+  "storage_migration": "First downloader intentionally stopped after atomic first-shard transfer; slow HDD copy and independent second-shard download ran concurrently; every final shard SHA and SSD read-back verified",
+  "epoch": 1795998441.0403807,
+  "classification": "Pinned pretrained checkpoint staged and verified; not model training/fit evidence",
+  "first_attempt": {
+    "pretrained_weights_loaded": false,
+    "failure": "HF_HOME pointed at256MiB tmpfs and failed140GiB cache reserve before loader",
+    "actual_helper_exit": 1,
+    "OOMKilled": false,
+    "preservation": {
+      "passed": true,
+      "models_retained": 23,
+      "all_current_models_and_templates_unchanged": true,
+      "profiles_and_credentials_unchanged": true,
+      "owner_source_pending_work_unchanged": true,
+      "container_ids_images_config_running_restarts_preserved": true,
+      "full_Codex_runtime_unchanged": true,
+      "stage_volume_unchanged": true,
+      "owner_alias_context_restored": true,
+      "planned_owner_stop_start_changes_started_times_only": true,
+      "model_disk_free_GiB": 155.4063491821289,
+      "docker_root_free_GiB": 111.5131721496582,
+      "exact_helper_removed": true
+    }
+  },
+  "corrected_filesystem_admission": {
+    "passed": true,
+    "cache_output_floor_GiB": 140,
+    "source_files": 10,
+    "GPU_access": false,
+    "output_free_GiB": 865.8519592285156,
+    "SSD_free_GiB": 155.40609741210938
+  },
+  "private_receipt_sha256": {
+    "artifacts/qwen35-4b-pretrained-qualification-20261130/download-receipt.json": "a719f9df5b1872d35e62a009f37dfe3ea691c003a79d4761e6586be188ffe438",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130/ssd-stage-receipt.json": "1f45bb525d293635a424d054e158deaf010f0c643f9a05171c0e7d3105fac1ca",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130/execution/failure.json": "f35b2ff931421374dc9422105876a47f90471594b306e4701cc7d079d7ebff29",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130/kernel-terminal.json": "3255d9f1b349acaca71a95933500fa22524568be1c44d5daa854366e8910764d",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130/preservation.json": "4c53ebc6a03c270eec23c865d813a7e2c8c3f40ab5a8d84d92f53321dab7adcb",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt2/filesystem-admission.json": "3cb0fb113f6f5e04c56a942b86d29b92ba0813403672be1acaebfe8852da6a6f"
+  },
+  "real_model_fit_qualified": false
+}
