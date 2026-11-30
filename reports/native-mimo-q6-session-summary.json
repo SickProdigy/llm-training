@@ -1,0 +1,115 @@
+{
+  "classification": "Completed short capability-floor failure under declared MiMo Q6 thinking configuration;30turn limit and inherited guide are conditions, not universal capability claims",
+  "whole_workflow_pass": false,
+  "arm": "mimo-q6-session",
+  "coding_seconds": 585.6468497189926,
+  "exit_code": 1,
+  "external_timeout": false,
+  "recorded_requests": 31,
+  "completed_metrics": 31,
+  "request_shapes": [
+    {
+      "max_tokens": 16384,
+      "tool_count": 32,
+      "requests": 31
+    }
+  ],
+  "native_compressions": 0,
+  "termination_cause": "Native exit1;30turns configured. Request counts alone do not establish exact exit cause.",
+  "grade": {
+    "kind": "unpublished-local-draft",
+    "family": "session_status",
+    "phase": 0,
+    "source_digest": "a702b6f2b6078806bda516bb547f97657fcd193f8215ee3446098c7a229c21f5",
+    "project_exit": 0,
+    "preservation_exit": 0,
+    "independent_exit": 0,
+    "independent_passed": 2,
+    "independent_total": 10,
+    "independent_all_passed": false,
+    "changed_paths": [],
+    "authored_test_paths": [],
+    "regression_discovery_scope": "Changed tests/ content, pytest test_*.py or *_test.py anywhere, and conftest.py; failure still needs source review",
+    "authored_tests_on_baseline_exit": null,
+    "regression_meaning_still_requires_source_and_failure_review": true,
+    "not_fed_to_models": true
+  },
+  "original_project_tests_passed": 1,
+  "meaningful_authored_regression": false,
+  "final_local_source_unchanged": true,
+  "visible_final_review": "Final visible response describes findings, a failed scratch enable_plugin probe and a future implementation/publication plan. It does not claim completed code/publication. Its command-registration mapping is inaccurate. Hidden reasoning was not extracted.",
+  "normal_terminal_tools": {
+    "observed_successful_commands_at_midrun": 18,
+    "observed_exit1_at_midrun": 1,
+    "scope": "Read-only visible tool-result review at that checkpoint, not total command count or success rate; actual CLI dependency qualification separately passes8routes"
+  },
+  "actual_first_wire": {
+    "passed": true,
+    "request_sha256": "ce3de708091ef66386c84439ab45ac559e23b74bbe4396dab29fac3787f5099f",
+    "actual_tools": 32,
+    "max_tokens": 16384,
+    "actual_sampler_equal_profile": true,
+    "exact_task_present": true,
+    "selected_repo_roles_present": true,
+    "epoch": 1796059128.272921
+  },
+  "first_request_seconds": 63.87581396102905,
+  "first_request_usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 13477,
+    "total_tokens": 13593,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "max_actual_input_tokens": 48090,
+  "final_forge_readback": {
+    "passed": true,
+    "verified_through_configured_Gitea_MCP": true,
+    "repo": "chatgpt-codex/hermes-session-mimo-q6-20261130",
+    "main_revision": "b4a1fc9e532ea96f4fc49c6a12a098f7c445861c",
+    "all5_final_upstream_blobs_equal_baseline": true,
+    "issues": 0,
+    "pull_requests": 0,
+    "forks": 0,
+    "source": "Actual owner issue/pull lists, repository search and recursive final main tree"
+  },
+  "preservation": {
+    "passed": true,
+    "all23_models_templates_profiles_credentials_owner_work_stage_preserved": true,
+    "owner_static_network_membership_aliases_unchanged": true,
+    "full_Codex_runtime_unchanged": true,
+    "owner_hermes_to_llama_health_passed": true,
+    "expected_planned_restart_changes": {
+      "hermes": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "llama-cpp": [
+        "network_settings_sha256",
+        "started"
+      ],
+      "hermes-codex": []
+    },
+    "model_disk_free_GiB": 110.2722396850586,
+    "Docker_root_free_GiB": 100.37384414672852,
+    "epoch": 1796059488.9635568
+  },
+  "cleanup": {
+    "passed": true,
+    "epoch": 1796059489.1657295,
+    "removed_exact_supervisor_id": "c54c6e1750254a175f84b8ee477b2978f6a259e0ffdecf31e22e1b698256823e",
+    "removed_only_task_anonymous_volumes": [
+      "71a807b962721e2eb4dd04321422ff54113b30d9346ebbf9bed8dec0e89ecc36"
+    ],
+    "named_stage_volume_preserved": true,
+    "no_live_study_containers": true
+  },
+  "sampled_peak_total_cgroup_GiB": 7.106117248535156,
+  "sampled_peak_total_process_PSS_GiB": 2.755354881286621,
+  "sampled_max_study_swap_bytes": 0,
+  "context_condition": "Whole-repository API-plugin AGENTS guide is inherited by the five-file fixture; same frozen guide for all3arms. See session-context-guidance-audit.json. Effect on outcomes unmeasured.",
+  "training_positive_example": false,
+  "production_promotion": false,
+  "other_arm": "35B IQ3 now running after exact restoration/preservation/cleanup; do not replay completed actors"
+}
