@@ -51,8 +51,8 @@
     "peak_reserved_bytes": 15908995072,
     "seconds": 55.6830321860034
   },
-  "allocator_warning_count": 0,
-  "allocator_warning_scope": "Full-window backward completed; allocator warning is retained separately from uncaught errors. It does not establish long-run headroom.",
+  "allocator_warning_count": null,
+  "allocator_warning_scope": "At least one retry warning was observed in live docker-logs stderr, while full backward completed. Original container.log captured stdout only; total warnings cannot be counted from it.",
   "optimizer_attempt": {
     "completed_steps": 0,
     "failure_type": "AssertionError",
@@ -102,5 +102,6 @@
     "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/cleanup-runtime.json": "91af097eb29c94e258230cefcfcdeeddc709c16efcd476607a44337fee050260",
     "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/preservation.json": "5203119bf21253908c8fa01ae26f6dc1b757e9713c7730c9c3c4e05a587c92b1",
     "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt3/terminal-event-reconciliation.json": "0dd3417026dbac17e451a0dd2aa2141760a63b0a52fe70dc466d481c05abffe4"
-  }
+  },
+  "container_log_capture_limitation": "Historical stdout-only capture retained unchanged; derived zero-warning count corrected."
 }

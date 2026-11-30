@@ -1,0 +1,27 @@
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "loader": "image_text",
+  "dtype": "fp16",
+  "max_length": 4096,
+  "max_steps": 100,
+  "rank": 16,
+  "seed": 3407,
+  "minimum_free_GiB": 140,
+  "save_steps": 10,
+  "gradient_accumulation_steps": 4,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "exclude_modules": ".*visual.*",
+  "loss_mode": "assistant_mask",
+  "chat_template_file": "templates/qwen35-assistant-loss.jinja",
+  "chat_template_sha256": "dcf9b1e90b26fabb029ff380ff2cda9f9bb5c0de4d8886fa230ba402b5533ac8",
+  "dependency_lock_file": "experiments/p100-cu126/uv.lock",
+  "dependency_lock_sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989",
+  "chunked_loss_backend": "torch",
+  "fp16_initial_scale": 128
+}

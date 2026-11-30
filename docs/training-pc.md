@@ -394,3 +394,34 @@ fresh actual CPU FP32 optimizer/checkpoint/resume regression passes without a
 scaler. This does not qualify the explicit CUDA128policy. A fresh physical
 run must measure the effective optimizer scaler, finite updates and restored
 scaler state, keeping4096context/rank16/accumulation4 unchanged.
+
+
+### Bounded P100 training configuration passes (2026-11-30)
+
+The [fresh scale128run](../reports/p100-qwen35-4b-bounded-training.json)
+completes real pretrained GPU-only Qwen4B FP16 LoRA: full4096forward/backward,
+two updates with all64gradients finite/no AMP skips, checkpoint save, and
+resume from1to2. Adam state counters1/2and scaler128/growth counters1/2
+are verified; resumed scaler counter2and all64final adapter tensors match
+the uninterrupted result exactly. Source IDs/labels survive processing and
+collation. Its7train/1development-loss records remain a tiny reviewed corpus,
+not unseen behavioral evaluation.
+
+The exact helper exits0naturally, is removed, and original owner services,
+all23models/templates/profiles/work, stage volume and full Codex runtime
+are restored and verified. About153.58GiB model-disk and110.81GiB Docker-root
+space remain. Peak Torch allocated/reserved memory is13.21/14.82GiB; sampled
+container memory peaks near10.3GiB during setup. A live allocator retry
+warning occurred without an uncaught OOM. The archived stdout-only log cannot
+establish total stderr warning counts; future captures must retain both
+streams. Auxiliary telemetry failure at process exit was retained and the
+same helper was polled to actual exit0, rather than stopped or replayed.
+
+The [complete reference profile](../experiments/p100-cu126/qwen35-4b-fp16-lora.json)
+pins the upstream revision, experimental lock, FP16/Torch loss/initial128,
+rank16/batch1/accumulation4and4096window. The measured run used its verified
+local snapshot. Generate a new qualification plan and bind actual paths on
+any receiving machine; root cu132/BF16 is a different route. This bounded
+configuration is qualified for execution. Longer pilots, useful adaptation,
+other models/GPUs, real trained GGUF export and native Hermes behavior still
+need their own evidence. No production model is promoted.

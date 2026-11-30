@@ -1,7 +1,7 @@
 # P100 CUDA 12.6 candidate stack
 
-Status: **physical FP16/Qwen/NF4 kernel prerequisites pass;
-pretrained-model training remains unqualified**.
+Status: **bounded pretrained Qwen4B FP16 optimizer/save/resume passes;
+longer pilots and agent-quality improvement remain unqualified**.
 This separate project preserves a reproducible alternative to the main
 CUDA13.2/BF16 stack. Its packages are now installed in a separate ignored
 environment. Physical kernel prerequisites now pass; pretrained-model training has not run.
@@ -241,3 +241,29 @@ prospective policy; [86tests and CPU-default regression](../../reports/fp16-scal
 pass, but its actual CUDA effect remains untested. Retest in a fresh artifact
 subtree, record the effective scaler and checkpoint state, and preserve
 all original failure/observer receipts. No QLoRA or agent-quality claim.
+
+
+## Bounded pretrained configuration passes (2026-11-30)
+
+[Actual P100 qualification](../../reports/p100-qwen35-4b-bounded-training.json):
+correct training/checkpoint modes, GPU-only FP16 base/FP32 LoRA,4096-token
+full-window backward, two finite optimizer updates and checkpoint1resume2
+pass. All64adapter tensors change and the resumed result exactly matches
+the initial uninterrupted result. Optimizer steps and scaler growth counters
+restore correctly. The helper exits0naturally and all owner/Codex/models
+and storage reserves pass restoration/preservation.
+
+The [portable reference config](qwen35-4b-fp16-lora.json) selects this lock,
+FP16, pinned Torch loss and explicit initial scale128. The measured run used
+a hash-pinned local snapshot of the same upstream revision; the reference
+uses its public model ID. Generate a fresh qualification plan on the actual
+receiving PC. Its100-step pilot duration has not been qualified by a two-step
+run; broader reviewed data and independent quality evaluation remain required.
+Main root configs and production settings are unchanged.
+
+Peak Torch allocated/reserved memory is13.21/14.82GiB. An allocator retry
+warning was observed live; the old controller archived stdout only, so an
+aggregate stderr-warning count is unavailable. No uncaught CUDA OOM or
+container OOM kill occurred. The tested bounded recipe works, with modest
+headroom; no other context/model/GPU or long-run guarantee follows. Future
+controllers must preserve stderr as well as stdout.

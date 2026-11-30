@@ -1,0 +1,778 @@
+{
+  "passed": true,
+  "scope": "Actual pretrained Qwen4B FP16 LoRA, 4096token limit, reviewed sampled batches, rank16 accumulation4, optimizer/save/resume",
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "dependency_lock": {
+    "file": "experiments/p100-cu126/uv.lock",
+    "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+  },
+  "measurements": [
+    {
+      "phase": "initial",
+      "seconds": 345.5650458140299,
+      "result": {
+        "completed": true,
+        "metrics": {
+          "eval_loss": 0.18341991305351257,
+          "eval_runtime": 1.6916,
+          "eval_samples_per_second": 0.591,
+          "eval_steps_per_second": 0.591,
+          "eval_entropy": 0.10649996995925903,
+          "eval_mean_token_accuracy": 0.9704142212867737,
+          "eval_num_tokens": 21898.0,
+          "epoch": 1.0
+        },
+        "global_step": 2,
+        "fp16_scaler_policy": {
+          "policy": "explicit-initial-scale",
+          "init_scale": 128.0,
+          "growth_factor": 2.0,
+          "backoff_factor": 0.5,
+          "growth_interval": 2000,
+          "previous_initial_scale": 65536.0,
+          "scope": "Initial policy only; trainer restores checkpoint scaler state on resume"
+        },
+        "final_fp16_scale": 128.0,
+        "synthetic_pipeline_smoke": false,
+        "processed_and_collated_source_correspondence_passed": true,
+        "source_token_lengths": {
+          "train": [
+            1491,
+            3644,
+            3144,
+            3679,
+            3743,
+            3811,
+            2386
+          ],
+          "eval": [
+            1083
+          ]
+        },
+        "real_Hermes_improvement_tested": false,
+        "hardware": {
+          "os": "Linux",
+          "python": "3.12.16",
+          "gpus": [
+            {
+              "name": "Tesla P100-PCIE-16GB",
+              "vram_MiB": 16384,
+              "driver": "535.261.03"
+            }
+          ],
+          "training_hardware_qualified": false,
+          "system_RAM_GiB": 62.48,
+          "note": "Inventory only. Actual CUDA kernels, dtype, loader and a bounded optimizer smoke must pass before qualification."
+        }
+      },
+      "peak_allocated_bytes": 14181186048,
+      "peak_reserved_bytes": 15908995072,
+      "free_total_bytes": [
+        1670905856,
+        17066885120
+      ]
+    },
+    {
+      "phase": "resumed",
+      "seconds": 78.59134234499652,
+      "result": {
+        "completed": true,
+        "metrics": {
+          "eval_loss": 0.18341991305351257,
+          "eval_runtime": 1.7126,
+          "eval_samples_per_second": 0.584,
+          "eval_steps_per_second": 0.584,
+          "eval_entropy": 0.10649996995925903,
+          "eval_mean_token_accuracy": 0.9704142212867737,
+          "eval_num_tokens": 7021.0,
+          "epoch": 1.0
+        },
+        "global_step": 2,
+        "fp16_scaler_policy": {
+          "policy": "explicit-initial-scale",
+          "init_scale": 128.0,
+          "growth_factor": 2.0,
+          "backoff_factor": 0.5,
+          "growth_interval": 2000,
+          "previous_initial_scale": 65536.0,
+          "scope": "Initial policy only; trainer restores checkpoint scaler state on resume"
+        },
+        "final_fp16_scale": 128.0,
+        "synthetic_pipeline_smoke": false,
+        "processed_and_collated_source_correspondence_passed": true,
+        "source_token_lengths": {
+          "train": [
+            1491,
+            3644,
+            3144,
+            3679,
+            3743,
+            3811,
+            2386
+          ],
+          "eval": [
+            1083
+          ]
+        },
+        "real_Hermes_improvement_tested": false,
+        "hardware": {
+          "os": "Linux",
+          "python": "3.12.16",
+          "gpus": [
+            {
+              "name": "Tesla P100-PCIE-16GB",
+              "vram_MiB": 16384,
+              "driver": "535.261.03"
+            }
+          ],
+          "training_hardware_qualified": false,
+          "system_RAM_GiB": 62.48,
+          "note": "Inventory only. Actual CUDA kernels, dtype, loader and a bounded optimizer smoke must pass before qualification."
+        }
+      },
+      "peak_allocated_bytes": 13044745728,
+      "peak_reserved_bytes": 15527313408,
+      "free_total_bytes": [
+        1213726720,
+        17066885120
+      ]
+    }
+  ],
+  "initial_vs_resumed_adapter": {
+    "exact_equal": true,
+    "max_absolute_error": 0.0,
+    "tensors": 64
+  },
+  "changed_adapter_tensors_step1to2": 64,
+  "full_4096_window_backward_measured": true,
+  "full_window_measurements": [
+    {
+      "tokens": 4096,
+      "batch_size": 1,
+      "source_tokens": 3811,
+      "synthetic_padding": true,
+      "all_positions_supervised": true,
+      "loss_path": "TRL patched fused_lm_head and same nll normalization; no full-vocabulary logits",
+      "optimizer_update": false,
+      "loss": 4.034038543701172,
+      "finite_gradients": true,
+      "peak_allocated_bytes": 14181186048,
+      "peak_reserved_bytes": 15908995072,
+      "seconds": 70.02038029697724
+    }
+  ],
+  "training_hardware_qualified": false,
+  "agent_quality_improvement_tested": false,
+  "limits": "Eight-record corpus and conservative synthetic full-window memory probe only; no broader agent quality or long-run stability qualification.",
+  "classification": "Actual pretrained P100 Qwen4B bounded FP16 LoRA optimizer/save/resume qualification; not agent-quality or long-pilot qualification",
+  "bounded_configuration_qualified": true,
+  "configuration_scope": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "base_dtype": "FP16",
+    "adapter_dtype": "FP32",
+    "context": 4096,
+    "rank": 16,
+    "batch": 1,
+    "gradient_accumulation_steps": 4,
+    "loss_backend": "explicit pinned Torch tiles",
+    "fp16_initial_scale": 128,
+    "initial_optimizer_steps": 2,
+    "resume_from": 1,
+    "final_step": 2,
+    "GPU_only_model_parameters": true
+  },
+  "terminal": {
+    "id": "d286f2543797c49ae4563fe60d3baace47316424cc4239f650d6fa7232e975b2",
+    "exit_code": 0,
+    "OOMKilled": false,
+    "started": "2026-11-30T01:39:54.97642268Z",
+    "finished": "2026-11-30T01:56:51.953364124Z"
+  },
+  "preservation": {
+    "passed": true,
+    "models_retained": 23,
+    "all_current_models_and_templates_unchanged": true,
+    "profiles_and_credentials_unchanged": true,
+    "owner_source_pending_work_unchanged": true,
+    "container_ids_images_config_running_restarts_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "stage_volume_unchanged": true,
+    "owner_alias_context_restored": true,
+    "planned_owner_stop_start_changes_started_times_only": true,
+    "model_disk_free_GiB": 153.57779693603516,
+    "docker_root_free_GiB": 110.80976486206055,
+    "exact_helper_removed": true
+  },
+  "optimizer_states": {
+    "1": {
+      "states": 64,
+      "finite": true,
+      "steps": [
+        1
+      ]
+    },
+    "2": {
+      "states": 64,
+      "finite": true,
+      "steps": [
+        2
+      ]
+    }
+  },
+  "scaler_states": {
+    "1": {
+      "scale": 128.0,
+      "growth_factor": 2.0,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 1
+    },
+    "2": {
+      "scale": 128.0,
+      "growth_factor": 2.0,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 2
+    }
+  },
+  "resumed_scaler_state": {
+    "scale": 128.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 2
+  },
+  "modes": {
+    "0": {
+      "training": true,
+      "checkpoint_modules": {
+        "base_model.model.model.visual": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.0": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.1": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.2": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.3": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.4": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.5": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.6": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.7": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.8": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.9": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.10": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.11": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.12": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.13": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.14": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.15": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.16": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.17": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.18": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.19": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.20": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.21": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.22": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.23": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.0": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.1": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.2": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.3": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.4": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.5": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.6": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.7": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.8": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.9": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.10": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.11": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.12": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.13": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.14": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.15": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.16": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.17": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.18": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.19": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.20": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.21": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.22": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.23": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.24": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.25": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.26": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.27": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.28": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.29": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.30": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.31": {
+          "training": true,
+          "gradient_checkpointing": true
+        }
+      },
+      "scope": "Mode prerequisite only; not model fit or numerical qualification",
+      "qualification_source_sha256": "98c2f41de28215a491274196389d51a5a2a64ec32557f4af6cba4bf8667e5dee",
+      "eval_child_count": 0,
+      "explicit_torch_loss_selected": true,
+      "effective_optimizer_scale": 128.0,
+      "trainable_parameter_tensors": 64
+    },
+    "1": {
+      "training": true,
+      "checkpoint_modules": {
+        "base_model.model.model.visual": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.0": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.1": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.2": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.3": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.4": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.5": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.6": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.7": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.8": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.9": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.10": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.11": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.12": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.13": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.14": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.15": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.16": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.17": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.18": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.19": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.20": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.21": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.22": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.visual.blocks.23": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.0": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.1": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.2": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.3": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.4": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.5": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.6": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.7": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.8": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.9": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.10": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.11": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.12": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.13": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.14": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.15": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.16": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.17": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.18": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.19": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.20": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.21": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.22": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.23": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.24": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.25": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.26": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.27": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.28": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.29": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.30": {
+          "training": true,
+          "gradient_checkpointing": true
+        },
+        "base_model.model.model.language_model.layers.31": {
+          "training": true,
+          "gradient_checkpointing": true
+        }
+      },
+      "scope": "Mode prerequisite only; not model fit or numerical qualification",
+      "qualification_source_sha256": "98c2f41de28215a491274196389d51a5a2a64ec32557f4af6cba4bf8667e5dee",
+      "eval_child_count": 0,
+      "explicit_torch_loss_selected": true,
+      "effective_optimizer_scale": 128.0,
+      "trainable_parameter_tensors": 64
+    }
+  },
+  "resource_observations": {
+    "samples": 146,
+    "GPU_sampled_max_used_MiB": 15118,
+    "GPU_sampled_min_free_MiB": 1157,
+    "host_memory_limit_bytes": 23622320128,
+    "extra_swap_bytes": 0,
+    "scope": "Sampled peaks are not exact allocator peaks; per-phase Torch allocation/reservation peaks recorded separately.",
+    "host_sampled_max_GiB_approx": 10.31
+  },
+  "logging_limit": {
+    "archived_container_log_stream": "stdout only; original capture preserved",
+    "allocator_retry_warning_observed_in_live_stderr": true,
+    "allocator_warning_total_count": null,
+    "uncaught_CUDA_OOM": false,
+    "next_capture_fix": "Archive stdout and stderr separately or merge with timestamps; never infer zero warnings from the old stdout-only log."
+  },
+  "observer_behavior": "One auxiliary telemetry failure at actual helper exit was recorded; same container was repolled to natural exit0 before cleanup, not replayed.",
+  "reviewed_data": {
+    "components": 8,
+    "train": 7,
+    "development_loss_eval": 1,
+    "train_families": 4,
+    "unseen_behavior_evaluated": false,
+    "full_window_synthetic_diagnostic_not_training_data": true
+  },
+  "interpretation": "The tested bounded configuration works on this P100. Broader data, long-run stability, other models/GPUs, useful specialization and real pretrained GGUF export/behavior remain unqualified. Probe global training_hardware_qualified=false remains a conservative broad flag; bounded_configuration_qualified=true is the audited scoped result.",
+  "private_evidence_sha256": {
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/probe.py": "72a6766f20ee33112d6c1da8a880da7a6ca57ffabc6832b6ae1faa73715a36a5",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/controller.py": "a126fff4f9797e576d54eedaa728baa2569caeb1cd965cc03feb50fd92fbdd0d",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/bounded/bounded-config.json": "9963f4b9df641fb7776800a337ff62babcef22115a9591227a2f6c30bad10928",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/bounded/run/run-contract.json": "1a688a07a71d956b41a377d08a626acd3ed9c966c91bbaad75fe760b0b5edcd8",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/execution/qualification-result.json": "0a0aa236557366bf1beae905e715219be462c4e5554b7736ae1a7366a178ce7c",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/execution/full-window-memory.json": "3b82fa23d8e87f369ea7109b200b70058d37a718d03a720d5bf68a425e260fda",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/kernel-terminal.json": "d33f6977f74c9eb4608209d26cf2964a06165cb474fed483dcfb5c23da7dab22",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/preservation.json": "127e60e33e1d4f82de280c6d1ac70df9fbd42f9b22fde74ad69c3d216fdfea76",
+    "artifacts/qwen35-4b-pretrained-qualification-20261130-attempt4/resource-samples.jsonl": "e98e242f89e811848daf54d18dcb9cdccca2ecd7eaec5fd8630a973fa78ad971"
+  }
+}
