@@ -67,7 +67,9 @@
       "--spec-draft-cpu-moe, -cmoed, --cpu-moe-draft",
       "--spec-draft-n-cpu-moe, --spec-draft-ncmoe, -ncmoed, --n-cpu-moe-draft N"
     ],
-    "expert_cache_flag_present": true
+    "expert_cache_flag_present": true,
+    "checked_container_id": "b58c24edb365db7711d2002c5d63e39093fc76cc1a8de7f6d04f7cf5f610ddcd",
+    "checked_image": "sha256:0f13b6ee8083fd4e0917c54e8cef4b45e1c2404419f72471f8e20687b0b8fd31"
   },
   "rationale": "Different quant/layout from retired22.36GBQ4:13.68GBIQ3S may permitGPUfirst98k withoutCPUexpertstall. Priorcodingfailures stillmatter; lowerprecision mayworsencorrectness. No prior scored conversations replay.",
   "derived_KV_estimate": {

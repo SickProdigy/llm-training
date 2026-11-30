@@ -425,3 +425,17 @@ any receiving machine; root cu132/BF16 is a different route. This bounded
 configuration is qualified for execution. Longer pilots, useful adaptation,
 other models/GPUs, real trained GGUF export and native Hermes behavior still
 need their own evidence. No production model is promoted.
+
+
+### Real pretrained adapter export (2026-11-30)
+
+The actual two-update P100 qualification adapter now passes CPU safe merge,
+pinned b12723 text-only F16 conversion and Q6_K quantization. Both exports
+retain all378tensor names, EOS248046 and the selected template bytes. The
+3,464,052,608-byte Q6 file loads with tensor checking and produces one token
+at1024context in a CPU-only helper. See the [sanitized receipt](../reports/qwen35-4b-real-export.json).
+Owner inference and Codex runtime records stayed unchanged throughout export
+and runtime checks; helpers exited0and were removed. Both storage reserves
+remain above100GiB. Native tool behavior, GPU large-context fit and matched
+base/adapter/GGUF quality comparisons remain pending. This supersedes older
+statements that real trained export is pending, without qualifying a useful agent.

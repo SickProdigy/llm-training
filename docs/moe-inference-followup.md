@@ -14,7 +14,7 @@ The current23-model retained inventory includes14B-A3B FableVibes/VibeForged var
 4. Review expert caching in the actual pinned llama.cpp build. [Current upstream server documentation](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) exposes `--n-cpu-moe`, `--cpu-moe`, `--moe-cache-mib` and `--moe-cache-cpu-share`. Upstream availability does not establish support/performance in the installed image or on Pascal. Qualify any build separately and preserve production.
 5. Compare real Gitea issue/fork/code/test/commit/PR completion and truthful documentation against the retained default, with independent tasks and identical authorized scope. Throughput alone cannot select a winner. Keep source/license/template revisions, actual native tool calls, published readback, terminal state and preservation receipts.
 
-This route changes inference placement/quantization, not training. It may supply a better base before a longer specialization pilot, but improvement is unproven. Preserve23useful models, credentials, owner pending work, full Codex runtime, the existing staged volume and100GiB reserves. Current full-model training fit remains unqualified until the corrected mode-guard plus explicit Torch-loss run completes.
+This route changes inference placement/quantization, not training. It may supply a better base before a longer specialization pilot, but improvement is unproven. Preserve23useful models, credentials, owner pending work, full Codex runtime, the existing staged volume and100GiB reserves. The bounded Qwen4B FP16 training recipe has now passed two updates and exact resume; broader training and agent quality remain unqualified.
 
 
 ## Current metadata and installed capability check (2026-11-30)
@@ -39,7 +39,7 @@ remain untested. The candidate priority is a GPU-first IQ3_S attempt if actual
 headroom permits, considering IQ3_XXS only if needed. CPU-expert/cache IQ4
 variants are separate experiments with a bounded host-memory target.
 
-Wait for current CPU export's actual storage footprint before a full download.
+The completed CPU export leaves about135.84GiB free on the model disk. Recheck reserves and budget additional matched-baseline artifacts before a full download.
 A proper candidate still needs measured98k placement/headroom, native tool
 history, and fresh independent coding/Gitea behavior versus the retained
 default. Neither a smaller file nor advertised cache flags is a quality win.
