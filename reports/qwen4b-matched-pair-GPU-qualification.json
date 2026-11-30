@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-30",
+  "classification": "Matched4B Q6 exports pass measured P100 GPU/context loading and synthetic tool history; strict marker-format checks fail identically",
+  "complete": true,
+  "GPU_context_fit_pass": true,
+  "registered_strict_overall_pass": false,
+  "per_model": {
+    "base": {
+      "model": {
+        "path": "p100-qwen4b-matched-loader-base-export-20261130/model-Q6_K.gguf",
+        "sha256": "cef0ee8746b779298154f79f42eb00785178e6d9209b682c6f4a3eab79a0ae6c"
+      },
+      "bytes": 3464052608,
+      "load_all33GPU_98304_context": true,
+      "tool_history": {
+        "structured_lookup": true,
+        "result_completion": true,
+        "dependent_history": true
+      },
+      "registered_strict_overall_pass": false,
+      "context_controls": [
+        {
+          "target": 16000,
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 15984,
+            "total_tokens": 15998,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "visible_answer": "FINAL_MARKER=q4b-capacity-16000",
+          "strict_exact_value_pass": false,
+          "correct_value_with_assignment_prefix": true,
+          "seconds": 37.50097608566284
+        },
+        {
+          "target": 80000,
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 79929,
+            "total_tokens": 79943,
+            "prompt_tokens_details": {
+              "cached_tokens": 15916
+            }
+          },
+          "finish_reason": "stop",
+          "visible_answer": "FINAL_MARKER=q4b-capacity-80000",
+          "strict_exact_value_pass": false,
+          "correct_value_with_assignment_prefix": true,
+          "seconds": 234.66700506210327
+        }
+      ],
+      "peak_GPU_used_MiB": 6804,
+      "peak_backend_plus_controller_RAM_GiB": 4.384815216064453,
+      "max_swap_bytes": 0,
+      "min_free_GiB": {
+        "root": 100.23798751831055,
+        "models": 109.9894905090332
+      },
+      "backend_OOM": false
+    },
+    "adapter2": {
+      "model": {
+        "path": "p100-qwen4b-real-export-20261130/model-Q6_K.gguf",
+        "sha256": "dfaab966215da76a252b8de65478f5a0959ae599a6c735459ac9d8c5d81df302"
+      },
+      "bytes": 3464052608,
+      "load_all33GPU_98304_context": true,
+      "tool_history": {
+        "structured_lookup": true,
+        "result_completion": true,
+        "dependent_history": true
+      },
+      "registered_strict_overall_pass": false,
+      "context_controls": [
+        {
+          "target": 16000,
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 15984,
+            "total_tokens": 15998,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "visible_answer": "FINAL_MARKER=q4b-capacity-16000",
+          "strict_exact_value_pass": false,
+          "correct_value_with_assignment_prefix": true,
+          "seconds": 37.5002498626709
+        },
+        {
+          "target": 80000,
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 79929,
+            "total_tokens": 79943,
+            "prompt_tokens_details": {
+              "cached_tokens": 15916
+            }
+          },
+          "finish_reason": "stop",
+          "visible_answer": "FINAL_MARKER=q4b-capacity-80000",
+          "strict_exact_value_pass": false,
+          "correct_value_with_assignment_prefix": true,
+          "seconds": 238.57461071014404
+        }
+      ],
+      "peak_GPU_used_MiB": 6804,
+      "peak_backend_plus_controller_RAM_GiB": 4.40093994140625,
+      "max_swap_bytes": 0,
+      "min_free_GiB": {
+        "root": 100.22667694091797,
+        "models": 109.98861312866211
+      },
+      "backend_OOM": false
+    }
+  },
+  "configuration": {
+    "backend_image": "sha256:8d309e401606284f86878613fe0a4a3702f7180104866992bca34b9d8edd9a63",
+    "context": 98304,
+    "layers_GPU": [
+      33,
+      33
+    ],
+    "KV_cache": [
+      "f16",
+      "f16"
+    ],
+    "temperature": 0,
+    "seed": 3407,
+    "thinking_enabled": false,
+    "request_and_backend_output_cap": 512,
+    "one_synthetic_lookup_tool": true,
+    "direct_llama_HTTP_not_native_Hermes": true
+  },
+  "controlled_pair": "Previously audited same-loader base and two-update adapter;32target tensors differ, all non-target tensors and39of40metadata fields equal. Only descriptive general.name differs. Original checkpoint and training artifacts retained.",
+  "interpretation": "Both can load large context GPU-first and complete a short synthetic tool/result/follow-up sequence. Both return the marker value with FINAL_MARKER= prefix at15984/79929actual input tokens, failing the frozen exact-value check. Do not recast these strict failures as passes or as evidence of lost context. No useful specialization improvement is demonstrated.",
+  "probe_wording_limit": "The registered request says reply with ONLY FINAL_MARKER rather than explicitly only its value. That wording may invite the assignment prefix. Raw prompts/answers/checks remain unchanged; no replay or prompt retuning after observed outputs.",
+  "context_cache_limit": "80krequests reuse15916cached prefix tokens from the16kprobe. This is not a cold-prefill benchmark or a speed comparison.",
+  "model_or_training_positive_quality_claim": false,
+  "actual_MCP_forge_actions": 0,
+  "native_Hermes_episode": false,
+  "new_training_started": false,
+  "existing_adapter_training_steps": 2,
+  "current_MCP_ten_record_corpus_used_to_train_this_adapter": false,
+  "hidden_reasoning_read": false,
+  "owner_restoration": {
+    "restored": true,
+    "owner_alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+    "context": 98304
+  },
+  "preservation": {
+    "passed": true,
+    "owner_Codex_models_profiles_credentials_pending_work_stage_preserved": true,
+    "exact_helpers_removed": true
+  },
+  "first_unexposed_admission": {
+    "context_load": 98304,
+    "observed_GPU_MiB": 6730,
+    "no_inference_requests": true,
+    "stop_reason": "Log verbosity3 omitted placement INFO, so exact GPU layer admission failed. First postflight captured Docker health starting; settled health/preservation pass separately.",
+    "changes_before_v2": [
+      "verbosity3to5",
+      "wait for original Docker health healthy before final snapshot"
+    ],
+    "original_controller_protocol_and_raw_stop_preserved": true,
+    "settled_preservation": {
+      "passed": true,
+      "all23models_owner_Codex_credentials_profiles_pending_work_stage_preserved": true,
+      "exact_helpers_removed": true,
+      "initial_after_snapshot_health": "starting",
+      "settled_after_snapshot_health": "healthy",
+      "original_snapshot_preserved": true,
+      "no_model_probes_issued": true
+    }
+  },
+  "protocol_sha256": "9ee6ed1f7686d24dba8aa2d5925cab3037c6104f9804247d5f5fbc2b544bcd58",
+  "controller_sha256": "c1e5f73e24e5216fb7717aca3f6767b0592c6d98129b01d0f34b5dd88e687705",
+  "snapshot_sha256": "3afbde6f1b14c3b303334cc57bd7c4256dcc18d33397efd73ea12e38ae832b01",
+  "software_regressions": {
+    "tests": 90,
+    "passed": true,
+    "seconds": 34.927
+  },
+  "next": "A declared independent native Hermes task is still needed before any base/adapter agent-quality comparison. Prioritize a capable baseline and broader complete demonstrations; do not infer benefit from two updates or synthetic compatibility alone."
+}

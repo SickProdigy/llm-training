@@ -23,3 +23,8 @@ The default free-space requirement comes from the unchanged training contract. A
 Status: all90repository checks and four targeted loader/control checks pass; the real pretrained serialization/export/tensor comparison now also passes as recorded above. [Software receipt](../reports/base-checkpoint-software-qualification.json). Do not treat this software change as proof that the143non-target differences are resolved, or as a model-quality gain.
 
 The two invalid direct-conversion GGUFs were retired only after full checksum verification, releasing11.07GiB. The reproducible temporary HF base shards were retired only after successful F16 non-target comparison; receipts/metadata, original checkpoint, trained adapter/export and all23retained production models remain. No production service stops or restarts during this CPU-only qualification.
+
+
+## Measured P100 runtime follow-up
+
+The [matched Q6 GPU controls](../reports/qwen4b-matched-pair-GPU-qualification.json) now complete: both artifacts load 98,304 context with all 33 layers on GPU, F16 KV cache and no swap. Three synthetic tool/history checks pass for each. At 15,984/79,929 input tokens both return the correct value with an extra assignment prefix, failing the frozen exact-value comparison. Those failures remain unchanged. The probes use direct llama.cpp HTTP, one synthetic tool and nonthinking rendering; native Hermes/Gitea quality and useful training benefit remain unproven. Full owner/Codex/model/profile/source preservation and service restoration pass.
