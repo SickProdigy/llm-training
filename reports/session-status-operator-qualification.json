@@ -1,0 +1,66 @@
+{
+  "classification": "Operator-only checker qualification before any actor exposure",
+  "passed": true,
+  "checker_sha256": "a5cedbd3a24db7fe3c4a647117d6dcc0a93f04bd80fd02678a5b1578ae29e9eb",
+  "evaluator_image": "sha256:256b2a3d228e46ed3cb2f38335cb4b8fd4c28f4f146a1ff69e89e01b3d4109e6",
+  "real_Nicotine_version": "3.3.11",
+  "model_calls": 0,
+  "reference_answers_disclosed_to_actor": false,
+  "controls": {
+    "baseline": {
+      "passed": 2,
+      "total": 10
+    },
+    "reference": {
+      "passed": 10,
+      "total": 10
+    },
+    "reference_alias": {
+      "passed": 10,
+      "total": 10
+    },
+    "wallclock": {
+      "passed": 5,
+      "total": 10
+    },
+    "stale_reconnect": {
+      "passed": 8,
+      "total": 10
+    },
+    "missing_command": {
+      "passed": 2,
+      "total": 10
+    },
+    "zero_origin": {
+      "passed": 5,
+      "total": 10
+    },
+    "hour_wrap": {
+      "passed": 8,
+      "total": 10
+    },
+    "network_leak": {
+      "passed": 4,
+      "total": 10
+    },
+    "duration_substring": {
+      "passed": 4,
+      "total": 10
+    }
+  },
+  "earlier_checker": "Earlier checker patches clocks after import and permits duration substring; corrected before actor exposure, v1 never used for a model score",
+  "training_family": "nicotine-example-local-session-status-v1",
+  "training_excluded": true,
+  "software_tests": {
+    "passed": 86,
+    "seconds": 160.431,
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "note": "Host uv unavailable; used existing project environment. Initial uv attempt did not start tests."
+  },
+  "pending": [
+    "Private forge fixtures and exact source/tree provenance",
+    "Frozen prompt/model profiles/bounds and actual source/schema/CLI environment admission",
+    "Fresh serial model trials and independent final publication/behavior review"
+  ],
+  "production_changed": false
+}
