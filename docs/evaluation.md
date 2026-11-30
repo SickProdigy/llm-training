@@ -57,3 +57,19 @@ a reference (13/13). Six targeted negative variants fail the intended checks.
 The actual cached environment is Nicotine3.3.11/Python3.13.5; no GUI, real
 provider or Soulseek connection was used. Native actor admission, fresh forge
 fixtures and a frozen matched model protocol remain separate prerequisites.
+
+The [Python-routing diagnostic](../reports/python-tool-routing-confound.json)
+finds a real admission gap: code-execution subprocess aliases can use bundled
+Python without processing the evaluator venv dependency source routes. The
+[separate correction](../reports/python-tool-routing-correction.json) reproduces
+two failures through the actual CLI on the old image and passes all8routes on
+a same-build candidate. No packages, CUDA stack or production image change.
+Direct registry controls passed on both images and were insufficient to
+reproduce the CLI-managed tool environment; preserve that narrower result.
+For future task admission, verify dependency imports and real construction
+through the actual CLI's native terminal and code-execution routes, including
+subprocess python/python3 and the explicit interpreter. The exposed35B task
+remains frozen diagnostic evidence; queued comparator arms are held before
+exposure. Use a new independent task after correction, with actual source,
+roles/schema/caps and grader admission. Do not infer model inability from a
+missing-dependency route or replay an exposed case for a better score.

@@ -1,6 +1,6 @@
 # Hermes tool training
 
-The resumed model search now has a [35B IQ3 capacity pass](reports/moe35-iq3-capacity.json):98kcontext,41/41GPUlayers,13,788MiB sampled peak and three actual short tool/history requests. This is capacity/compatibility evidence only. A fresh one-task coding/Gitea comparison against MiMo9B Q6 and retained VibeQ4 is now registered and starting; no improved agent or default promotion is established.
+The resumed model search now has a [35B IQ3 capacity pass](reports/moe35-iq3-capacity.json):98kcontext,41/41GPUlayers,13,788MiB sampled peak and three actual short tool/history requests. This is capacity/compatibility evidence only. The exposed35B coding trial is running with frozen inputs; queued MiMo9B Q6/VibeQ4 arms are held after a confirmed evaluator Python-routing defect. A separate corrected image passes actual CLI controls; new independent comparison remains pending. No improved agent or default promotion is established.
 
 Specialize an instruction checkpoint for local coding and the configured Gitea workflow, then measure actual Hermes behavior. The repository provides reviewed-data validation, task-family splits, pinned training environments, resumable LoRA and GGUF export tooling. No improved agent or replacement production model is established yet.
 
