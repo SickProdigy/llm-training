@@ -215,3 +215,16 @@ The [CPU audit](../../reports/qualification-probe-mode-audit.json) reproduces
 that hazard and validates the new mode/checkpoint guard. No pretrained
 optimizer step, save/resume or agent-quality improvement has passed. The next
 physical run must record correct modes, not interpret the old OOM as final fit.
+
+
+## Qualified Torch loss prerequisite
+
+[Physical FP16/FP32 Torch tiled-loss/input-gradient checks](../../reports/p100-cu126-loss-kernels.json)
+now pass against a dense reference on the P100. The default Triton attempt
+failed at a generated shared-object mapping on `noexec` `/tmp`; actual
+Pascal Triton kernel support remains unproven. A new explicit
+`chunked_loss_backend: "torch"` config policy selects the exact qualified
+TRL1.19.0 source without changing vendor files. Policy, vendor identity and
+selector source enter the run contract; resume/merge/export retain identity.
+[79tests and actual CPU optimizer/resume/merge](../../reports/chunked-loss-backend-software.json)
+pass. Full pretrained GPU training fit and useful specialization remain pending.

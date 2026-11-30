@@ -16,6 +16,7 @@ from pathlib import Path
 
 from .data import DataError, canonical, digest, verify_prepared
 from .device import check_device
+from .loss_backend import configure_chunked_loss_backend
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
@@ -102,6 +103,8 @@ def config(path):
         raise DataError("Lengths, steps, rank and reserve must be positive integers")
     if c.get("quantization") is not None:
         raise DataError("This first pipeline uses unquantized LoRA; QLoRA needs separate qualification")
+    if c.get("chunked_loss_backend", "auto") not in ("auto", "torch"):
+        raise DataError("chunked_loss_backend must be auto or torch")
     dependency_lock(c)
     if c.get("chat_template_file"):
         template = (Path(__file__).resolve().parents[2] / c["chat_template_file"]).read_bytes()
@@ -219,10 +222,13 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     if c["dtype"] == "bf16" and (cpu or not torch.cuda.is_bf16_supported(including_emulation=False)):
         raise DataError("The selected training device does not support BF16")
     dtype = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[c["dtype"]]
+    loss_backend = configure_chunked_loss_backend(c.get("chunked_loss_backend", "auto"))
     contract = {"config": c, "dataset_manifest_sha256": digest(manifest), "packages": packages,
+                "chunked_loss_backend": loss_backend,
                 "dependency_lock_file": selected_lock["file"],
                 "dependency_lock_sha256": selected_lock["sha256"],
                 "trainer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "loss_selector_source_sha256": hashlib.sha256(Path(__file__).with_name("loss_backend.py").read_bytes()).hexdigest(),
                 "device_prerequisite_source_sha256": hashlib.sha256(Path(__file__).with_name("device.py").read_bytes()).hexdigest(),
                 "training_scope": "assistant completions only; tool results and prompts masked"}
     if resume:
@@ -327,6 +333,7 @@ def export_plan(run_dir, llama_root, output_dir, quant="Q6_K"):
         conversion.append("--no-mtp")
     # Return argv arrays only; do not invoke a shell or silently build/update llama.cpp.
     return {"base_model": contract["config"]["model_id"], "base_revision": contract["config"]["revision"],
+            "training_chunked_loss_backend": contract.get("chunked_loss_backend", {"policy": "historical-unrecorded"}),
             "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
             "training_dependency_lock_sha256": contract["dependency_lock_sha256"],
             "llama_cpp_revision": revision, "quant": quant,
@@ -369,7 +376,8 @@ def merge(run_dir, output_dir):
     model.save_pretrained(output, safe_serialization=True)
     AutoTokenizer.from_pretrained(adapter, trust_remote_code=False).save_pretrained(output)
     result = {"merged": True, "base_model": c["model_id"], "base_revision": c["revision"],
-              "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
+              "training_chunked_loss_backend": contract.get("chunked_loss_backend", {"policy": "historical-unrecorded"}),
+            "training_dependency_lock_file": contract.get("dependency_lock_file", "uv.lock"),
               "training_dependency_lock_sha256": contract["dependency_lock_sha256"],
               "merge_packages": {n: importlib.metadata.version(n) for n in ("torch", "transformers", "peft")},
               "files": {str(p.relative_to(output)): file_sha256(p)

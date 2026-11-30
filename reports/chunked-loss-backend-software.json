@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "scope": "Explicit pinned TRL Torch backend software, CPU tiny random GPT2 synthetic fixture only",
+  "backend_identity": {
+    "policy": "torch",
+    "trl": "1.19.0",
+    "kernel_source_sha256": "64dc966dfbb4ddc730a089fdebb204b9cf37b984eb56c35fb2b641739b6e8074",
+    "selection": "TRL built-in Torch forward/backward tiles",
+    "vendor_files_changed": false
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "optimizer_states": {
+    "1": {
+      "states": 2,
+      "finite": true,
+      "Adam_steps": [
+        1
+      ]
+    },
+    "2": {
+      "states": 2,
+      "finite": true,
+      "Adam_steps": [
+        2
+      ]
+    }
+  },
+  "adapter_tensors": 2,
+  "changed_adapter_tensors_step1to2": 2,
+  "initial_optimizer_steps": 2,
+  "resume_from_step": 1,
+  "final_global_step": 2,
+  "safe_merge": true,
+  "merge_and_export_plan_retain_training_backend": true,
+  "converter_executed": false,
+  "uninterrupted_vs_resumed_adapter_equality_measured": false,
+  "tests": 79,
+  "unit_tests_pass": true,
+  "actual_gpu_runner_or_pretrained_training_qualified": false,
+  "test_log_sha256": "3d8b054efa5196c1bc5f2259a50292c4c7492bf1dd22f86d4b42b1ddfd5ef1fe"
+}

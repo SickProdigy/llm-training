@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "scope": "Physical P100 tiny TRL chunked loss and input-backward; explicit in-process Torch fallback compared with dense FP32 reference; no pretrained model/optimizer/quality claim",
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "transformers": "5.24.1",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "datasets": "5.2.0",
+    "accelerate": "1.16.0"
+  },
+  "dependency_lock": {
+    "file": "experiments/p100-cu126/uv.lock",
+    "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+  },
+  "original_Triton_available": true,
+  "kernel_source_sha256": "64dc966dfbb4ddc730a089fdebb204b9cf37b984eb56c35fb2b641739b6e8074",
+  "cases": {
+    "default_FP16": {
+      "passed": false,
+      "error_type": "ImportError",
+      "message": "/tmp/.triton/cache/UE4HBVDLF6J2WFWDEOC2BYP3TO4CJIIK4V4G3E6IRLUUCHOZSNIQ/cuda_utils.cpython-312-x86_64-linux-gnu.so: failed to map segment from shared object"
+    },
+    "torch_FP16": {
+      "passed": true,
+      "dtype": "torch.float16",
+      "finite_loss_gradient": true,
+      "log_probability_max_abs_error": 0.0003314018249511719,
+      "entropy_max_abs_error": 0.00014472007751464844,
+      "input_gradient_max_abs_error": 3.854185342788696e-05,
+      "comparison_atol_rtol": 0.005
+    },
+    "torch_FP32": {
+      "passed": true,
+      "dtype": "torch.float32",
+      "finite_loss_gradient": true,
+      "log_probability_max_abs_error": 4.76837158203125e-07,
+      "entropy_max_abs_error": 4.76837158203125e-07,
+      "input_gradient_max_abs_error": 1.4901161193847656e-08,
+      "comparison_atol_rtol": 0.005
+    }
+  },
+  "vendor_files_changed": false,
+  "training_runner_backend_changed": false,
+  "training_hardware_qualified": false,
+  "default_route_classification": "Setup failure: helper tmpfs /tmp was observed rw,nosuid,nodev,noexec; compiled Triton helper could not map executable segment. Pascal Triton kernel compatibility remains UNPROVEN.",
+  "helper_tmp_mount_observed": "tmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=262144k,inode64 0 0",
+  "terminal": {
+    "id": "21ef7969fe2b35f9bfdc0084fe629452ad11b85415686d2e1a1d1ea6925cad90",
+    "exit_code": 0,
+    "OOMKilled": false,
+    "started": "2026-11-30T00:56:45.218342967Z",
+    "finished": "2026-11-30T01:03:32.538144691Z"
+  },
+  "preservation": {
+    "passed": true,
+    "models_retained": 23,
+    "all_current_models_and_templates_unchanged": true,
+    "profiles_and_credentials_unchanged": true,
+    "owner_source_pending_work_unchanged": true,
+    "container_ids_images_config_running_restarts_preserved": true,
+    "full_Codex_runtime_unchanged": true,
+    "stage_volume_unchanged": true,
+    "owner_alias_context_restored": true,
+    "planned_owner_stop_start_changes_started_times_only": true,
+    "model_disk_free_GiB": 155.33723068237305,
+    "docker_root_free_GiB": 111.57332992553711,
+    "exact_helper_removed": true
+  },
+  "private_evidence_sha256": {
+    "probe.py": "3f0ea0c784c9742ab39810d6d07d5876a3eebd65a92582dc269b5e02c0232805",
+    "controller.py": "adcc1fc7fb4313575b237f4d6cbecaf97af33e465fb284e8a56065f9651ca703",
+    "kernel-results.json": "e51dfcb657ffdc50491bc9d42f706a3c3faf3abc03006d4597237bbd591b9dad",
+    "default-result.json": "ecf5393ac9f9c0b578b1f8a038f14ca83f521e0a05d66c3b6aa39fa42055661d",
+    "kernel-terminal.json": "ca5430df8dd8951898b2a5e0e004899639758bc3dc09131d01e716a7a6d3144e",
+    "preservation.json": "5f4bbbb802fb11248d60ca53f85a500aeb9b2d1df762bc28f1c21523e6c19e50"
+  }
+}

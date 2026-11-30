@@ -306,3 +306,49 @@ CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python \
 This actual fixture uses main CPU Torch2.15, not the candidate CUDA2.14
 stack. Trainer/PEFT mode mechanics and the guard pass here; a fresh physical
 qualification must record the corrected modes under the selected stack.
+
+
+### Explicit chunked-loss backend (2026-11-30)
+
+The [physical P100 loss check](../reports/p100-cu126-loss-kernels.json) passes
+TRL's built-in Torch tiled forward/input-backward in FP16 and FP32 against
+a dense FP32 reference. FP16 maximum log-probability error is0.000332 and
+input-gradient error0.000039 in the tiny tested case. This is a kernel
+prerequisite, not full-model memory, optimizer or quality qualification.
+
+The default Triton route failed while loading its generated shared object
+from the helper's `noexec` `/tmp`. It did not establish whether the actual
+Pascal Triton kernel works. Retain that setup failure separately.
+
+A prospective config can explicitly select:
+
+```json
+{ "chunked_loss_backend": "torch" }
+```
+
+This is a fragment, not a runnable model config. The runner requires exact
+TRL1.19.0 and the physically checked kernel-source SHA-256 before selecting
+its existing Torch tile routines. Installed vendor files remain unchanged;
+selection is process-local. The default `auto` policy remains TRL's default.
+A process that selected Torch must start fresh before requesting `auto`;
+repeated Torch selection supports initial/resumed training. Unknown policy,
+version, source or selector fails explicitly. No QLoRA capability is added.
+
+Run contracts bind the selected backend and selector source; merge receipts
+and export plans retain the training backend. Old contracts/checkpoints are
+not rewritten to fit the changed runner. The [software receipt](../reports/chunked-loss-backend-software.json)
+records79passing tests, actual tiny random CPU optimizer/save/resume, finite
+Adam steps1/2, adapter changes, exact-base safe merge and backend-preserving
+export planning. It performs no new GGUF conversion or model-quality test.
+
+The fresh CPU fixture is reproducible with a new tag in the prepared CPU
+environment:
+
+```sh
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .venv/bin/python scripts/cpu_smoke.py \
+  --tag new-torch-loss-smoke --chunked-loss-backend torch
+```
+
+Next run the corrected full-model memory probe with explicit training mode,
+this selected backend, the same4096context/rank16/batch/accumulation, and
+fresh preservation/terminal receipts. Its fit remains unqualified.

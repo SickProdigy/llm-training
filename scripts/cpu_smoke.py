@@ -36,6 +36,7 @@ parser.add_argument("--dependency-lock-file", help="Explicit repository-relative
 parser.add_argument("--dependency-lock-sha256", help="Required content pin for the selected alternate lock")
 parser.add_argument("--report-output", type=Path, help="Optional fresh report path for an isolated helper")
 parser.add_argument("--work-output", type=Path, help="Optional fresh artifact directory inside an isolated writable mount")
+parser.add_argument("--chunked-loss-backend", choices=["auto", "torch"], help="Explicit qualified loss selection; default unchanged")
 args = parser.parse_args()
 if args.tag and not re.fullmatch(r"[a-z0-9-]+", args.tag):
     parser.error("tag must contain lowercase letters, digits or hyphens")
@@ -133,6 +134,8 @@ if args.tokenizer_path:
         row = json.loads(line)
         kwargs = {"conversation": row["messages"], "tools": row["tools"], "tokenize": False}
         assert tokenizer.apply_chat_template(chat_template=reference, **kwargs) == tokenizer.apply_chat_template(chat_template=selected.read_text(), **kwargs)
+if args.chunked_loss_backend is not None:
+    c["chunked_loss_backend"] = args.chunked_loss_backend
 config_path = work / "config.json"
 config_path.write_text(json.dumps(c, indent=2) + "\n")
 prepared = work / "prepared"
