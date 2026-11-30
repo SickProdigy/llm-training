@@ -15,3 +15,31 @@ The current23-model retained inventory includes14B-A3B FableVibes/VibeForged var
 5. Compare real Gitea issue/fork/code/test/commit/PR completion and truthful documentation against the retained default, with independent tasks and identical authorized scope. Throughput alone cannot select a winner. Keep source/license/template revisions, actual native tool calls, published readback, terminal state and preservation receipts.
 
 This route changes inference placement/quantization, not training. It may supply a better base before a longer specialization pilot, but improvement is unproven. Preserve23useful models, credentials, owner pending work, full Codex runtime, the existing staged volume and100GiB reserves. Current full-model training fit remains unqualified until the corrected mode-guard plus explicit Torch-loss run completes.
+
+
+## Current metadata and installed capability check (2026-11-30)
+
+[Prospective admission](../reports/larger-moe-inference-prospective.json) binds
+publisher revision`a483e9e6cbd595906af30beda3187c2663a1118c`. The retired
+22,360,456,160-byte Q4_K_XL has the same published SHA as before; no new
+evidence rehabilitates its old coding results. The different IQ3_S artifact
+is13,676,723,168bytes, SHA`66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66`.
+Only a bounded16MiB prefix was fetched, not the full model.
+
+The complete GGUF metadata parses within that prefix: `qwen35moe`,40blocks,
+256experts/8selected, full attention every4layers, context262144, two KV
+heads with key/value dimensions256. A one-sequence98304/q4_0 attention-KV
+estimate is540MiB, excluding recurrent state, weights, compute buffers and
+CUDA overhead. This improves the capacity rationale; it does not prove fit.
+
+The actual production binary's read-only `--help` exits0and advertises
+`--cpu-moe`, `--n-cpu-moe`, `--moe-cache-mib` and`--moe-cache-cpu-share`. No
+upgrade was needed to establish flag availability; performance and correctness
+remain untested. The candidate priority is a GPU-first IQ3_S attempt if actual
+headroom permits, considering IQ3_XXS only if needed. CPU-expert/cache IQ4
+variants are separate experiments with a bounded host-memory target.
+
+Wait for current CPU export's actual storage footprint before a full download.
+A proper candidate still needs measured98k placement/headroom, native tool
+history, and fresh independent coding/Gitea behavior versus the retained
+default. Neither a smaller file nor advertised cache flags is a quality win.
