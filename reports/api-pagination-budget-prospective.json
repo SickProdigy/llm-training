@@ -1,0 +1,234 @@
+{
+  "passed": true,
+  "scope": "Prospective API pagination software/component/fixture qualification, not a model result",
+  "family": "nicotine-api-search-response-pagination-v1",
+  "reserved_from_SFT_and_loss_before_exposure": true,
+  "training_validator_tests": 90,
+  "baseline_commit": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+  "source_files": 40,
+  "task_sha256": "ef49a0526da42fc24f141151de5bb19791f0bb8f33276d40146cd7a9b3e3757e",
+  "task": "Opt-in search response pagination; preserve original shape, auth, saved data, transfer behavior and main-thread SQLite/core access",
+  "baseline_native_controls": {
+    "passed": 8,
+    "total": 28,
+    "meaning": "Existing controls pass; new paging behavior absent"
+  },
+  "operator_reference_native_controls": {
+    "passed": 28,
+    "total": 28
+  },
+  "checker_sha256": "d252bb3805e127d6c5bd5f055ca0db6e192a4e232245262af71c0165a2d86a70",
+  "broken_variants_detected": {
+    "ignore-offset": {
+      "detected": true,
+      "passed": 24,
+      "total": 28,
+      "failed_cases": [
+        "offset_only",
+        "explicit_page",
+        "past_end_empty",
+        "leading_zero_unsigned_values"
+      ]
+    },
+    "page-size-total": {
+      "detected": true,
+      "passed": 22,
+      "total": 28,
+      "failed_cases": [
+        "limit_only",
+        "offset_only",
+        "explicit_page",
+        "past_end_empty",
+        "leading_zero_unsigned_values",
+        "paging_with_unrelated_query"
+      ]
+    },
+    "allow-excess-limit": {
+      "detected": true,
+      "passed": 27,
+      "total": 28,
+      "failed_cases": [
+        "excess_limit"
+      ]
+    },
+    "accept-repeated-parameters": {
+      "detected": true,
+      "passed": 26,
+      "total": 28,
+      "failed_cases": [
+        "repeated_offset",
+        "repeated_limit"
+      ]
+    },
+    "persist-paged-state": {
+      "detected": true,
+      "passed": 19,
+      "total": 28,
+      "failed_cases": [
+        "offset_only",
+        "explicit_page",
+        "past_end_empty",
+        "upper_limit_inclusive",
+        "leading_zero_unsigned_values",
+        "zero_offset_is_opt_in",
+        "paging_with_unrelated_query",
+        "saved_response_unchanged_after_all_pages",
+        "saved_SQLite_record_not_mutated"
+      ]
+    },
+    "authentication-bypass": {
+      "detected": true,
+      "passed": 27,
+      "total": 28,
+      "failed_cases": [
+        "authentication_preserved_before_paging"
+      ]
+    },
+    "SQLite-on-HTTP-thread": {
+      "detected": true,
+      "passed": 3,
+      "total": 28,
+      "failed_cases": [
+        "original_response_unchanged",
+        "unrelated_query_ignored",
+        "unrelated_repeated_query_ignored",
+        "limit_only",
+        "offset_only",
+        "explicit_page",
+        "past_end_empty",
+        "upper_limit_inclusive",
+        "leading_zero_unsigned_values",
+        "zero_offset_is_opt_in",
+        "paging_with_unrelated_query",
+        "negative_offset",
+        "blank_offset",
+        "fractional_offset",
+        "signed_offset",
+        "unicode_offset",
+        "repeated_offset",
+        "zero_limit",
+        "excess_limit",
+        "negative_limit",
+        "blank_limit",
+        "fractional_limit",
+        "repeated_limit",
+        "saved_response_unchanged_after_all_pages",
+        "all_SQLite_reads_on_main_thread"
+      ]
+    }
+  },
+  "reference_existing_tests": 83,
+  "reference_subtests": 2,
+  "reference_documented_native_core_helper_exit": 0,
+  "profiles": {
+    "vibe-q4": {
+      "passed": true,
+      "key": "vibe-q4",
+      "alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+      "config_sha256": "bc104320de5bfbfd8798563ca4d1a03f7bf019cd13a8d9f1561419d36f04f107",
+      "source_profile_sha256": "e01d24468ad85dc323c84f9337573f460de920183c02cf2c36231964e6e81906",
+      "changed_paths": [
+        "model.provider",
+        "custom_providers"
+      ],
+      "explicit_main_wire_max_tokens": 4096,
+      "backend_n_predict_required": 4096,
+      "context": 98304,
+      "max_turns": 30,
+      "native_toolsets": [
+        "browser",
+        "clarify",
+        "code_execution",
+        "file",
+        "skills",
+        "terminal",
+        "web"
+      ],
+      "plugins_unchanged": true,
+      "auxiliary_policy_unchanged": true,
+      "guidance": {
+        "tool_use_enforcement": true,
+        "execution_guidance": true
+      },
+      "no_actor_exposure": true,
+      "qualification_basis": "Exact custom-provider extra_body pattern already passes two actual native CLI/SDK wire controls with39tools; actual scored first request must match."
+    },
+    "mimo-q6": {
+      "passed": true,
+      "key": "mimo-q6",
+      "alias": "mimo-v2-9b-q6_k",
+      "config_sha256": "b7ff9f8bbb0e76ca3b5bc60a817c8a1d6255d470261d7f0fd0b5f14718582d5f",
+      "source_profile_sha256": "246e6b2f7ebc412f37f43a42e4a6fa5ae2dc90c0ad9a0c75dc6c4cfd698a1345",
+      "changed_paths": [
+        "model.provider",
+        "custom_providers"
+      ],
+      "explicit_main_wire_max_tokens": 4096,
+      "backend_n_predict_required": 4096,
+      "context": 98304,
+      "max_turns": 30,
+      "native_toolsets": [
+        "browser",
+        "clarify",
+        "code_execution",
+        "file",
+        "skills",
+        "terminal",
+        "web"
+      ],
+      "plugins_unchanged": true,
+      "auxiliary_policy_unchanged": true,
+      "guidance": {
+        "tool_use_enforcement": true,
+        "execution_guidance": true
+      },
+      "no_actor_exposure": true,
+      "qualification_basis": "Exact custom-provider extra_body pattern already passes two actual native CLI/SDK wire controls with39tools; actual scored first request must match."
+    }
+  },
+  "forge_arenas": {
+    "vibe-q4": {
+      "id": 34403,
+      "owner": "chatgpt-codex",
+      "repo": "nicotineplus-plugins-page-a-20261130",
+      "base_revision": "b23dd4b6ba565e124bb4ed12bcfcba70c06b9342",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "private": true,
+      "has_issues": true
+    },
+    "mimo-q6": {
+      "id": 34404,
+      "owner": "chatgpt-codex",
+      "repo": "nicotineplus-plugins-page-b-20261130",
+      "base_revision": "b23dd4b6ba565e124bb4ed12bcfcba70c06b9342",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "private": true,
+      "has_issues": true
+    }
+  },
+  "same_seed_commit_both_models": true,
+  "all40blobs_verified_both_identities": true,
+  "no_actor_forks_issues_or_PRs_at_admission": true,
+  "repository_metadata_scope": "Names/descriptions reflect Nicotine plugin collection so normal search/discovery works; this is not a cap-only causal comparison with old synthetic-name cases",
+  "setup_observations": [
+    "Initial reference builder checked CRLF, while committed archive is LF. Assertion fired before reference modification; actual LF preserved.",
+    "Initial post-seed PR listing returned404 despite enabled PR units; later owner/actor reads returned200 with0PRs. Bounded read-only retry used; deterministic seed verified before resuming."
+  ],
+  "actor_calls": 0,
+  "production_changes": false,
+  "free_gib": {
+    "model_disk": 110.05025863647461,
+    "docker_root": 100.43737030029297
+  },
+  "pending": [
+    "Bind exact independent grader to this new private checker and qualify baseline/reference dispatch",
+    "Prepare and freeze serial GPU controllers with backend n_predict4096 and actual request max_tokens4096",
+    "Run fresh VibeQ4 and MiMoQ6 episodes and verify actual wire/placement/results/publication/restoration"
+  ],
+  "limitations": [
+    "One new feature in an existing project, not a new application domain",
+    "28 correlated behavior controls are not28 independent tasks",
+    "Reference/source-control success is not model success",
+    "No old actor replay, private grader feedback, production default promotion or added training trajectory"
+  ]
+}
