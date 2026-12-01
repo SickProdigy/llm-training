@@ -1,6 +1,6 @@
 # Moving reviewed data to another training PC
 
-The current reviewed handoff is `data/private/handoffs/curated-components-discovery-owner-profile-20261201`:11components,10train across4families and1Auto-Buddy development-loss record. [Discovery review](../reports/current-mcp-discovery-component.json). Earlier handoffs below are preserved historical snapshots.
+The current reviewed handoff is `data/private/handoffs/curated-components-hydra-20261201`:12components,11train across5families and1Auto-Buddy development-loss record. [Hydra module review](../reports/curated-hydra-pickle-component.json). Earlier handoffs below are preserved historical snapshots.
 
 `bundle-data` creates a local, private directory containing only the approved source JSONL, exact prepared train/evaluation files, their original manifest, and a checksum receipt. It revalidates review attestations and reconstructs both splits from the source before accepting them. No raw captures, hidden reasoning, credentials, weights, checkpoints, tokenizer downloads, or other files from the private-data directory are copied.
 
@@ -91,4 +91,14 @@ The terminal parameter schema matches the owner profile. Its longer owner descri
 
 ```sh
 uv run --frozen --no-sync hermes-train verify-bundle data/private/handoffs/curated-components-discovery-owner-profile-20261201
+```
+
+## Hydra errors-module handoff, December1
+
+`data/private/handoffs/curated-components-hydra-20261201` adds one independent expert coding family while preserving the previous11records. The exact pinned Hydra errors module and unchanged upstream regression run inside a disclosed minimal package binding. Native Hermes observes the regression, changes one constructor default, and runs28passing module-level tests. Independent wrong-default and lost-metadata controls fail. This is not full Hydra/Ray integration or a complete coding-to-PR trajectory.
+
+The source carries the complete original MIT license and copyright notice. Only public user-task metadata suggested the case; no public assistant outputs or hidden reasoning entered review/training. Actual native calls/results are unchanged. Parameter schemas match the retained owner profile, and description-only overlays are explicit. MiMo/Qwen lengths are1672/1945tokens; exact rendering and offset masks pass. All prior records, the Auto Buddy development-loss split and twelve reserved benchmark-family exclusions remain unchanged. No training has used this bundle.
+
+```sh
+uv run --frozen --no-sync hermes-train verify-bundle data/private/handoffs/curated-components-hydra-20261201
 ```

@@ -1,6 +1,6 @@
 # Independent coding-data candidates
 
-The [current approved bundle](../reports/current-mcp-curated-components.json) contains ten reviewed components: five unchanged local-code records and five actual raw-MCP expert components. Nine records train across four families; one separate Auto Buddy record supplies development loss. The raw-MCP components cover an upstream issue, personal fork, feature branch and commit, and unmerged upstream PR with the current deployment schemas. They do not form a complete autonomous coding-to-PR trajectory. More independent complete demonstrations are needed. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
+The [current approved bundle](../reports/curated-hydra-pickle-component.json) contains twelve reviewed components: eleven train across five families and one separate Auto Buddy component supplies development loss. It includes local coding, actual raw-MCP publication, read-only Git/account/upstream discovery and a new independently qualified Hydra errors-module repair. These remain small expert components, not complete autonomous coding-to-PR trajectories. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
 
 The sections below retain their original capture and admission counts; those historical bundles remain preserved. The current bundle replaces their legacy forge wrappers with audited raw-MCP components.
 
@@ -100,3 +100,11 @@ record is unchanged. Earlier seven-record snapshots are preserved byte for
 byte. Related Pyramid parsing tasks/followups belong to this same development
 family and cannot later be called unseen behavioral tests. This corpus is
 still small; no sufficient-data or model-improvement claim is established.
+
+## Hydra exception serialization
+
+Family: `hydra-missingconfig-pickle-development`. The whole errors module is pinned to upstream base `7bc2b1ad66da91a12c6158f9413c908b211bff1e`; the one-line fix and unchanged upstream regression come from [verified upstream commit789b543](https://github.com/facebookresearch/hydra/commit/789b543dd44fdd05ae8a0c406497acb69778e2ef). The fixture's initializer only binds that isolated module; full Hydra/OmegaConf/Ray initialization is not claimed.
+
+The original module fails the actual upstream pickle regression. The repaired module is byte-identical to upstream and passes28checks: original regression,24protocol/metadata combinations,deepcopy,optional metadata/inheritance,and the unrelated constructor contract. A wrong empty-string default fails1check; dropping saved options fails20. Tests, package binding and license are unchanged. A separate native expert capture observes red, patches only `hydra/errors.py`, and runs green with before/after hashes matching the independent controls.
+
+The initial expert harness inherited a write root of `/opt/data` and correctly denied the patch. That failed history remains private and unapproved. A separate fresh fixture with the explicitly scoped `/workspace` root succeeds. No production/GPU or forge changes occur. The [approved record and verified handoff](../reports/curated-hydra-pickle-component.json) retain full MIT attribution, actual calls/results and disclosed owner-description overlays. It adds one fifth training family; it cannot later be called an unseen behavioral test. No model improvement follows from its admission.

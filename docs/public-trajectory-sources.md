@@ -1,6 +1,6 @@
 # Public coding-trajectory source audit
 
-The approved private corpus remains seven components across three training
+At the time of this historical audit, the approved private corpus had seven components across three training
 families, all from one repository. Public trajectories can broaden the source
 pool, but none of the sources below has been admitted to training. This audit
 measures actual files and tokenizer lengths rather than treating a publisher's
@@ -150,3 +150,5 @@ status map. Review against known task/environment baselines rather than
 assuming any red test was caused by the actor. Full native environment
 qualification and the observed empty-value behavior difference remain
 unresolved; no public source row was admitted.
+
+A later [Hydra errors-module expert record](../reports/curated-hydra-pickle-component.json) uses only public first-user task metadata as a lead, then independently reproduces the pinned upstream bug/fix and captures new native actions. It does not import any OpenHands assistant output, XML trajectory or publisher success claim. The current reviewed corpus has12components across5training families; the audit counts above remain historical.

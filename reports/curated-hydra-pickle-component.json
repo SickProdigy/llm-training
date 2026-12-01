@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-01",
+  "records": 12,
+  "train_records": 11,
+  "training_families": 5,
+  "development_loss_records": 1,
+  "review": {
+    "passed": true,
+    "classification": "Independent expert whole-errors-module repair in an isolated package fixture; no full-framework or model quality claim",
+    "family": "hydra-missingconfig-pickle-development",
+    "public_assistant_outputs_or_hidden_reasoning_used": false,
+    "actual_native_calls": 3,
+    "model_calls": 0,
+    "independent_control_runs": [
+      {
+        "label": "red",
+        "exit_code": 1,
+        "summary": "1 failed in 0.02s"
+      },
+      {
+        "label": "green",
+        "exit_code": 0,
+        "summary": "28 passed in 0.05s"
+      },
+      {
+        "label": "negative-empty-default",
+        "exit_code": 1,
+        "summary": "1 failed, 27 passed in 0.05s"
+      },
+      {
+        "label": "negative-lost-options",
+        "exit_code": 1,
+        "summary": "20 failed, 8 passed in 0.05s"
+      }
+    ],
+    "scope": "Exact whole hydra.errors module with isolated package binding, upstream unchanged regression and supplemental operator controls; not full Hydra/Ray integration",
+    "base_revision": "7bc2b1ad66da91a12c6158f9413c908b211bff1e",
+    "upstream_fix_revision": "789b543dd44fdd05ae8a0c406497acb69778e2ef",
+    "full_errors_module_byte_identical_to_upstream_fix": true,
+    "upstream_regression_unchanged": true,
+    "only_changed_path": "hydra/errors.py",
+    "before_and_after_all6file_hashes_match_independent_controls": true,
+    "native_parameters_match_owner_profile": true,
+    "description_only_owner_profile_overlays": [
+      "terminal"
+    ],
+    "owner_registry_sha256": "a957ae96be26e8e7d0da0d315f0240b11fcd0b90610e739c67fa64135b2b109a",
+    "original_notices_and_MIT_license_preserved_in_bundle": true,
+    "source_capture_sha256": "71504c08e3bc32860978e768a84e20f16cb653cb9783adfc0aecfb3d16ddd4e0",
+    "encoding": {
+      "MiMo": {
+        "tokens": 1672,
+        "supervised_tokens": 217,
+        "byte_identical_reference_render": true,
+        "actual_offsets_exclude_user_tool_system_role_and_reasoning_delimiters": true
+      },
+      "Qwen": {
+        "tokens": 1945,
+        "supervised_tokens": 288,
+        "byte_identical_reference_render": true,
+        "actual_offsets_exclude_user_tool_system_role_and_reasoning_delimiters": true
+      }
+    },
+    "prior_operator_harness_failure": "Default write root/opt/data denied first patch; excluded failed history preserved. Separate fresh v2 scope/workspace succeeds. No owner files or model scores changed.",
+    "exact_helpers_removed": true,
+    "GPU_or_production_changes": false,
+    "forge_mutations": false
+  },
+  "source_sha256": "5797b8a1fc3da08b22c41b822d18c6f46cb66849ce562dd214134a608040f176",
+  "prepared_manifest_sha256": "0f100cc5599b6ec0bdb666696297d294cedf169dff0c1e666c04c164633ef7e3",
+  "handoff_verified": {
+    "passed": true,
+    "format": 1,
+    "files_verified": 4,
+    "train_records": 11,
+    "eval_records": 1,
+    "synthetic_only_smoke": false,
+    "source_and_split_revalidated": true,
+    "training_hardware_qualified": false
+  },
+  "prior11records_unchanged": true,
+  "reserved12benchmark_families_unchanged": true,
+  "training_started_on_this_bundle": false,
+  "current_source": "data/private/curated-hydra-pickle-20261201/components-with-hydra.jsonl",
+  "current_prepared": "data/prepared/curated-components-hydra-20261201",
+  "current_handoff": "data/private/handoffs/curated-components-hydra-20261201",
+  "limitations": "One new independently qualified module-level family; still a small component corpus, not complete autonomous coding-to-PR trajectories or proof of useful specialization.",
+  "CLI_verify_bundle": {
+    "passed": true,
+    "format": 1,
+    "files_verified": 4,
+    "train_records": 11,
+    "eval_records": 1,
+    "synthetic_only_smoke": false,
+    "source_and_split_revalidated": true,
+    "training_hardware_qualified": false
+  },
+  "CPU_training_plan": {
+    "train_conversations": 11,
+    "eval_conversations": 1,
+    "starts_training": false,
+    "downloads_weights": false
+  }
+}
