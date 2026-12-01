@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "classification": "Software correction for native compression lineage; actual future CLI/durable compression integration not yet qualified",
+  "unit_cases_passed": 8,
+  "command": "python3 -m unittest discover -s evaluations/2026-11-27-mimo-local-training/probes/native-goals -p test_native_goal_lineage.py -v",
+  "actual_saved_metadata_resolved_readonly": true,
+  "selected_saved_session": "goal:20261201_062739_d3c230",
+  "saved_session_status": "active",
+  "old_cleared_parent_not_terminal_current_goal": true,
+  "accepts_transient_native_copy_then_clear": true,
+  "requires_parent_end_reason_compression": true,
+  "unrelated_or_branching_goals_rejected": true,
+  "goal_identity_created_at_budget_preserved": true,
+  "backup_DBs_not_authoritative": true,
+  "default_state_DB_only": true,
+  "source_sha256": "5641d65323c8069b8065b065052973c1ea56168ec8dd8b62069dad0f1dea3872",
+  "actual_model_replay_or_resume": false,
+  "frozen_interrupted_driver_changed": false,
+  "actual_new_driver_native_compression_integration_pass": false,
+  "real_model_runs_admitted": false,
+  "next": "Qualify actual native CLI goal/session migration with scripted endpoints and durable supervisor before a fresh independent model task. Preserve interrupted benchmark as censored."
+}
