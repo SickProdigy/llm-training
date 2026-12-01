@@ -4,7 +4,7 @@ Status: **bounded pretrained Qwen4B FP16 optimizer/save/resume passes;
 longer pilots and agent-quality improvement remain unqualified**.
 This separate project preserves a reproducible alternative to the main
 CUDA13.2/BF16 stack. Its packages are now installed in a separate ignored
-environment. Physical kernel prerequisites now pass; pretrained-model training has not run.
+environment. Physical kernel prerequisites and the bounded pretrained FP16 run summarized below pass. Longer pilots and full-model QLoRA remain unqualified.
 The main `pyproject.toml`, `uv.lock`, configs and CPU-smoke environment remain
 unchanged. See the [initial metadata evidence](../../reports/p100-cu126-stack-metadata.json)
 from commit81825ed and the [integrated79-package software receipt](../../reports/explicit-dependency-lock-software.json).
