@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-01",
+  "classification": "Actual trained two-update Qwen4B unmerged FP32 GGUF adapter packaging qualification only",
+  "passed": true,
+  "exporter_source_sha256": "8fb934c1c7d93b1b8e9aca2ea98961e79adcd5ac4fdcaab461f77fb7fbe3795c",
+  "result": {
+    "passed": true,
+    "CPU_only": true,
+    "pinned_converter_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+    "no_mtp_class_flag": true,
+    "all64_FP32_adapter_tensor_values_and_shapes_exact": true,
+    "bytes": 12588256,
+    "sha256": "8493a327bc5fe07fd52ce0458e97c6eea25a83c595c21f11f90f663c67b82100",
+    "runtime_or_quality_qualified": false,
+    "source_adapter_sha256": "316a2a5c1a764853ce3311a8a66b01f69c246dae2f61ec1a37bf2a1f7bd35c8a"
+  },
+  "operator_and_portable_exports_byte_identical": true,
+  "source_training_report_sha256": "c96eac490e7cddad587c52ef4dc6f079e26876f6b55d28df318d86c6c874a2e0",
+  "base_shape_admission": {
+    "passed": true,
+    "CPU_metadata_only": true,
+    "base_sha256": "cef0ee8746b779298154f79f42eb00785178e6d9209b682c6f4a3eab79a0ae6c",
+    "base_bytes": 3464052608,
+    "adapter_sha256": "8493a327bc5fe07fd52ce0458e97c6eea25a83c595c21f11f90f663c67b82100",
+    "adapter_bytes": 12588256,
+    "base_lineage": "Retained Q6 control exported from original unquantized source checkpoint; not the newly dequantized NF4 effective base",
+    "architectures_match": "qwen35",
+    "base_blocks": 32,
+    "all32_base_tensor_and_rank16_adapter_shapes_match": true,
+    "target_tensors": [
+      "blk.11.attn_k.weight",
+      "blk.11.attn_output.weight",
+      "blk.11.attn_q.weight",
+      "blk.11.attn_v.weight",
+      "blk.15.attn_k.weight",
+      "blk.15.attn_output.weight",
+      "blk.15.attn_q.weight",
+      "blk.15.attn_v.weight",
+      "blk.19.attn_k.weight",
+      "blk.19.attn_output.weight",
+      "blk.19.attn_q.weight",
+      "blk.19.attn_v.weight",
+      "blk.23.attn_k.weight",
+      "blk.23.attn_output.weight",
+      "blk.23.attn_q.weight",
+      "blk.23.attn_v.weight",
+      "blk.27.attn_k.weight",
+      "blk.27.attn_output.weight",
+      "blk.27.attn_q.weight",
+      "blk.27.attn_v.weight",
+      "blk.3.attn_k.weight",
+      "blk.3.attn_output.weight",
+      "blk.3.attn_q.weight",
+      "blk.3.attn_v.weight",
+      "blk.31.attn_k.weight",
+      "blk.31.attn_output.weight",
+      "blk.31.attn_q.weight",
+      "blk.31.attn_v.weight",
+      "blk.7.attn_k.weight",
+      "blk.7.attn_output.weight",
+      "blk.7.attn_q.weight",
+      "blk.7.attn_v.weight"
+    ],
+    "native_runtime_or_quality_qualified": false
+  },
+  "base_special_tokens_and_template": {
+    "eos_token_id": 248046,
+    "pad_token_id": 248044,
+    "bos_token_id": null,
+    "chat_template_sha256": "dcf9b1e90b26fabb029ff380ff2cda9f9bb5c0de4d8886fa230ba402b5533ac8"
+  },
+  "no_mtp_implementation": "Use the same model-class no_mtp flag used by the pinned full converter; no upstream file is edited. The pinned adapter CLI does not expose the flag.",
+  "preservation": {
+    "passed": true,
+    "original_services_never_paused": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "repository_validation": {
+    "tests_passed": 90,
+    "seconds": 129.455,
+    "command": "CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m unittest discover -s tests -v"
+  },
+  "native_P100_application_qualified": false,
+  "agent_quality_gain_qualified": false,
+  "production_configuration_changed": false,
+  "prior_paired_HF_export": {
+    "passed": false,
+    "qualifier_source_sha256": "abb422b1969ab54006c6a8bbd182cc655457c22fe140922986bb17b1ceaf51f5",
+    "dequantized_base_shards_written": 36,
+    "dequantized_base_bytes": 9078618912,
+    "original_NF4_vs_dequantized_live_adapter_max_logit_difference": 0.02734375,
+    "premerge_absolute_limit": 0.05,
+    "failed_check": "torch.allclose(merged_logits,dense_logits,atol=.01,rtol=.01)",
+    "merged_checkpoint_or_separate_reload_qualified": false,
+    "original_gate_not_relaxed": true,
+    "failure_evidence_and_frozen_source_preserved": true,
+    "restore_preservation_cleanup_passed": true
+  },
+  "merge_numeric_diagnostics": [
+    {
+      "loader": "default asynchronous",
+      "outcome": "absolute-deadline after900-second budget; no complete measurement",
+      "restore_preservation_cleanup_passed": true
+    },
+    {
+      "loader": "HF_DEACTIVATE_ASYNC_LOAD=1",
+      "outcome": "operator-interrupted while HDD loading remained slow; no numerical verdict",
+      "restore_preservation_cleanup_passed": true
+    }
+  ],
+  "timing_caveat": "No matched cold-storage speed conclusion; cache state differed.",
+  "next_gate": "Native llama.cpp P100 load/application, measured numerical effect and synthetic tool-history compatibility, then broader data/pilot/fresh agent evaluation. Shape compatibility alone is insufficient."
+}

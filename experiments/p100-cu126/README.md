@@ -349,3 +349,37 @@ cu126 stack and isolated operator-owned P100 reservation. Future large exports
 must use separately storage-admitted `artifacts` space on the slower drive;
 the fast runtime cache is not spare room for full merged checkpoints. Maintain
 100GiB on every filesystem. Actual4B lineage/export qualification remains next.
+
+
+### Actual trained unmerged GGUF adapter
+
+[The CPU packaging receipt](../../reports/p100-qwen4b-native-lora-export.json)
+passes for the real two-update adapter. The portable explicit-path helper and
+original operator wrapper produce the same12,588,256-byte file/SHA256. All64
+FP32 matrices, shapes, architecture, adapter type and alpha32 match exactly.
+All32target shapes also match the retained original-source Q6 control. Its
+EOS248046/PAD248044 and embedded template match the trained tokenizer.
+
+```sh
+/path/to/qualified/python -B scripts/export_qwen35_lora_gguf.py \
+  /path/to/trained-adapter /path/to/base-HF-config \
+  /path/to/pinned-llama.cpp /path/to/fresh-adapter-output
+```
+
+This standalone helper supports the current64-tensor/rank16/Qwen3.5recipe
+and pins converter abca692 by default. It applies the converter's documented
+class `no_mtp` flag before invoking the unchanged adapter converter. Output is
+FP32 and requires the100GiB storage floor. The caller supplies local base
+configuration; no base weights or models are downloaded. Native backend
+application and quality remain unqualified. The retained Q6 pairing uses the
+original unquantized source before Q6 conversion, a distinct deployment lineage
+from dequantizing the frozen NF4 training base.
+
+The real paired-HF qualifier in `scripts/qualify_qwen4b_nf4_export.py` remains
+experimental: it saved a9.08GB dequantized base but failed unchanged live
+unmerged-versus-FP16-merged logits at0.01absolute/relative tolerance. No merged
+checkpoint or separate reload pass is claimed. Two later numeric diagnostics
+were censored by a900-second cold-load deadline and an explicit operator stop;
+neither supplies a numerical verdict. All source/artifacts, failure receipts
+and service restoration/preservation remain recorded. The new unmerged export
+does not turn that failed merged-HF check into a pass.
