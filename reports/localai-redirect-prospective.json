@@ -142,5 +142,20 @@
     "all_old1876_inputs_unchanged": true,
     "correct_snapshot_layout_actually_executed": true,
     "operator_readonly_models_mount_actually_checked": true
+  },
+  "v3_before_first_model_exposure": {
+    "protocol_sha256": "2dfa56a5694702fbbe2619ee729a6bfa9b1bb2ddf52c7a303a8596fc822aa377",
+    "frozen_inputs": 1890,
+    "v2_terminal_no_actor_no_production_pause": true,
+    "all_old1882_inputs_unchanged": true,
+    "actual_CPU_checkout_preparation_verified_for_both_arms": true,
+    "checks": [
+      "pinned_head_tree",
+      "all40_source_bytes",
+      "actual_excluded_guide",
+      "credential_free_remote",
+      "clean_git_status"
+    ],
+    "clone_removed_from_GPU_controller": true
   }
 }
