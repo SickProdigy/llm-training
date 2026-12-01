@@ -15,3 +15,11 @@ A sensible bounded sequence is:
 5. Compare useful training on the current-tool corpus against its exact original base on independent Hermes/Gitea tasks. Ten components are a seed, and a kernel pass or lower training loss cannot establish better coding.
 
 NF4 may provide a way to investigate a larger trainable base without buying a GPU, but actual full-model fit, stability and agent benefit remain unproven. The 2070/5080 options still require inventory and actual qualification on those PCs.
+
+## December1 wheel admission, CPU inspection only
+
+The [official PyPI0.50.2 release metadata](https://pypi.org/pypi/bitsandbytes/0.50.2/json) pins `bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl` at43,139,553bytes, SHA256 `55348a9a4a21bfd99cf8c7b32fe67b4030ae5c2a05738e03c1747f65fa6ec283`. The downloaded bytes match; ZIP inspection confirms `libbitsandbytes_cuda126.so` is present. [Admission evidence](../reports/p100-nf4-wheel-admission.json) records all packaged shared libraries and the storage reserve.
+
+The wheel is retained in the ignored `docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/p100-nf4-wheel-admission-20261201` directory on the same filesystem as llama.cpp. It was not installed or imported; no existing environment, production image, driver or training checkpoint was changed. Compiledsm60target support, actual P100 kernels, finite training updates, save/resume and full-model fit remain unqualified. CUDA126in a filename is insufficient evidence.
+
+The official installation table was rechecked onDecember1 and still lists sm60 for LinuxCUDA11.8–12.6, separately from newer toolkit targets. Next use only an isolated derivative of the already qualified cu126 environment, pin this wheel, then run the bounded kernel/update/resume control on an idle GPU. Do not cohost it with inference. No additional model download is needed for that tiny control.

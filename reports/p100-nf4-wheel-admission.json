@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-01",
+  "version": "0.50.2",
+  "filename": "bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+  "bytes": 43139553,
+  "sha256": "55348a9a4a21bfd99cf8c7b32fe67b4030ae5c2a05738e03c1747f65fa6ec283",
+  "source_metadata": "https://pypi.org/pypi/bitsandbytes/0.50.2/json",
+  "wheel_url": "https://files.pythonhosted.org/packages/a5/6e/e4e8b75716dbe5e50964f070266e06f4e6806ce051bfb97f52ee162b9310/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl",
+  "requires_python": ">=3.10",
+  "libraries": [
+    {
+      "name": "bitsandbytes/libbitsandbytes_cpu.so",
+      "bytes": 63464
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_cuda118.so",
+      "bytes": 21879184
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_cuda121.so",
+      "bytes": 21580176
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_cuda124.so",
+      "bytes": 21294432
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_cuda126.so",
+      "bytes": 21382936
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_cuda128.so",
+      "bytes": 26535848
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_cuda130.so",
+      "bytes": 3901168
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_cuda132.so",
+      "bytes": 3984920
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_rocm64.so",
+      "bytes": 1119504
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_rocm70.so",
+      "bytes": 1164560
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_rocm71.so",
+      "bytes": 1164560
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_rocm714.so",
+      "bytes": 1353120
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_rocm715.so",
+      "bytes": 1365360
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_rocm72.so",
+      "bytes": 1230096
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_xpu2025.so",
+      "bytes": 320024
+    },
+    {
+      "name": "bitsandbytes/libbitsandbytes_xpu2026.so",
+      "bytes": 303496
+    }
+  ],
+  "cuda126_library_present": true,
+  "compiled_sm60_verified": false,
+  "package_imported_or_installed": false,
+  "GPU_kernel_executed": false,
+  "training_started": false,
+  "runtime_qualified": false,
+  "actual_wheel_hash_verified_against_PyPI": true,
+  "storage_free_bytes": 118781833216,
+  "storage_floor_bytes": 107374182400,
+  "next": "Inspect actual binary target support in isolated cu126 environment; on idle P100 only, qualify tiny NF4 forward/backward and exact LoRA save/resume before any full checkpoint load. No production environment changes.",
+  "storage_location": "docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/p100-nf4-wheel-admission-20261201",
+  "production_or_qualified_environment_modified": false,
+  "inference_cohosting_training": false
+}
