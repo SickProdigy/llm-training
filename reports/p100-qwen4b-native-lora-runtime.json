@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-01",
+  "classification": "Native P100 unmerged LoRA application and synthetic tool/history compatibility; no agent-quality claim",
+  "passed": true,
+  "backend_image": "sha256:8d309e401606284f86878613fe0a4a3702f7180104866992bca34b9d8edd9a63",
+  "base_sha256": "cef0ee8746b779298154f79f42eb00785178e6d9209b682c6f4a3eab79a0ae6c",
+  "adapter_sha256": "8493a327bc5fe07fd52ce0458e97c6eea25a83c595c21f11f90f663c67b82100",
+  "base_lineage": "Original-source Q6, distinct from dequantized effective NF4 training base",
+  "adapter_training": "Actual two-update NF4 FP32 rank16 adapter; mechanics qualification, no useful pilot trained",
+  "runtime": {
+    "GPU_layers": 33,
+    "total_layers": 33,
+    "context": 98304,
+    "KV": "f16",
+    "batch": 512,
+    "ubatch": 64,
+    "thinking_enabled": false,
+    "max_output_tokens": 512
+  },
+  "numerical_control": {
+    "scales": [
+      0,
+      1,
+      0
+    ],
+    "scale0_repeat_exact": true,
+    "scale1_changes_top20_token_distribution": true,
+    "shared_top20_tokens": 19,
+    "max_shared_logprob_difference": 0.06087231636047363
+  },
+  "synthetic_tools": {
+    "structured_lookup": true,
+    "result_completion": true,
+    "dependent_history": true
+  },
+  "resources": {
+    "max_sampled_aggregate_memory_bytes": 1730195456,
+    "max_swap_bytes": 0,
+    "min_free_bytes": 108455124992,
+    "storage_reserve_bytes": 107374182400,
+    "GPU_VRAM_peak_measured": false
+  },
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "production_configuration_changed": false,
+  "agent_quality_gain_qualified": false,
+  "failed_first_harness": {
+    "stage": "Pre-exposure file hash",
+    "OOMKilled": true,
+    "cause": "read_bytes loaded full base into512MiB supervisor",
+    "service_pause_or_model_request": false,
+    "correction": "Stream file hash in separately registered v2; old evidence retained"
+  },
+  "evidence_sha256": {
+    "controller.py": "ff5839bf32f66a283d576f188bf87a4305e7b7fad3d1f6338163d967692050eb",
+    "protocol.json": "bd9fca168501d456c431b04c3373a44bc36874269886bb367a3d4bdc601b94a6",
+    "run/result.json": "d99366ab04af47ff30625d9e91b0061edf6bcab059e1f9b87169dbc15d825a9b",
+    "run/preservation.json": "105a4d868a76e632977477ae59cba64ff1f6b45164508d4c2ff7247aae715a9e",
+    "run/episode/cleanup.json": "d0111386ae02a29c0551de63d0549b9f2b7434a450b9dc27dd295ba1192017c6"
+  },
+  "next": "Collect broader successful current-interface trajectories; portable training mode/pilot and fresh held-out base-versus-adapter coding/Gitea evaluation. Merged-HF route remains failed."
+}
