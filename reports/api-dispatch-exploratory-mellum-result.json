@@ -222,6 +222,6 @@
   "training_excluded_families": 11,
   "training_guard_commit": "8a5fe06",
   "no_download_training_or_owner_default_change": true,
-  "paired_35B": "Live; no outcome yet",
-  "interpretation": "More visible local development than primary baselines, but not a correct repair or workflow win. Sampler/thinking/output limits differ; not weights-only or a causal context comparison."
+  "interpretation": "More visible local development than primary baselines, but not a correct repair or workflow win. Sampler/thinking/output limits differ; not weights-only or a causal context comparison.",
+  "paired_35B": "Completed; partial queued cancellation but incorrect running/race behavior, failing authored test, no publication"
 }

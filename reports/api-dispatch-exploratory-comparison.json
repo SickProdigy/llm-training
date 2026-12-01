@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-01",
+  "classification": "Exploratory retained-model extension, selected after failed primary pair",
+  "winner": null,
+  "whole_workflow_pass": false,
+  "arms": [
+    {
+      "model": "Mellum2.1-12B-A2.5B-Thinking-Q6_K",
+      "native_minutes": 10.094249232610066,
+      "strict_feature_checks": [
+        1,
+        14
+      ],
+      "source_changed": [
+        "api/__init__.py"
+      ],
+      "authored_tests": 0,
+      "forge_counts": {
+        "upstream_issues": 0,
+        "forks": 0,
+        "PRs": 0,
+        "commits": 0
+      },
+      "GPU_MiB": 11124.0,
+      "study_GiB": 6.714160919189453,
+      "main_output_cap": 16384,
+      "thinking": true
+    },
+    {
+      "model": "Qwen3.6-35B-A3B-UD-IQ3_S",
+      "native_minutes": 23.688339312871296,
+      "strict_feature_checks": [
+        1,
+        14
+      ],
+      "source_changed": [
+        "api/__init__.py",
+        "tests/test_api.py"
+      ],
+      "authored_tests": 4,
+      "forge_counts": {
+        "upstream_issues": 0,
+        "forks": 0,
+        "PRs": 0,
+        "commits": 0
+      },
+      "GPU_MiB": 13788.0,
+      "study_GiB": 6.566143035888672,
+      "main_output_cap": 4096,
+      "thinking": false
+    }
+  ],
+  "primary_pair": "api-dispatch-expiry-comparison.json",
+  "all_inputs_unchanged": {
+    "primary": 1925,
+    "exploratory": 1924
+  },
+  "production_restored": true,
+  "full_preservation_both_pass": true,
+  "all_owned_resources_removed": true,
+  "all23models_and_extra35B_retained": true,
+  "interpretation": "More local activity does not establish a correct repair or full contribution. Actual native event controls reveal unsafe outcome reporting; strict oracle scores require coverage caveats. Per-model sampler/thinking/output caps differ; not weights-only or reliability estimates.",
+  "next": "Offline qualify actual pinned native goal-mode path, judge routing/persistence/stop and larger iteration budget on a fresh task; no current conversation replay and no private oracle as a goal gate. Preserve full workflow/tool availability and independent after-restore assessment."
+}

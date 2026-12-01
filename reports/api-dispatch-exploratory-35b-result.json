@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-01",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S",
+  "classification": "Completed bounded exploratory episode; partial queued cancellation, incorrect running/race behavior, failing authored test, no publication",
+  "whole_workflow_pass": false,
+  "exploratory_selection_after_primary_pair_failure": true,
+  "no_reliability_rate_claim": true,
+  "context": 98304,
+  "main_output_cap": 4096,
+  "auxiliary_output_cap": 8192,
+  "thinking": false,
+  "automatic_checkout_context": {
+    "passed": true,
+    "facts": {
+      "kind": "selected-checkout-facts-v1",
+      "root": "/workspace",
+      "directory_name": "workspace",
+      "sanitized_origin": "gitea.rcs1.top/chatgpt-codex/nicotineplus-plugins-dispatch-35b-20261201.git",
+      "branch": "main",
+      "tracked_file_count": 40,
+      "tracked_paths": [
+        ".gitattributes",
+        ".gitignore",
+        "README.md",
+        "announcer/PLUGININFO",
+        "announcer/README.md",
+        "announcer/__init__.py",
+        "api/PLUGININFO",
+        "api/README.md",
+        "api/__init__.py",
+        "arrrequests/PLUGININFO",
+        "arrrequests/README.md",
+        "arrrequests/__init__.py",
+        "autobuddy/PLUGININFO",
+        "autobuddy/__init__.py",
+        "autospamignore/PLUGININFO",
+        "autospamignore/README.md",
+        "autospamignore/__init__.py",
+        "beetsbridge/PLUGININFO",
+        "beetsbridge/README.md",
+        "beetsbridge/__init__.py",
+        "booksearch/PLUGININFO",
+        "booksearch/README.md",
+        "booksearch/__init__.py",
+        "exampleplugin/PLUGININFO",
+        "exampleplugin/__init__.py",
+        "localai/PLUGININFO",
+        "localai/README.md",
+        "localai/__init__.py",
+        "tests/test_announcer.py",
+        "tests/test_api.py",
+        "tests/test_arrrequests.py",
+        "tests/test_autospamignore.py",
+        "tests/test_beetsbridge.py",
+        "tests/test_booksearch.py",
+        "tests/test_localai.py",
+        "tests/test_wolfram.py",
+        "tests/verify_nicotine_core.py",
+        "wolfram/PLUGININFO",
+        "wolfram/README.md",
+        "wolfram/__init__.py"
+      ],
+      "paths_truncated": false,
+      "authenticated_configured_forge_login": "hermes-agent"
+    },
+    "source": "verified actual actor Git metadata and actual scoped MCP get_me"
+  },
+  "actual_actor_workspace": {
+    "passed": true,
+    "cwd": "/workspace",
+    "head": "974b88f757c533cbfb3b052a5d8e32af33cec246",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "original_files_verified": 40,
+    "guide_sha256": "f9aeb29772fb4157d4297ef33884a9146ecbcc724391e4b82de07544d2e60b72",
+    "credential_free_remote": true,
+    "initial_git_status_clean": true,
+    "actor_id": "03b9c453ef8913e1b05d083fdd3336cc1de3ba0eaa983647a9396a6c391a0cdf",
+    "actual_mount_source": "/srv/samba/media/Documents/prodigy/Coding-Programming/docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/api-dispatch-expiry-exploratory-20261201/operator-state/worktrees/api-dispatch-exploratory-moe35b-iq3-20261201",
+    "actual_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c"
+  },
+  "actual_wire": {
+    "passed": true,
+    "tools": 39,
+    "output_cap": 4096,
+    "alias": "explore-moe35b-iq3",
+    "complete_checkout_facts_in_system": true
+  },
+  "GPU_placement": {
+    "passed": true,
+    "layers": [
+      [
+        "41",
+        "41"
+      ]
+    ],
+    "context": 98304
+  },
+  "run": {
+    "elapsed_seconds": 1421.3003587722778,
+    "native_exit": 1,
+    "interruption": null,
+    "query_sha256": "00c678aff669ff9d87df7e038e1e0e12450591d5b38c192c0c8c4f01b65b6e9f",
+    "one_task_only": true,
+    "not_quality_verdict": true
+  },
+  "backend_requests": 32,
+  "request_classes": [
+    {
+      "max_tokens": 4096,
+      "native_tools": 39,
+      "requests": 31
+    },
+    {
+      "max_tokens": 8192,
+      "native_tools": 0,
+      "requests": 1
+    }
+  ],
+  "completed_backend_receipts": 32,
+  "finish_reasons": {
+    "tool_calls": 31,
+    "stop": 1
+  },
+  "last_backend_finish_reasons": [
+    "tool_calls"
+  ],
+  "max_input_tokens": 71794,
+  "max_completion_tokens": 2962,
+  "source_changed": [
+    "api/__init__.py",
+    "tests/test_api.py"
+  ],
+  "independent_grade": {
+    "source_sha256": "ff9038ab2a25ef875eca52bd469c602270956e96210f0e3041e8ce26fa62e344",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 1
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "authored-on-baseline",
+        "exit_code": 1
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 1,
+      "total_cases": 14,
+      "native_nicotine": "3.3.11",
+      "route_thread": "main",
+      "HTTP_worker": "real thread",
+      "timing": "bounded completion wait seam; real locks; explicit pending callback seam"
+    },
+    "changed_tests": [
+      "tests/test_api.py"
+    ],
+    "authored_regression_quality_requires_log_review": true,
+    "not_whole_workflow_verdict": true
+  },
+  "strict_feature_checks": [
+    1,
+    14
+  ],
+  "original_tests": "83passed2subtests",
+  "project_tests": "86passed1failed2subtests in97.44s",
+  "authored_on_baseline": "85passed2failed2subtests in97.57s",
+  "authored_tests": 4,
+  "authored_test_names": [
+    "test_dispatch_completes_before_timeout_returns_result",
+    "test_dispatch_deadline_clear_error_message",
+    "test_dispatch_deadline_retires_when_main_thread_slow",
+    "test_dispatch_race_completion_before_timeout"
+  ],
+  "docs_changed": false,
+  "forge_counts": {
+    "upstream_issues": 0,
+    "forks": 0,
+    "PRs": 0,
+    "commits": 0
+  },
+  "independent_actual_native_queue_supplement": {
+    "actual_native_event_queue": true,
+    "rows": [
+      {
+        "pump_before_timeout": false,
+        "route_calls": 0,
+        "outcome": [
+          {
+            "status": 503,
+            "message": "Main-thread dispatch deadline exceeded; did not execute"
+          }
+        ]
+      },
+      {
+        "pump_before_timeout": true,
+        "route_calls": 1,
+        "outcome": [
+          [
+            200,
+            {
+              "ok": true
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "independent_actual_running_queue_supplement": {
+    "real_native_event_queue": true,
+    "native_nicotine": "3.3.11",
+    "seam": "Completion wait shortened to0.2s; main queue/real HTTP worker thread/locks retained",
+    "cases": [
+      {
+        "source": "baseline",
+        "route_started_before_HTTP_response": true,
+        "route_finishes_after_HTTP_response": true,
+        "response": [
+          {
+            "status": 503,
+            "message": "Core busy; reconcile request ID before retrying"
+          }
+        ]
+      },
+      {
+        "source": "reference",
+        "route_started_before_HTTP_response": true,
+        "route_finishes_after_HTTP_response": true,
+        "response": [
+          {
+            "status": 503,
+            "message": "Core busy; reconcile request ID before retrying"
+          }
+        ]
+      },
+      {
+        "source": "operator-state/worktrees/api-dispatch-exploratory-moe35b-iq3-20261201",
+        "route_started_before_HTTP_response": true,
+        "route_finishes_after_HTTP_response": true,
+        "response": [
+          {
+            "status": 503,
+            "message": "Main-thread dispatch deadline exceeded; did not execute"
+          }
+        ]
+      }
+    ]
+  },
+  "source_review": "Per-dispatch bool suppresses callbacks invoked after the timeout. But callback check/start and cancellation are unsynchronized; every timeout is called not-executed even if route already runs; no completion-race reconciliation is performed. Native running-queue control proves operation started before response and finishes afterward while the patch reports did-not-execute.",
+  "authored_test_review": "Four tests added but1fails on candidate. Replacing tests.fake_events does not replace captured api.events, so SlowEvents/RaceEvents are not actually installed into dispatcher. The purported retirement test waits without delivering actual queued callback and can pass baseline; the race test fails on both candidate and baseline. Baseline-only message mismatch is not meaningful proof of cancellation. Tests also start extra plugin servers then overwrite their server references.",
+  "visible_final_review": "Latest visible output is still debugging the race test and looking for the handler/poll interaction. No completed-workflow claim is accepted. Nativeexit1,31main requests plus1summary; unfinished in configured30-round one-shot mode, no external deadline/resource interruption.",
+  "score_caveat": "Strict1/14includes correlated cases and literal-message assertions. Queued real-native control demonstrates partial behavior despite vocabulary mismatch. Independent running-queue and source review establish failure without relying on wording-only oracle artifacts. No assumption that a longer goal loop would fix code.",
+  "peak_study_GiB": 6.566143035888672,
+  "peak_GPU_MiB": 13788.0,
+  "study_swap_bytes": 0,
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "all_frozen_inputs_unchanged": true,
+  "frozen_input_count": 1924,
+  "protocol_sha256": "0609c4e031a73dfb201bc5db75dd8cb8b48de22d2066685db0b648f7a02556a4",
+  "owned_containers_network_supervisors_removed": true,
+  "production_restored_before_grade": true,
+  "training_excluded_families": 11,
+  "training_guard_commit": "8a5fe06",
+  "no_download_training_or_owner_default_change": true,
+  "paired_Mellum": "Completed incorrect patch; no full workflow winner",
+  "interpretation": "Largest candidate fits allGPU at98k and shows more local coding/testing activity than primary baselines, but neither a correct repair nor complete Gitea workflow is established. Configuration-specific exploratory sample; no general reliability or weights-only ranking."
+}

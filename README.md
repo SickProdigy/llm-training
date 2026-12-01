@@ -1,6 +1,6 @@
 # Hermes tool training
 
-[Mellum Thinking exploratory result](reports/api-dispatch-exploratory-mellum-result.json): an actual native event-queue check disproves its claimed queued-operation retirement. Original tests pass but no regression test/docs/publication is added; strict feature score1/14. Failed patch remains excluded from training. Production preservation/restoration and cleanup pass for this arm;35B is live.
+[Retained-model extension completed](reports/api-dispatch-exploratory-comparison.json): neither Mellum Thinking nor35BIQ3 completes the full workflow.35Badds4tests but1fails and reports already-running work as not-executed; no docs or publication. Original83tests+2subtests pass for both. Production/full preservation and exact cleanup pass; no live study jobs or model promotion. A [read-only native-goal source audit](reports/native-goal-mode-source-audit.json) identifies a distinct continuation path to qualify offline on a fresh task; its benefit is unproven. Failed/held-out outcomes remain excluded from SFT/loss.
 
 [Automatic-context pair completed](reports/api-dispatch-expiry-comparison.json): neither MiMoQ6 nor VibeQ4 completes the full workflow. Both leave baseline4/14unchanged, with no code/tests/publication, despite verified project facts, forge identity and full39tools. Production/full preservation and exact cleanup pass. No useful training gain or model promotion. Eleven benchmark families stay excluded from SFT/loss; all90software tests pass.
 

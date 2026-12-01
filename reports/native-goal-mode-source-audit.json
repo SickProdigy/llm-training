@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-01",
+  "classification": "Read-only installed-source audit; no native-goal model trial or qualification yet",
+  "evaluator_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c",
+  "source_sha256": {
+    "cli_single_query.py": "ee524db7ce7c6ff1e5e79a8ff47c3c0e8c6b72e37a55364231b9d6e29c6f9903",
+    "cli.py": "f15639d9cfa2faa6702c34f1d66393974b8d97566a88d42203043cf294d1974a",
+    "main.py": "89b443a578c40e7f365e22c320af2acda549807b94b8738ce278aac2b8bfaee1",
+    "goals.py": "b8b09031a1290224753a4cb5ec34aa3e0562c9b7dcc38a4f7d9b7c312f79aaeb"
+  },
+  "current_test_invocation": [
+    "hermes",
+    "chat",
+    "--cli",
+    "--oneshot",
+    "-Q",
+    "--query-file",
+    "-",
+    "--in",
+    "/workspace",
+    "--accept-hooks"
+  ],
+  "current_agent_max_turns": 30,
+  "current_goal_worker_environment_enabled": false,
+  "installed_source_findings": [
+    "main.cmd_chat forwards one-shot settings to cli.main.",
+    "cli.main routes query mode through cli_single_query._run_single_query_mode.",
+    "Quiet single-query goal continuation is conditional on HERMES_KANBAN_GOAL_MODE being1 and initial exit code0.",
+    "The native continuation helper looks up a real Kanban task/run identity and takes acceptance text from its title/body.",
+    "A failed/unfinished first turn is intentionally not allowed to enter goal continuation; simply setting goals.max_turns does not remove the initial iteration limit."
+  ],
+  "hypothesis": "A properly qualified native goal-worker path and more realistic inner iteration budget may improve unfinished tests/docs/forge fulfillment on a NEW task. This does not establish that model-generated code becomes correct.",
+  "required_controls_before_model_trial": [
+    "Use canonical isolated task/claim lifecycle; do not fabricate authorization or bypass expired/lost claim gates.",
+    "Actual native CLI scripted-endpoint control for first turn, local judge routing, same-session continuation, done/blocked/budget stop and public quality gates.",
+    "Explicit no-real-model/no-forge-mutation/no-production-change controls and exact owned cleanup.",
+    "Retain full39tool availability and complete code/test/issue/fork/PR task scope; declare any added native tools/config changes.",
+    "Use a fresh task family and predeclare budgets/configuration arms before model exposure. No completed-case replay.",
+    "Never expose private grading oracle/reference or use them as goal gates/hints. Goal judge completion is not an independent correctness verdict."
+  ],
+  "upstream_primary_sources": [
+    "https://hermes-agent.nousresearch.com/docs/user-guide/features/goals",
+    "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/goals.md",
+    "https://mini-swe-agent.com/latest/reference/agents/default/"
+  ],
+  "production_changed": false,
+  "training_started": false,
+  "actual_model_benefit_proven": false
+}
