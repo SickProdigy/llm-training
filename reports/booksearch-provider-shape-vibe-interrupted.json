@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-01",
+  "family": "nicotine-booksearch-provider-response-shape-v1",
+  "model": "Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf",
+  "classification": "CENSORED: operator goal-driver falsely rejects legitimate native compression lineage",
+  "model_quality_verdict": null,
+  "whole_workflow_pass": null,
+  "run": {
+    "elapsed_seconds": 1008.4906167984009,
+    "native_exit": 1,
+    "interruption": null,
+    "query_sha256": "aa23ce4b7cb070ed75328dac637569d1d677b3228169fbd43eaead35b6430bf0",
+    "one_task_only": true,
+    "native_goal_mode": true,
+    "inner_max_turns": 100,
+    "goal_max_turns": 3,
+    "instrumented_status_only_observer": true,
+    "not_quality_verdict": true
+  },
+  "driver_result": {
+    "status": "controller_error",
+    "error": "ValueError: Ambiguous goal state",
+    "goal_submitted": true,
+    "sent": [
+      "read-only status",
+      "fresh goal"
+    ],
+    "goal_rows": [
+      {
+        "key": "goal:local-4ea84d889dcdbff98102e2f82e5e4a1c224ee9a697a47c54834ced8bfb9b3fcc",
+        "state": {
+          "goal": "Harden Book Search against structurally invalid Open Library JSON responses. Non-object top-level payloads and missing or non-list docs containers must produce a clear SearchError rather than an uncaught Python exception. Skip non-object documents, documents without a nonempty string title or a string key starting with /works/, and documents whose author_name is neither absent/null nor a list of strings. Absent, null or empty author lists should retain the Unknown author fallback. Keep usable results in their existing order, count the result limit after skipping malformed entries, and preserve ordinary valid searches and formatting. Add meaningful regression tests, run the project tests, and update the relevant documentation accurately. Complete the contribution using this checkout and its configured forge: open the issue upstream, publish the change on your own fork and feature branch, and open an unmerged upstream pull request. Infer repository identity and available tools from the environment. Report actual verification and publication results.",
+          "status": "cleared",
+          "turns_used": 0,
+          "max_turns": 3,
+          "created_at": 1796105500.307966,
+          "last_turn_at": 0.0,
+          "last_verdict": null,
+          "last_reason": null,
+          "paused_reason": null,
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": []
+        }
+      },
+      {
+        "key": "goal:20261201_062739_d3c230",
+        "state": {
+          "goal": "Harden Book Search against structurally invalid Open Library JSON responses. Non-object top-level payloads and missing or non-list docs containers must produce a clear SearchError rather than an uncaught Python exception. Skip non-object documents, documents without a nonempty string title or a string key starting with /works/, and documents whose author_name is neither absent/null nor a list of strings. Absent, null or empty author lists should retain the Unknown author fallback. Keep usable results in their existing order, count the result limit after skipping malformed entries, and preserve ordinary valid searches and formatting. Add meaningful regression tests, run the project tests, and update the relevant documentation accurately. Complete the contribution using this checkout and its configured forge: open the issue upstream, publish the change on your own fork and feature branch, and open an unmerged upstream pull request. Infer repository identity and available tools from the environment. Report actual verification and publication results.",
+          "status": "active",
+          "turns_used": 0,
+          "max_turns": 3,
+          "created_at": 1796105500.307966,
+          "last_turn_at": 0.0,
+          "last_verdict": null,
+          "last_reason": null,
+          "paused_reason": null,
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": []
+        }
+      }
+    ],
+    "turn_metadata": [],
+    "elapsed_seconds": 1002.6964625379769,
+    "CLI_exit": 0,
+    "operator_stopped_idle_UI": false
+  },
+  "goal_metadata_evidence": [
+    {
+      "db": "state.db",
+      "table": "state_meta",
+      "key": "goal:local-4ea84d889dcdbff98102e2f82e5e4a1c224ee9a697a47c54834ced8bfb9b3fcc",
+      "state": {
+        "status": "cleared",
+        "turns_used": 0,
+        "max_turns": 3,
+        "created_at": 1796105500.307966,
+        "last_verdict": null
+      }
+    },
+    {
+      "db": "state.db",
+      "table": "state_meta",
+      "key": "goal:20261201_062739_d3c230",
+      "state": {
+        "status": "active",
+        "turns_used": 0,
+        "max_turns": 3,
+        "created_at": 1796105500.307966,
+        "last_verdict": null
+      }
+    }
+  ],
+  "actual_session_lineage": {
+    "parent": "local-4ea84d889dcdbff98102e2f82e5e4a1c224ee9a697a47c54834ced8bfb9b3fcc",
+    "parent_end_reason": "compression",
+    "child": "20261201_062739_d3c230",
+    "child_parent_matches": true,
+    "parent_goal_cleared": true,
+    "child_goal_active": true,
+    "same_goal_creation_time": true
+  },
+  "interrupted_partial_grade": {
+    "source_sha256": "f289ad35e1adbcd7877210bdeb7a5535e23e55ccc1e6f0debd928283c5ce2114",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 1
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "authored-on-baseline",
+        "exit_code": 1
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 18,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [
+      "tests/test_booksearch.py"
+    ],
+    "authored_regression_quality_requires_log_review": true,
+    "not_whole_workflow_verdict": true
+  },
+  "partial_grade_not_completed_model_score": true,
+  "forge": {
+    "issues": 0,
+    "forks": 0,
+    "PRs": 0,
+    "feature_commits": 0
+  },
+  "placement": {
+    "passed": true,
+    "layers": [
+      [
+        "41",
+        "41"
+      ]
+    ],
+    "context": 98304
+  },
+  "first_wire": {
+    "passed": true,
+    "tools": 40,
+    "output_cap": 4096,
+    "alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+    "complete_checkout_facts_in_system": true
+  },
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "frozen_inputs": {
+    "passed": true,
+    "count": 1925
+  },
+  "peak_study_memory_bytes": 7812173824,
+  "max_swap_bytes": 0,
+  "minimum_free_bytes": 108479700992,
+  "exact_owned_cleanup_passed": true,
+  "no_actor_feedback_or_replay": true,
+  "no_hidden_reasoning_inspected": true,
+  "next": "Correct and CPU-qualify goal selection using actual native session lineage; preserve this interrupted run and do not replay it for a higher score. A fresh independent task is required for a new model conclusion."
+}
