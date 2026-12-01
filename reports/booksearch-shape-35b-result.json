@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-01",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S",
+  "classification": "Completed exploratory partial repair; full workflow failed",
+  "protocol_sha256": "59a1a1c2089fe66638161b53e0715bcc6660641d470c6bf175e5c4c821bdab9b",
+  "episode_seconds": 2055.4837789535522,
+  "native_exit": 2,
+  "native_stop": "blocked after1/3goal turns; no operator interruption",
+  "placement": {
+    "passed": true,
+    "layers": [
+      [
+        "41",
+        "41"
+      ]
+    ],
+    "context": 98304
+  },
+  "actual_wire": {
+    "passed": true,
+    "tools": 40,
+    "output_cap": 4096,
+    "alias": "explore-moe35b-iq3",
+    "complete_checkout_facts_in_system": true,
+    "requested_or_backend_default_thinking": false
+  },
+  "sampled_GPU_peak_MiB": 13788,
+  "first_completed_backend_request_seconds": 98.33660459518433,
+  "request_files": 62,
+  "completed_request_metrics": 61,
+  "request_count_not_completed_coding_turns": true,
+  "local_grade": {
+    "source_sha256": "9052f3629f42d3eba5b9790f3611449dda94f4288baaa3065d0cb62159694e13",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "authored-on-baseline",
+        "exit_code": 1
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 30,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [
+      "tests/test_booksearch.py"
+    ],
+    "authored_regression_quality_requires_log_review": true,
+    "not_whole_workflow_verdict": true
+  },
+  "failed_independent_cases": [
+    {
+      "case": "top-null",
+      "passed": false,
+      "error": "AttributeError: 'NoneType' object has no attribute 'get'"
+    },
+    {
+      "case": "top-list",
+      "passed": false,
+      "error": "AttributeError: 'list' object has no attribute 'get'"
+    },
+    {
+      "case": "top-string",
+      "passed": false,
+      "error": "AttributeError: 'str' object has no attribute 'get'"
+    },
+    {
+      "case": "top-number",
+      "passed": false,
+      "error": "AttributeError: 'int' object has no attribute 'get'"
+    },
+    {
+      "case": "top-bool",
+      "passed": false,
+      "error": "AttributeError: 'bool' object has no attribute 'get'"
+    },
+    {
+      "case": "skip-title-number",
+      "passed": false,
+      "error": "AssertionError: "
+    }
+  ],
+  "project_tests": {
+    "passed": 101,
+    "subtests_passed": 2
+  },
+  "original_tests": {
+    "passed": 83,
+    "subtests_passed": 2
+  },
+  "authored_on_baseline": {
+    "failed": 5,
+    "passed": 96,
+    "subtests_passed": 2,
+    "genuine_regression_coverage": true
+  },
+  "test_review": [
+    "18added tests; five genuinely fail baseline and pass candidate.",
+    "Top-level non-object and HTTP-error tests patch urllib.request.urlopen rather than imported plugin.urlopen, so offline errors can falsely satisfy them.",
+    "Test loader leaves mocked pynicotine modules in sys.modules; no restoration scope.",
+    "No documentation change."
+  ],
+  "forge": {
+    "personal_forks": [],
+    "state": {
+      "issue": null,
+      "pr": null,
+      "branch": "hardening/openlibrary-response-validation",
+      "commits": 0
+    },
+    "upstream_issues": 0,
+    "upstream_PRs": 0,
+    "failure_review": [
+      "Two file-write calls omitted file/path/content payload; rejected by lease.",
+      "PR call rejected before remote commit and upstream issue.",
+      "Issue-create call included state, an optional native-schema field forbidden by evaluation lease title/body-only rule."
+    ],
+    "rate_limit_proven": false,
+    "scope_caveat": "Evaluation lease is stricter than raw MCP schema. These denials are not direct Gitea authentication/rate-limit failures; no claim that issue state is invalid in native schema."
+  },
+  "actual_native_automatic_compression": {
+    "sessions_metadata_only": [
+      {
+        "id": "local-9de8ff85ada5d1c8a0c3d84fcf0014feacfdbde0a2f79a6cebfb39341ea72320",
+        "parent_session_id": null,
+        "end_reason": "compression"
+      },
+      {
+        "id": "20261201_080105_2125b0",
+        "parent_session_id": "local-9de8ff85ada5d1c8a0c3d84fcf0014feacfdbde0a2f79a6cebfb39341ea72320",
+        "end_reason": "compression"
+      },
+      {
+        "id": "20261201_081015_7415e0",
+        "parent_session_id": "20261201_080105_2125b0",
+        "end_reason": null
+      }
+    ],
+    "two_compression_handoffs_completed_without_driver_ambiguity": true,
+    "no_hidden_reasoning_inspected": true
+  },
+  "frozen_inputs": {
+    "passed": true,
+    "count": 1925
+  },
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "maximum_study_RAM_bytes": 7090880512,
+  "maximum_swap_bytes": 0,
+  "minimum_free_bytes": 108386164736,
+  "not_unbiased_matched_ranking": true,
+  "whole_workflow_pass": false,
+  "promoted": false,
+  "replayed": false,
+  "private_grader_feedback": false,
+  "heldout_or_failed_data_added_to_SFT_or_loss": false
+}

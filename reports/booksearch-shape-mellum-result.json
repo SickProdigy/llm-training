@@ -98,7 +98,8 @@
       }
     ],
     "model_blocker_claim": "Authentication blocked pushing branch and opening PR",
-    "assessment": "Recorded results show malformed issue arguments and a wrong repository, not an authentication failure. Guard rejects writes before any remote mutation."
+    "assessment": "Recorded calls fail the evaluation lease (missing issue body and mistyped repo); no direct Gitea authentication refusal is established.",
+    "scope_caveat": "Body is required by this evaluation lease, while native schema does not necessarily require it on create. Denials are evaluation-policy failures, not proof of server authentication failure or invalid native MCP schema."
   },
   "frozen_inputs": {
     "passed": true,
