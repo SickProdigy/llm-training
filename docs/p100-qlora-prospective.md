@@ -1,6 +1,6 @@
 # P100 NF4 and QLoRA qualification
 
-The existing CUDA12.6/bitsandbytes0.49.0 stack passes tiny physical NF4 forward/backward, finite FP32 adapter updates and separate-process checkpoint/resume on the P100. Full pretrained quantized-model loading, intended-context fit and useful agent quality remain unqualified. The main trainer still rejects QLoRA.
+The existing CUDA12.6/bitsandbytes0.49.0 stack passes tiny physical NF4 forward/backward, finite FP32 adapter updates and separate-process checkpoint/resume on the P100. The retained pretrained4B NF4 loader now passes GPU-only placement and FP32 LoRA checks. Intended-context optimizer/save-resume fit and useful agent quality remain unqualified. The main trainer still rejects QLoRA.
 
 ## Qualified evidence
 
@@ -29,9 +29,21 @@ The [optional0.50.2 wheel admission](../reports/p100-nf4-wheel-admission.json) r
 
 ## Remaining gates
 
-1. Qualify the already retained pretrained4B HF checkpoint's NF4 loader and placement, exact frozen-base identity, LoRA targets, FP16 compute/scaling and prepared-token masks.
+1. The [retained pretrained4B NF4 loader](../reports/p100-qwen4b-nf4-loader-qualification.json) now passes source/mask admission, correct vision/head exclusions, GPU-only placement and64FP32LoRA tensors. Actual optimizer/scaling and full-window behavior remain next.
 2. Measure the intended4096-token forward/backward, finite optimizer updates and checkpoint/resume, including actual GPU and aggregate host-memory peaks. Do not infer fit from the tiny matrix or the separate FP16 recipe.
 3. Only then consider a larger HF base after storage and hardware admission. Budget source, merge/export and work files above100GiB reserves; do not download a larger checkpoint from an estimate alone.
 4. Train on broader reviewed demonstrations, merge into the exact original base, qualify GGUF export/runtime and compare fresh independent Hermes/Gitea behavior against a matching baseline. The ten-component seed and lower loss alone cannot prove useful specialization.
 
 NF4 training uses HF checkpoints, not GGUF weights. The2070/5080 alternatives still need inventory and actual qualification on those PCs. Never cohost training with production inference.
+
+## Retained full4B loader passes
+
+[Physical loader receipt](../reports/p100-qwen4b-nf4-loader-qualification.json):248text linear modules use NF4 with FP16 compute,98vision linear modules and the language head are excluded, and all parameters including64FP32LoRA tensors stay on CUDA0. Peak Torch allocated/reserved memory is6.51/6.62GiB. This is loader memory, not a4096-token training peak. No optimizer update runs in this probe.
+
+The first GPU attempt loaded weights but failed its exclusion guard: the installed Transformers matcher treats a bare `visual` pattern differently from the nested `model.visual` prefix. The original failure is preserved. A CPU instance of the actual architecture on the meta device verifies corrected exclusions before the successful GPU attempt. All nine training and one development-loss record pass the existing4096-token masks/source admission; no benchmark data is introduced.
+
+The [standalone probe](../scripts/qualify_qwen4b_nf4_loader.py) and [reference policy](../experiments/p100-cu126/qwen35-4b-nf4-loader.example.json) reproduce the admission/load sequence. Replace the model path with the retained exact snapshot and supply the verified private-data handoff. Its source-manifest pin rejects different files. Run `--phase admit` without GPU device nodes, then `--phase load --admission PATH` only in the reserved-GPU supervisor. The tested policy uses server-local absolute paths; the reference changes only path placeholders. The main trainer remains unchanged and rejects QLoRA.
+
+The successful run spent501seconds importing GPU libraries and41seconds loading the HF weights. Passive device metadata places the installed training environment on rotational device`sdm` and retained weights on non-rotating device`sdh`. File-read waits/counters were observed during import. This supports investigating a byte-identical faster-runtime copy; it is not a GPU-speed or agent-quality measurement. Budget that copy above100GiB reserves, preserve the original environment and verify every copied byte before another test.
+
+The loader uses only retained weights and bounded reports, with an explicit101GiB output-filesystem floor and100GiB Docker-root reserve plus32MiB margin. The generic training/download/export policies remain unchanged at their larger admission floors. Full optimizer/checkpoint output needs its own prospective budget.

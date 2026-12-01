@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-01",
+  "passed": true,
+  "classification": "Actual retained pretrained Qwen3.5-4B NF4 loader and GPU-only FP32 LoRA admission; not optimizer/training-fit qualification",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "identity": {
+    "policy_sha256": "11334b554da94925a4f9bc128bfd2ec26e0b79f6ea323079ee40a262a051359c",
+    "sources_sha256": {
+      "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/scripts/qualify_qwen4b_nf4_loader.py": "69ff99dd0be0e4a9a2648981fd1eedd6b7de6282c856060d184b5817aeb54b60",
+      "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/src/hermes_training/training.py": "9dfffa9409a70077e2cf09e46d7a8e0e43bdb7d86fcbb77a7649dde79e963d0c",
+      "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/src/hermes_training/data.py": "6a6db2b86d89a30490222b75bc22ac871c358c9e6ea3f49f7bd5547de4b6da7f",
+      "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/src/hermes_training/precision.py": "cfc10e2f8b6fb8187e8561588d65f0cffa194b830203089b9b21873a55ee7b25",
+      "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/src/hermes_training/qualification.py": "98c2f41de28215a491274196389d51a5a2a64ec32557f4af6cba4bf8667e5dee",
+      "/media/prodigy/Coding-Programming/Repos/hermes-tool-training/src/hermes_training/loss_backend.py": "451b23daeb456e0055a1e8b69bf9828029e082c275e24ded49fc206c9debd24e"
+    },
+    "packages": {
+      "torch": "2.14.0+cu126",
+      "bitsandbytes": "0.49.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "trl": "1.19.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0"
+    },
+    "dependency_lock": {
+      "file": "experiments/p100-cu126/uv.lock",
+      "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+    },
+    "quantizer_selection_source_sha256": "2b51a367c3f4c2d894c7743fb5701e37a799337eafbd9b2b52075fab1f069318"
+  },
+  "quantization": {
+    "quant_method": "bitsandbytes",
+    "_load_in_8bit": false,
+    "_load_in_4bit": true,
+    "llm_int8_threshold": 6.0,
+    "llm_int8_skip_modules": [
+      "model.visual",
+      "lm_head"
+    ],
+    "llm_int8_enable_fp32_cpu_offload": false,
+    "llm_int8_has_fp16_weight": false,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float16",
+    "bnb_4bit_quant_storage": "uint8",
+    "load_in_4bit": true,
+    "load_in_8bit": false
+  },
+  "quantized_text_linear_modules": 248,
+  "trainable_tensors": 64,
+  "trainable_parameters": 3145728,
+  "all_parameters_on_cuda0": true,
+  "peak_Torch_allocated_bytes": 6993025024,
+  "peak_Torch_reserved_bytes": 7113539584,
+  "CPU_meta_exclusions": {
+    "passed": true,
+    "all_parameters_meta": true,
+    "skip_modules": [
+      "model.visual",
+      "lm_head"
+    ],
+    "excluded_visual_linears": 98,
+    "eligible_text_linears": 248,
+    "no_original_weights_loaded": true
+  },
+  "CPU_admission": {
+    "passed": true,
+    "lengths": {
+      "train": [
+        3644,
+        3679,
+        3743,
+        3811,
+        2386,
+        1635,
+        1196,
+        1866,
+        1798
+      ],
+      "eval": [
+        1199
+      ]
+    },
+    "model_manifest_sha256": "20397440b429f72c1fb29b253021ac9c8dedb1d4a6a8896697f8550f5902be0a",
+    "prepared_manifest_sha256": "d4086c12a2b6849179dfd23b81ac498cc300af02882ed0dc77be0467be2a2891",
+    "tokenized_sha256": "4685b75ed150cdc8a681c3a5e0b7cf9c60118c21e1839db9f24d478f90d9dc5e"
+  },
+  "stages": [
+    {
+      "stage": "started",
+      "elapsed_seconds": 7.07819708622992e-05
+    },
+    {
+      "stage": "reverify_original_HF_checkpoint",
+      "elapsed_seconds": 7.799960694974288
+    },
+    {
+      "stage": "import_GPU_libraries",
+      "elapsed_seconds": 44.66851858998416
+    },
+    {
+      "stage": "load_original_HF_as_NF4",
+      "elapsed_seconds": 545.7790187079809
+    },
+    {
+      "stage": "prepare_kbit_and_adapters",
+      "elapsed_seconds": 586.3355887769721
+    },
+    {
+      "stage": "loader_passed",
+      "elapsed_seconds": 589.6145809089649
+    }
+  ],
+  "GPU_library_import_seconds": 501.1105001179967,
+  "HF_load_seconds": 40.55657006899128,
+  "kbit_adapter_preparation_and_checks_seconds": 3.278992131992709,
+  "storage_devices_observed": {
+    "training_environment": {
+      "device_major_minor": "8:192",
+      "device_name": "sdm",
+      "kernel_rotational": "1"
+    },
+    "retained_checkpoint": {
+      "device_major_minor": "8:112",
+      "device_name": "sdh",
+      "kernel_rotational": "0"
+    }
+  },
+  "maximum_sampled_study_RAM_bytes": 7024287744,
+  "maximum_sampled_study_swap_bytes": 0,
+  "minimum_sampled_free_bytes": 108442705920,
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "prior_failures_preserved": [
+    "CPU storage-check referenced nonexistent/config beforeGPU; corrected rootfilesystem check.",
+    "First GPUload completed but barevisualskip failed nestedmodel.visual policy check; actualTFmatcher CPUaudit reproduces and fullmetamodel validates correctedfullprefix."
+  ],
+  "main_trainer_still_rejects_QLoRA": true,
+  "optimizer_or_4096_training_fit_qualified": false,
+  "agent_quality_qualified": false,
+  "new_weights_or_packages_downloaded": false,
+  "next": "Budget byte-identical runtime on nonrotating model filesystem while preserving100GiB, then bounded actual4096-token finite optimizer and checkpoint/resume qualification."
+}
