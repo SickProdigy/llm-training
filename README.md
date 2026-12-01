@@ -1,8 +1,8 @@
-# Hermes tool training
+# LLM training and evaluation
 
-Specialize an instruction checkpoint for local coding and the configured Gitea workflow, then measure actual Hermes behavior. This repository provides reviewed-data validation, task-family splits, pinned training environments, resumable LoRA and GGUF export tooling. No improved agent or replacement production model is established.
+Fine-tune and evaluate self-hosted language models for coding workflows, personalized assistants and community knowledge applications. This repository provides reviewed-data validation, task-family splits, pinned training environments, resumable LoRA and GGUF export tooling. Hermes is the client used for the existing coding evaluations; the project is not limited to that client. No improved agent or replacement production model is established.
 
-The private [Gitea repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training) contains the commit history and [SickGaming custom-model roadmap#6](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/6). See the [SickGaming assistant direction](docs/sickgaming-assistant-roadmap.md) for community Q&A, current bot-command knowledge, owner preferences and the small Llama3.2 candidate track. The [llama.cpp repository](https://gitea.rcs1.top/sickprodigy/llama.cpp) remains the serving/model-test companion.
+The canonical [Gitea repository](https://gitea.rcs1.top/sickprodigy/llm-training) preserves the complete `hermes-tool-training` commit history. The existing [SickGaming custom-model roadmap#6](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/6). See the [SickGaming assistant direction](docs/sickgaming-assistant-roadmap.md) for community Q&A, current bot-command knowledge, owner preferences and the small Llama3.2 candidate track. The [llama.cpp repository](https://gitea.rcs1.top/sickprodigy/llama.cpp) remains the serving/model-test companion.
 
 ## Current status — December 1
 
@@ -17,6 +17,8 @@ The private [Gitea repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-
 - **Software and preservation:** the last relevant full software run passed 94 tests. CPU optimizer/resume, real-token masks and merge/export controls have their own receipts. Completed GPU episodes pass restoration/preservation of all 23 models, profiles/credentials, owner edits, staging and independent Hermes-Codex. The active study temporarily reserves the inference GPU; it must restore the original default before grading. Every filesystem retains at least 100 GiB. No model promotion has occurred.
 
 The registered 35B audit is complete. The verified faster runtime and bounded full4096-token NF4 optimizer/save-resume qualification now pass, including the TRL adapter-dtype correction and independent checkpoint audit. The portable NF4 mode and fixed16-update pilot now pass, with exact unmerged GGUF export; dense NF4 merge remains unqualified. The final adapter now passes q4KV native qualification. The two [fresh echo fixtures](reports/echo-matched-fixture-admission.json) share the exact same source commit and40blob hashes/modes; actor source access is read-only. Next qualify forge/execution-gate/native actor admission and compare against the retained original-source Q6 on that reserved workflow. The current SickGaming community-assistant roadmap is a separate audience/data/evaluation track. Other PCs still need their own [hardware inventory and qualification](docs/training-pc.md).
+
+See [repository migration and publication review](docs/repository-migration.md) for the new remote, retained compatibility names and privacy findings.
 
 ## Quick start: data tooling only
 
