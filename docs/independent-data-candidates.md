@@ -1,6 +1,8 @@
 # Independent coding-data candidates
 
-The current approved bundle contains eight curated components: four API training records, one Local AI training record, one Book Search training record, one extracted Pyramid parser training record and one unchanged Auto Buddy loss-evaluation record. More independent coding families are needed. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
+The [current approved bundle](../reports/current-mcp-curated-components.json) contains ten reviewed components: five unchanged local-code records and five actual raw-MCP expert components. Nine records train across four families; one separate Auto Buddy record supplies development loss. The raw-MCP components cover an upstream issue, personal fork, feature branch and commit, and unmerged upstream PR with the current deployment schemas. They do not form a complete autonomous coding-to-PR trajectory. More independent complete demonstrations are needed. Operator/reference qualification alone does not create an actual trajectory or approve a training example.
+
+The sections below retain their original capture and admission counts; those historical bundles remain preserved. The current bundle replaces their legacy forge wrappers with audited raw-MCP components.
 
 ## Local AI text-chunk budget
 
