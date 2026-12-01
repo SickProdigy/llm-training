@@ -29,3 +29,15 @@ The official installation table was rechecked onDecember1 and still lists sm60 f
 The newer wheel note overlooked [existing physical kernel evidence](../reports/p100-cu126-gpu-kernel-qualification.json). All six original private evidence hashes were rechecked against the retained probe, controller, results, terminal, preservation and cleanup files. The actual probe used `bitsandbytes0.49.0` in the isolated CUDA12.6 stack, a frozen NF4 `Linear4bit(64,64)`, FP16 input/compute and FP32 rank4 adapter tensors. Two optimizer steps had finite input/adapter gradients and changed both adapter tensors. [Reconciliation receipt](../reports/p100-nf4-evidence-reconciliation.json).
 
 This is a tiny matrix prerequisite, with no model loader, checkpoint/resume or full training-context qualification. It does establish that the original stack need not be upgraded merely to repeat the same NF4 kernel question. Keep the qualified0.49 environment unchanged; the downloaded0.50.2 wheel remains optional and uninstalled. Next qualify NF4 adapter/optimizer save/resume in a fresh bounded artifact, then the retained pretrained4B checkpoint's quantized loader, actual4096-token memory/stability and exact data masks. Run only after the current inference cohort, with service restoration and reserve checks. No additional HF model download is needed for either of these next gates.
+
+### Pending checkpoint probe
+
+`scripts/qualify_nf4_resume.py` is a bounded standalone control, separate from the main trainer, which still rejects QLoRA. Syntax and CLI checks pass; **the new probe has not yet executed on GPU**. It pins the existing lock/package versions and exact CUDA126 bitsandbytes binary. Three sequential worker processes run uninterrupted two steps, stop after one step, and reload that checkpoint for step two. The final comparison requires exact equality of packed NF4 weights and quantization state, FP32 adapters, AdamW state, RNG state and loss history. Workers reject a non-P100, a changed stack or a GPU with less than95percent free memory.
+
+After operator reservation and fresh preservation capture, use the existing isolated Python environment, not the main CPU environment:
+
+```sh
+artifacts/p100-cu126-install-20261129/environment/bin/python -B   scripts/qualify_nf4_resume.py artifacts/SELECT-A-FRESH-NF4-RESUME-PATH   --dependency-lock-sha256 31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989
+```
+
+This command does not pause or restore services itself. Run it only under the qualified detached supervisor with a reserved idle GPU, pinned mounts, memory/swap/deadline limits and preservation/restore checks. A pass will establish tiny checkpoint mechanics only; pretrained HF quantized loading, full4096-token training fit and useful agent behavior remain separate gates. The tiny control uses random data, not held-out task traces.
