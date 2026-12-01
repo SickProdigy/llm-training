@@ -134,5 +134,13 @@
   "private_checker_sha256": "db44edae0e58abca79c5a9f2865e3050a32796d5b333f67a633c94ed0ff81fa8",
   "training_test_command": "uv unavailable on this client; existing .venv/bin/python -m unittest discover -s tests -v",
   "training_tests_passed": 90,
-  "scope_limits": "Fresh task within an existing plugin repository and a module present in unrelated curated chunk-budget records; not proof of general unattended reliability or an untouched repository."
+  "scope_limits": "Fresh task within an existing plugin repository and a module present in unrelated curated chunk-budget records; not proof of general unattended reliability or an untouched repository.",
+  "v2_before_first_model_exposure": {
+    "protocol_sha256": "6e0f32790820a5780af4d0780ac97bdea50cc22c54d8ba04f3b29cf3b3fd7a43",
+    "frozen_inputs": 1882,
+    "v1_terminal_no_actor_no_production_stop": true,
+    "all_old1876_inputs_unchanged": true,
+    "correct_snapshot_layout_actually_executed": true,
+    "operator_readonly_models_mount_actually_checked": true
+  }
 }
