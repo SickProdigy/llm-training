@@ -129,3 +129,5 @@ exclusions. The unchanged Auto Buddy loss split remains a development split,
 not an unseen benchmark. Related upstream parsing commits remain one family.
 
 The Local AI redirect-refusal benchmark family `nicotine-localai-request-redirect-refusal-v1` and slash-delimited descendants are also excluded from SFT and loss evaluation. Its private HTTP oracle/reference/negative controls are evaluation material, not training components. Existing approved Local AI chunk-budget records cover a different task and remain unchanged.
+
+The independent LocalAI lifecycle benchmark `nicotine-localai-generation-lifecycle-v1` and slash-delimited descendants are excluded from SFT and loss evaluation. Private worker-generation controls/reference patches and model outcomes must not be relabeled as the unrelated approved chunk-budget training component.

@@ -21,6 +21,7 @@ RESERVED_BEHAVIORAL_FAMILIES = frozenset({
     "nicotine-api-search-response-pagination-v1",
     "nicotine-booksearch-local-limit-option-v1",
     "nicotine-localai-request-redirect-refusal-v1",
+    "nicotine-localai-generation-lifecycle-v1",
 })
 
 
