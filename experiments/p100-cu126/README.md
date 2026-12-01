@@ -325,3 +325,27 @@ portable training mode. Main `hermes-train train` still rejects quantization.
 A longer pilot needs a validated portable recipe, separately qualified NF4
 merge/GGUF lineage, broader complete demonstrations and fresh independent
 base-versus-adapter evaluation. No agent-quality improvement is established.
+
+
+### NF4-to-dense export mechanism control
+
+[The tiny random Qwen2 control](../../reports/p100-nf4-dense-export-control.json)
+passes exact expected changes to all8adapter-target weights, all other saved
+weights unchanged, exact buffer preservation and exact saved-reload logits.
+Quantized-versus-dequantized adapter logits pass the prospectively fixed
+0.05maximum absolute difference/0.999minimum cosine bounds (observed0.0004883
+and0.99999982). This is a mechanism check, not a pretrained4B or GGUF export.
+
+The route unloads LoRA, dequantizes the base, casts parameters to FP16 while
+preserving buffers, reloads the adapter into ordinary dense LoRA, then performs
+safe merge. Direct bitsandbytes LoRA merge would requantize. The first fixture
+failed exact reload because `Module.half()` rounded two nonpersistent rotary
+buffers that are rebuilt at reload. Original failure/source/artifacts remain
+preserved; CPU controls establish the cause, and the corrected GPU run keeps
+the original exact checks and numerical bounds. No installed package changed.
+
+The standalone source is `scripts/qualify_nf4_export.py`; it requires the pinned
+cu126 stack and isolated operator-owned P100 reservation. Future large exports
+must use separately storage-admitted `artifacts` space on the slower drive;
+the fast runtime cache is not spare room for full merged checkpoints. Maintain
+100GiB on every filesystem. Actual4B lineage/export qualification remains next.

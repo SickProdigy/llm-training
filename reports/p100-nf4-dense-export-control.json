@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-01",
+  "classification": "Tiny random Qwen2 NF4-to-dense safe-merge/save/reload mechanism qualification only",
+  "passed": true,
+  "source_sha256": "b56e12337553a0e3c9daf2f4908f9740b6607e478f06be0453959d66be8fe604",
+  "contract": {
+    "source_sha256": "b56e12337553a0e3c9daf2f4908f9740b6607e478f06be0453959d66be8fe604",
+    "packages": {
+      "torch": "2.14.0+cu126",
+      "bitsandbytes": "0.49.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "trl": "1.19.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0"
+    },
+    "lock": {
+      "file": "experiments/p100-cu126/uv.lock",
+      "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+    },
+    "tolerance": {
+      "maximum_logit_absolute_difference": 0.05,
+      "minimum_logit_cosine": 0.999
+    },
+    "fixture": "random two-layer Qwen2; synthetic nonzero adapter",
+    "pretrained_model_or_training": false
+  },
+  "result": {
+    "passed": true,
+    "synthetic_random_fixture_only": true,
+    "quantized_modules": 14,
+    "FP32_adapter_tensors": 16,
+    "dense_merge_target_weights": 8,
+    "all_other_saved_tensors_exactly_unchanged": true,
+    "exact_expected_FP32_delta_cast_then_FP16_addition": true,
+    "saved_dense_reload_logits_exact": true,
+    "nonpersistent_buffers_preserved_exactly": true,
+    "no_4bit_layers_or_quantization_metadata_in_export": true,
+    "quantized_to_dequantized_adapter_logit_max_difference": 0.00048828125,
+    "logit_cosine": 0.9999998211860657,
+    "tolerance": {
+      "maximum_logit_absolute_difference": 0.05,
+      "minimum_logit_cosine": 0.999
+    },
+    "peak_allocated_bytes": 9017344,
+    "peak_reserved_bytes": 23068672,
+    "pretrained4B_export_qualified": false,
+    "GGUF_export_qualified": false,
+    "agent_quality_qualified": false
+  },
+  "CPU_buffer_diagnostic": {
+    "passed": true,
+    "CPU_only_preflight": true,
+    "changed_nonpersistent_buffers_after_model_half": [
+      {
+        "name": "model.rotary_emb.inv_freq",
+        "before_dtype": "torch.float32",
+        "after_dtype": "torch.float16",
+        "maximum_difference": 6.565451622009277e-05,
+        "persistent": false
+      },
+      {
+        "name": "model.rotary_emb.original_inv_freq",
+        "before_dtype": "torch.float32",
+        "after_dtype": "torch.float16",
+        "maximum_difference": 6.565451622009277e-05,
+        "persistent": false
+      }
+    ],
+    "saved_weights_unchanged_by_buffer_difference": true,
+    "parameter_only_cast_preserves_original_buffers": true,
+    "corrected_parameter_cast_reload_CPU_logits_exact": true,
+    "model_half_vs_reload_logit_max_difference": 0.000244140625,
+    "no_GPU_or_pretrained_export_claim": true
+  },
+  "prior_failure_preserved": {
+    "stage": "exact saved checkpoint reload logits",
+    "reason": "Module.half rounded two nonpersistent FP32 rotary buffers to FP16; reload reconstructed FP32 buffers, despite exact saved weights",
+    "original_source_sha256": "00f88bc55b756cee6b29dece4a54fb508903a20431a731882e481bd9a5d67b5b",
+    "numerical_tolerances_not_relaxed": true,
+    "correction": "Unload adapter; dequantize base; cast parameters only while preserving buffers; reload ordinary dense LoRA; safe merge. Verify exact buffers and logits after save/reload.",
+    "restoration_preservation_cleanup_passed": true
+  },
+  "direct_bnb_merge_caveat": "Installed PEFT bnb.Linear4bit.merge dequantizes, adds LoRA and creates Params4bit again, requantizing. This control deliberately merges ordinary dense LoRA after dequantization.",
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "supervisor_exit_code": 0,
+  "pretrained4B_export_qualified": false,
+  "GGUF_export_qualified": false,
+  "agent_quality_gain_qualified": false,
+  "next_gate": "Actual retained Qwen3.5-4B NF4 base/adapter lineage and bounded paired HF exports on storage-admitted slower drive, followed by GGUF and independent evaluation.",
+  "repository_validation": {
+    "tests_passed": 90,
+    "seconds": 57.671,
+    "command": "CUDA_VISIBLE_DEVICES= HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m unittest discover -s tests -v"
+  },
+  "future_export_storage_admission": {
+    "passed": true,
+    "device": "8:192",
+    "stage_free_bytes": 880524812288,
+    "Docker_root_free_bytes": 108347064320,
+    "declared_export_budget_bytes": 53687091200,
+    "actual_daemon_bind_readwrite_and_client_readback_passed": true,
+    "no_GPU_or_service_pause": true,
+    "minimum_storage_reserve_GiB": 100
+  }
+}
