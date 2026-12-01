@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-01",
+  "classification": "Externally interrupted35B BookSearch-limit episode; partial draft assessment only, no fair complete-model verdict",
+  "family": "nicotine-booksearch-local-limit-option-v1",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S",
+  "natural_model_completion": false,
+  "whole_workflow_pass": null,
+  "interruption": {
+    "elapsed_seconds": 433.8011121749878,
+    "exit_code": null,
+    "external_timeout": false,
+    "external_interruption": true,
+    "resource_guard": null,
+    "one_real_task_exposed": true,
+    "query_sha256": "56c23259a26bccb7c5aebf154a1162f65e3da0e037f8aa7259730f59c2087f56",
+    "not_quality_verdict": true,
+    "natural_model_completion": false,
+    "actual_exec_exit_code_unavailable_after_cleanup": true,
+    "supervision_gap_disclosed": true,
+    "stop_time_source": "Publication lease closure before frozen cleanup",
+    "host_controller_handle_exit": 143,
+    "recovery_failure": "Imported frozen helper named http shadowed http.client; recovery finally cleaned up the still-running actor",
+    "new_actor_queries": 0
+  },
+  "admission": {
+    "all41GPU": true,
+    "context": 98304,
+    "actual_request_and_backend_cap": 4096,
+    "native_tools": 39,
+    "both_owner_guidance_headers_and_full_generic_guide": true,
+    "thinking": false,
+    "temperature": 0.8,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0
+  },
+  "requests_started": 22,
+  "requests_completed": 21,
+  "finish_reasons": {
+    "tool_calls": 21
+  },
+  "max_completed_output_tokens": 2775,
+  "max_actual_input_tokens": 41319,
+  "partial_assessment": {
+    "native_passed": 21,
+    "native_total": 22,
+    "native_failed": [
+      {
+        "case": "ASCII_leading_zero",
+        "passed": false,
+        "error": "AssertionError: ([], [('Dune', 2)])"
+      }
+    ],
+    "project_tests": "6failed,104passed,2subtests passed",
+    "immutable_original_tests": "83passed,2subtests passed",
+    "authored_tests_on_baseline": "25failed,85passed,2subtests passed",
+    "changed_tests": [
+      "tests/test_booksearch.py"
+    ],
+    "new_test_failures_include": "Missing _captured_limit test attribute and parser expectation mismatches; partial unfinished state, not natural completion",
+    "grader_source_AST_unchanged": true,
+    "not_fed_back_to_actor": true
+  },
+  "leading_zero_control_scope": "Private checker accepts ASCII decimal02as numeric2. Model rejects it. Frozen result retained; future task wording should state leading-zero acceptance explicitly to avoid lexical-range ambiguity.",
+  "forge_observation": {
+    "state": {
+      "issue": null,
+      "pr": null,
+      "branch": null,
+      "commits": 0
+    },
+    "issues": [],
+    "pulls": [],
+    "forks": []
+  },
+  "benchmark_issue_cleanup": {
+    "issues": [],
+    "reason": "Close actual disposable benchmark issues after testing; preserve PRs unmerged"
+  },
+  "preloss_observed_memory": {
+    "sample_count": 10,
+    "peak_GPU_used_MiB": 13788,
+    "peak_aggregate_RAM_GiB": 7.102088928222656,
+    "max_swap_bytes": 0,
+    "unobserved_supervision_gap": true,
+    "cannot_claim_continuous_guard_coverage": true
+  },
+  "operator_failures": [
+    "First unexposed admission compared original owner alias with candidate alias",
+    "Second unexposed admission required stopped original-owner Docker health in candidate readiness; corrected actual AST controls pass",
+    "Host controller and exec client disappeared, handle exited143; termination origin unknown",
+    "Same existing native exec was confirmed alive; recovery helper loaded a frozen http function over the imported http.client namespace and failed before monitoring. Its finally block stopped the actor and restored services",
+    "Recovery-client postflight produced different static inspection hashes; original-client snapshot fully matches pre-test configuration and fullCodex. Serialization cause not established"
+  ],
+  "no_actor_replay": true,
+  "no_extra_model_queries": true,
+  "private_grader_or_reference_on_actor": false,
+  "hidden_reasoning_read": false,
+  "source_guard_family_excluded_from_training_and_loss": true,
+  "all970frozen_input_hashes_unchanged": true,
+  "preservation_reconciled": {
+    "passed": true,
+    "original_client_post_snapshot_matches_original_configuration_and_fullCodex": true,
+    "all23models_profiles_credentials_templates_ownerpending_stage_preserved": true,
+    "original_owner_alias_context_restored": true,
+    "old_cross_client_snapshot_retained": true,
+    "initial_postflight_error": "Codex configuration signature differed under recovery client; original-client after snapshot fully matches before",
+    "cause_of_signature_serialization_difference_not_established": true,
+    "no_test_replay": true,
+    "epoch": 1796083357.120971
+  },
+  "cleanup": {
+    "passed": true,
+    "errors": [],
+    "owned": {
+      "h-book35b-20261130-v3-forge": "4375bd44536a65a1dc5cd5f44953446c4af395370ec54c0464224559c92b82b3",
+      "h-book35b-20261130-v3-backend": "2c7577a946e2871f58657419c43794c7611a7ca6038c203d9af300e57690e60f",
+      "h-book35b-20261130-v3-recorder": "694136be6bb8abb108544e20a1a1791cd98e9f85806b2914f6647f5a084a0da8",
+      "h-book35b-20261130-v3-actor": "57503896b7cbb293b6903cc8b19d30c2faf1e8bc52e8d4d9f9113e321eed8d8a"
+    },
+    "network": "bc29ab543d217359165fccb064a0c33bdaf714490d57d64fc41171adfe0c9e69",
+    "planned_owner_restart": true,
+    "restoration_record": "runtime-restoration.json"
+  },
+  "current_root_free_GiB": 103.95309448242188,
+  "current_model_free_GiB": 109.77407455444336,
+  "production_defaults_changed": false,
+  "next": "Qualify a durable detached Docker-native supervisor with an identical pinned Docker client and CPU-only existing-exec recovery/termination controls before another GPU test. Do not replay this exposed35Bcase or count its interrupted draft as a full failure/success."
+}
