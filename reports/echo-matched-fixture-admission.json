@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "same_base_commit_and_tree_both_arms": true,
+  "source_files": 40,
+  "arenas": [
+    {
+      "key": "base",
+      "repo": "hermes-pilot16-echo-base-20261201",
+      "id": 34423,
+      "base_revision": "80bcddc07bafb122634758eeee4f7c4db317f79c",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "remote_all40_blob_hashes_and_modes_equal": true,
+      "private": true,
+      "upstream_issues_enabled": true,
+      "actor_source_read_only": true,
+      "actor_fork_absent": true,
+      "issues_PRs_forks_empty": true,
+      "source_original_commit": "84afaf401b29753b6810e4f92f253e0d28637dbf"
+    },
+    {
+      "key": "adapter",
+      "repo": "hermes-pilot16-echo-adapter-20261201",
+      "id": 34424,
+      "base_revision": "80bcddc07bafb122634758eeee4f7c4db317f79c",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "remote_all40_blob_hashes_and_modes_equal": true,
+      "private": true,
+      "upstream_issues_enabled": true,
+      "actor_source_read_only": true,
+      "actor_fork_absent": true,
+      "issues_PRs_forks_empty": true,
+      "source_original_commit": "84afaf401b29753b6810e4f92f253e0d28637dbf"
+    }
+  ],
+  "operator_created_issues_forks_or_PRs": false,
+  "operator_seed_commit_not_actor_work": true,
+  "model_exposure": false,
+  "raw_forge_or_actor_preflight_qualified": false,
+  "date": "2026-12-01",
+  "classification": "Fresh matched fixture source/access admission, not native actor or mutation workflow qualification",
+  "operator_setup_observations": [
+    "New/just-seeded PR-listing reads returned404; later identical reads returned200 with pull requests enabled. Preserved observations and bounded read-only retries; no model score or mutation retry.",
+    "Tree API response sha equals requested commit, not root Git tree id; all40remote blob paths/hashes/modes independently equal the committed baseline."
+  ],
+  "setup_source_sha256": "4f8456e81653f5e5169440817777c242fe305943f9ef94c4fecdc277786963b1"
+}
