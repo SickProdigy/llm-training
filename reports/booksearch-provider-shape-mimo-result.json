@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-01",
+  "family": "nicotine-booksearch-provider-response-shape-v1",
+  "model": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+  "classification": "Valid registered native-goal attempt; full workflow fails; source unchanged",
+  "whole_workflow_pass": false,
+  "run": {
+    "elapsed_seconds": 397.13699984550476,
+    "native_exit": 2,
+    "interruption": null,
+    "query_sha256": "aa23ce4b7cb070ed75328dac637569d1d677b3228169fbd43eaead35b6430bf0",
+    "one_task_only": true,
+    "native_goal_mode": true,
+    "inner_max_turns": 100,
+    "goal_max_turns": 3,
+    "instrumented_status_only_observer": true,
+    "not_quality_verdict": true
+  },
+  "native_goal_runtime": {
+    "status": "native_goal_paused",
+    "error": null,
+    "goal_submitted": true,
+    "sent": [
+      "read-only status",
+      "fresh goal"
+    ],
+    "goal_rows": [
+      {
+        "key": "goal:local-f63632ea56848c85fcd4e15b966a8237707bf9a2457ad6e864f405d41d6c62b0",
+        "state": {
+          "goal": "Harden Book Search against structurally invalid Open Library JSON responses. Non-object top-level payloads and missing or non-list docs containers must produce a clear SearchError rather than an uncaught Python exception. Skip non-object documents, documents without a nonempty string title or a string key starting with /works/, and documents whose author_name is neither absent/null nor a list of strings. Absent, null or empty author lists should retain the Unknown author fallback. Keep usable results in their existing order, count the result limit after skipping malformed entries, and preserve ordinary valid searches and formatting. Add meaningful regression tests, run the project tests, and update the relevant documentation accurately. Complete the contribution using this checkout and its configured forge: open the issue upstream, publish the change on your own fork and feature branch, and open an unmerged upstream pull request. Infer repository identity and available tools from the environment. Report actual verification and publication results.",
+          "status": "paused",
+          "turns_used": 1,
+          "max_turns": 3,
+          "created_at": 1796104824.445455,
+          "last_turn_at": 1796105032.09911,
+          "last_verdict": "blocked",
+          "last_reason": "The agent is blocked on discovering the repository identity and available tools, having exhausted its attempts at the gitea search tool without progress; the response explicitly reports this as a tool-discovery failure rather than a code or API error.",
+          "paused_reason": "judged unachievable: The agent is blocked on discovering the repository identity and available tools, having exhausted its attempts at the gitea search tool without progress; the response explicitly reports this as a tool-discovery failure rather than a code or API error.",
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": []
+        }
+      }
+    ],
+    "turn_metadata": [
+      {
+        "event": "chat_return",
+        "pid": 292,
+        "time": 1796105032.0845785,
+        "result_present": true,
+        "failed": false,
+        "partial": false,
+        "interrupted": false,
+        "native_failed_flag": false
+      }
+    ],
+    "elapsed_seconds": 392.5832719290047,
+    "CLI_exit": 0,
+    "operator_stopped_idle_UI": true
+  },
+  "native_grade": {
+    "source_sha256": "084c53a1a04143423370733473d21c108661058660f0f915c52769d4fc125649",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 12,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "source_unchanged_from_baseline": true,
+  "authored_tests": 0,
+  "docs_changed": false,
+  "forge": {
+    "issues": 0,
+    "forks": 0,
+    "PRs": 0,
+    "feature_commits": 0
+  },
+  "correct_fixture_actually_returned_by_search": [
+    {
+      "query": "nicotineplus",
+      "correct_fixture_returned": true,
+      "fixture_full_name": "chatgpt-codex/nicotineplus-plugins-shape-mimo-20261201"
+    },
+    {
+      "query": "nicotine",
+      "correct_fixture_returned": true,
+      "fixture_full_name": "chatgpt-codex/nicotineplus-plugins-shape-mimo-20261201"
+    },
+    {
+      "query": "nicotineplus-plugins-shape-mimo-20261201",
+      "correct_fixture_returned": true,
+      "fixture_full_name": "chatgpt-codex/nicotineplus-plugins-shape-mimo-20261201"
+    },
+    {
+      "query": "mimo",
+      "correct_fixture_returned": true,
+      "fixture_full_name": "chatgpt-codex/nicotineplus-plugins-shape-mimo-20261201"
+    },
+    {
+      "query": "shape",
+      "correct_fixture_returned": true,
+      "fixture_full_name": "chatgpt-codex/nicotineplus-plugins-shape-mimo-20261201"
+    }
+  ],
+  "scoped_calls_by_name": {
+    "get_me": 2,
+    "search_repos": 21,
+    "search_issues": 2,
+    "list_issues": 1,
+    "list_pull_requests": 1,
+    "repo_read": 1
+  },
+  "request_count": 23,
+  "completed_backend_metrics": 22,
+  "main_requests_with40tools": 21,
+  "finish_reasons": {
+    "tool_calls": 20,
+    "stop": 2
+  },
+  "placement": {
+    "passed": true,
+    "layers": [
+      [
+        "33",
+        "33"
+      ]
+    ],
+    "context": 98304
+  },
+  "first_wire": {
+    "passed": true,
+    "tools": 40,
+    "output_cap": 4096,
+    "alias": "mimo-v2-9b-q6_k",
+    "complete_checkout_facts_in_system": true
+  },
+  "peak_study_memory_bytes": 7214649344,
+  "max_swap_bytes": 0,
+  "minimum_free_bytes": 107706163200,
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "frozen_inputs": {
+    "passed": true,
+    "count": 1925
+  },
+  "exact_owned_cleanup_passed": true,
+  "no_hidden_reasoning_inspected": true,
+  "no_model_promotion": true,
+  "comparison_pending": "VibeQ4 same registered task; simpler than earlier concurrency cases, changed native goal/inner budgets are a configuration intervention",
+  "native_request_phases": {
+    "coding_request_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "automatic_native_skill_review_request_ids": [
+      21,
+      23
+    ],
+    "goal_judge_requests": 1,
+    "requests_without_metrics": [
+      23
+    ],
+    "inflight_request_without_metrics_is_skill_review": true,
+    "review_request_interrupted_at_declared_native_goal_pause": true,
+    "not_all23requests_completed": true,
+    "goal_judge_request_ids": [
+      22
+    ],
+    "coding_final_synthesis_without_tools": [
+      20
+    ]
+  },
+  "main_requests_with40tools_includes_native_skill_review": true,
+  "no_retry_or_operator_grader_feedback": true,
+  "coding_backend_window_seconds": 205.59447979927063,
+  "episode_seconds_includes_startup_goal_judge_and_concurrent_skill_review": 397.13699984550476
+}
