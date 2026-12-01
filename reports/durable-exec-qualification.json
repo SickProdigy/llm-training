@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-01",
+  "scope": "CPU-only durable Docker exec and native Hermes lifecycle controls; no model-quality evaluation",
+  "passed": true,
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s evaluations/2026-11-27-mimo-local-training/probes -p test_durable_exec.py -v",
+    "passed": 10
+  },
+  "docker_client": {
+    "version": "29.1.3 1.52",
+    "bytes": 31369824,
+    "sha256": "7ed12b00293d64742419a6601ae97960a367a0ce97c88b06e3278cc0a409557b",
+    "source_binary_copied_without_modifying_original": true
+  },
+  "normal_controls": {
+    "passed": true,
+    "error": null,
+    "expected_worker_interruption": false,
+    "controls": [
+      {
+        "case": "normal",
+        "exit": 0,
+        "command_count": 1
+      },
+      {
+        "case": "observer-loss",
+        "observer_exit": -15,
+        "same_exec": "743f59a7b7ba8c3a9cc3077b87588dd39128c30eb0337d48c92deef03f0becb0",
+        "new_command_submissions": 0,
+        "command_count": 1,
+        "durable_stdout_complete": true
+      },
+      {
+        "case": "absolute-deadline",
+        "exit": 137,
+        "command_count": 1
+      },
+      {
+        "case": "resource-guard",
+        "exit": 137,
+        "command_count": 1
+      }
+    ],
+    "all_owned_fake_containers_removed": true,
+    "production_runtime_profiles_models_pending_source_unchanged": true,
+    "model_calls": 0,
+    "forge_calls": 0,
+    "GPU_jobs": 0
+  },
+  "supervisor_SIGTERM": {
+    "passed": true,
+    "error": null,
+    "expected_worker_interruption": true,
+    "controls": [],
+    "all_owned_fake_containers_removed": true,
+    "production_runtime_profiles_models_pending_source_unchanged": true,
+    "model_calls": 0,
+    "forge_calls": 0,
+    "GPU_jobs": 0
+  },
+  "supervisor_exec_running_before_signal": true,
+  "native_Hermes_control": {
+    "passed": true,
+    "same_exec_id": "5dad808cbceb6a8ec20357318a0b9e7bee60d18f057febbb5e52a2949c360e10",
+    "observer_exit": -15,
+    "native_exit": 0,
+    "new_command_submissions_after_observer_loss": 0,
+    "terminal_marker_executions": 1,
+    "native_requests": 2,
+    "tool_count": 39,
+    "model_calls": 0,
+    "forge_calls": 0,
+    "GPU_jobs": 0,
+    "real_production_services_stopped": false,
+    "owned_actor_removed": true
+  },
+  "native_wire": {
+    "tools": 39,
+    "raw_MCP_tools": 25,
+    "max_tokens": 4096,
+    "guidance_headers": {
+      "tool_use_enforcement": true,
+      "execution_guidance": true
+    }
+  },
+  "production_containers_final_check": {
+    "hermes": true,
+    "llama-cpp": true,
+    "hermes-codex": true
+  },
+  "scope_limits": [
+    "API replies are scripted; no real inference or forge action.",
+    "SIGTERM restores an exact stand-in service; real production services were never stopped.",
+    "Resource stop uses an injected guard reason, not a physical memory-pressure experiment.",
+    "This primitive does not yet replace the full native GPU experiment controller or qualify its restoration path.",
+    "No interrupted or completed benchmark was replayed; no new SFT data or model promotion."
+  ],
+  "cleanup": {
+    "four_exact_stopped_trusted_workers_archived_and_removed": true,
+    "native_actor_removed": true,
+    "fake_actors_and_standins_removed": true,
+    "no_prune": true
+  },
+  "storage_free_GiB": {
+    "client_root": 103.79866790771484,
+    "model_filesystem": 109.30826187133789
+  },
+  "evidence_sha256": {
+    "evaluations/2026-11-27-mimo-local-training/probes/durable_exec.py": "b8ccb52fe7287323be5eb09654c25e446554965a700adf93f222e3224e276868",
+    "evaluations/2026-11-27-mimo-local-training/probes/test_durable_exec.py": "b703aeb3ef7c6aec34b0202612fbb750c15b308bfb2bf7a8c1004e6358e03471",
+    ".git/hermes-mimo-local-20261127/durable-supervision-qualification-20261201-v2/control.py": "7cce6b1d69aa73cb4208f14e01f5b066e7486862a05f4a25087695e9f28539c7",
+    ".git/hermes-mimo-local-20261127/durable-supervision-qualification-20261201-v2/normal-result.json": "be6b5707fb7dc52accdffee6553d37473715eda702963caaa03c023c53de06fb",
+    ".git/hermes-mimo-local-20261127/durable-supervision-qualification-20261201-v2/worker-signal-result.json": "eb9c6ae4a75550fed885c7f4936d1818a88ace2291c9516477e3c477e9374aa6",
+    ".git/hermes-mimo-local-20261127/durable-supervision-qualification-20261201-v2/worker-signal-inflight-proof.json": "3471a95270f3037194f8b7849207525ce55dc7e9bb00d1b5ae96b24962103de9",
+    ".git/hermes-mimo-local-20261127/durable-supervision-qualification-20261201-v2/normal-standin-restoration.json": "76b9533da0bfe414f412e54f61710a4b3dc299f20fec0636bc087da4c48864b1",
+    ".git/hermes-mimo-local-20261127/durable-supervision-qualification-20261201-v2/worker-signal-standin-restoration.json": "e4cc9ea745f31f62d3c3c57c8bd0bfb7725cf3f76917a4068cc542cd11e5d8f0",
+    ".git/hermes-mimo-local-20261127/native-durable-control-20261201/qualify.py": "cffa9ce9fda7555c8dc370f3531a312c46bcac9c1774ef38598e803780a84d0d",
+    ".git/hermes-mimo-local-20261127/native-durable-control-20261201/out/native_control.py": "357a96f01bfdbb43b8d3b8ead262d86a9ec1ac9abbc5e3a1a4107ea17a5900e7",
+    ".git/hermes-mimo-local-20261127/native-durable-control-20261201/result.json": "b1f5d23e2bce824220b1774fd7085c65e4d52b7f2fd127e8b3d7fe5c332f3e4f",
+    ".git/hermes-mimo-local-20261127/native-durable-control-20261201/out/result.json": "053786e4c74a3edf26327c1e9285c515c192e246c4ab2d3f1fe789db60d271a0",
+    ".git/hermes-mimo-local-20261127/native-durable-control-20261201/production-final-check.json": "4d7bc40e9182788c4c54e6b319173088713cf3a5fdf5995966efa9990601634f"
+  },
+  "next": "Integrate durable exec into a detached full experiment supervisor, preserve absolute deadlines/resource sampling/finally restoration, then qualify that complete lifecycle before a new independent GPU task."
+}
