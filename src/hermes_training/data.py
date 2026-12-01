@@ -24,6 +24,7 @@ RESERVED_BEHAVIORAL_FAMILIES = frozenset({
     "nicotine-localai-generation-lifecycle-v1",
     "nicotine-api-dispatch-queued-expiry-v1",
     "nicotine-booksearch-provider-response-shape-v1",
+    "nicotine-example-local-echo-command-v1",
 })
 
 

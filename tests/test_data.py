@@ -168,7 +168,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-api-dispatch-queued-expiry-v1",
                       "nicotine-api-dispatch-queued-expiry-v1/timeout-race",
                       "nicotine-booksearch-provider-response-shape-v1",
-                      "nicotine-booksearch-provider-response-shape-v1/malformed-row"):
+                      "nicotine-booksearch-provider-response-shape-v1/malformed-row",
+                      "nicotine-example-local-echo-command-v1",
+                      "nicotine-example-local-echo-command-v1/blank-private-message"):
             row = self.record(); row["task_group"] = group
             with self.subTest(group=group), self.assertRaisesRegex(DataError, "Reserved behavioral"):
                 validate(self.seal(row), allow_synthetic=True)
@@ -196,7 +198,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-api-dispatch-queued-expiry-v1",
                       "nicotine-api-dispatch-queued-expiry-v1/timeout-race",
                       "nicotine-booksearch-provider-response-shape-v1",
-                      "nicotine-booksearch-provider-response-shape-v1/malformed-row"):
+                      "nicotine-booksearch-provider-response-shape-v1/malformed-row",
+                      "nicotine-example-local-echo-command-v1",
+                      "nicotine-example-local-echo-command-v1/blank-private-message"):
             for split in ("train_groups", "eval_groups"):
                 with self.subTest(group=group, split=split), tempfile.TemporaryDirectory() as directory:
                     output = Path(directory)/"prepared"
