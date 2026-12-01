@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-01",
+  "classification": "Actual regular native CLI public shell gate failure, repair and completion with scripted endpoints",
+  "passed": true,
+  "result": {
+    "passed": true,
+    "actual_native_CLI": true,
+    "PTY": true,
+    "main_requests": 3,
+    "judge_requests": 1,
+    "actual_public_gate": true,
+    "judge_skipped_before_marker": true,
+    "actual_native_file_write": true,
+    "scripted_MCP_issue_calls": 0,
+    "real_forge_calls": 0,
+    "same_session_history": true,
+    "goal_rows": [
+      {
+        "key": "goal:local-79050b14668c5433b9a508dae0bb4dc618b133db8c2fe33036a773a5f4a839ee",
+        "state": {
+          "goal": "Produce ACK when this synthetic qualification task is complete.",
+          "status": "done",
+          "turns_used": 2,
+          "max_turns": 2,
+          "created_at": 1796102532.3247254,
+          "last_turn_at": 1796103084.602869,
+          "last_verdict": "done",
+          "last_reason": "scripted native CLI control",
+          "paused_reason": null,
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": [
+            {
+              "command": "test -f /workspace/marker",
+              "timeout_seconds": 300,
+              "max_retries": 3,
+              "attempts": 0,
+              "last_exit_code": 0,
+              "last_output_tail": ""
+            }
+          ]
+        }
+      }
+    ],
+    "native_tools": 40,
+    "all_original39_preserved": true,
+    "interactive_tool_added": "clarify",
+    "guide_and_headers": true,
+    "sent_input": [
+      "read-only status",
+      "one public gate add",
+      "one goal resume"
+    ],
+    "GPU_used": false,
+    "real_model_calls": 0,
+    "model_quality_claim": false
+  },
+  "actual_second_main_request_contains_native_failed_gate_continuation": true,
+  "gate_failed_exit_code": 1,
+  "gate_command": "test -f /workspace/marker",
+  "actual_native_file_tool_repairs_gate": true,
+  "request_model_order": [
+    "offline-goal-main",
+    "offline-goal-main",
+    "offline-goal-main",
+    "offline-goal-judge"
+  ],
+  "judge_only_called_after_marker_exists": true,
+  "script_sha256": "d4b8bc8fd961cf1b93ca392340ca3b07511d537b1a356b51671e8d41a2385247",
+  "exact_owned_container_removed": true,
+  "real_model_calls": 0,
+  "real_forge_calls": 0,
+  "GPU_used": false,
+  "production_changes": false,
+  "model_quality_claim": false
+}
