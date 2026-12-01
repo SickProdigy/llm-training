@@ -160,7 +160,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-api-search-response-pagination-v1",
                       "nicotine-api-search-response-pagination-v1/validation",
                       "nicotine-booksearch-local-limit-option-v1",
-                      "nicotine-booksearch-local-limit-option-v1/validation"):
+                      "nicotine-booksearch-local-limit-option-v1/validation",
+                      "nicotine-localai-request-redirect-refusal-v1",
+                      "nicotine-localai-request-redirect-refusal-v1/relative-location"):
             row = self.record(); row["task_group"] = group
             with self.subTest(group=group), self.assertRaisesRegex(DataError, "Reserved behavioral"):
                 validate(self.seal(row), allow_synthetic=True)
@@ -180,7 +182,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-api-search-response-pagination-v1",
                       "nicotine-api-search-response-pagination-v1/validation",
                       "nicotine-booksearch-local-limit-option-v1",
-                      "nicotine-booksearch-local-limit-option-v1/validation"):
+                      "nicotine-booksearch-local-limit-option-v1/validation",
+                      "nicotine-localai-request-redirect-refusal-v1",
+                      "nicotine-localai-request-redirect-refusal-v1/relative-location"):
             for split in ("train_groups", "eval_groups"):
                 with self.subTest(group=group, split=split), tempfile.TemporaryDirectory() as directory:
                     output = Path(directory)/"prepared"

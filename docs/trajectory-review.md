@@ -127,3 +127,5 @@ retains the entire new native capture with unchanged tools/calls/results. All
 eight pass actual MiMo/Qwen reference rendering,4096-token admission and offset
 exclusions. The unchanged Auto Buddy loss split remains a development split,
 not an unseen benchmark. Related upstream parsing commits remain one family.
+
+The Local AI redirect-refusal benchmark family `nicotine-localai-request-redirect-refusal-v1` and slash-delimited descendants are also excluded from SFT and loss evaluation. Its private HTTP oracle/reference/negative controls are evaluation material, not training components. Existing approved Local AI chunk-budget records cover a different task and remain unchanged.
