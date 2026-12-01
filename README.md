@@ -133,3 +133,5 @@ Use `hermes-train merge artifacts/runs/run-001 artifacts/exports/run-001/merged`
 Git holds code, configs, the dependency lock, synthetic examples and sanitized reports. Ignored `artifacts/` holds HF downloads, checkpoints and exports; ignored `data/private/` holds reviewed/private source records. No GGUF, model tensor or raw session database belongs in Git. Use the [verified data handoff](docs/data-handoff.md) to carry the reviewed source and exact prepared split together. Transfer run directories and checkpoints separately when moving PCs. Point `HF_HOME` at the chosen fast local drive; an HDD can hold archives, but training I/O should be measured.
 
 See [roadmap](docs/roadmap.md) and [primary sources](docs/sources.md). Model and teacher licenses/terms still apply to their respective weights, traces and derivative artifacts.
+
+The [new Book Search response-shape family](reports/booksearch-provider-shape-operator-qualification.json) is prospectively excluded from both training and loss, including descendants. All90tests pass. Operator baseline12/36/reference36/36 and seven negative controls qualify; no model task exposure or training-data change occurred.

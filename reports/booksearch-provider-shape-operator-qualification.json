@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-01",
+  "classification": "Prospective independent Book Search response-shape operator qualification; no model exposed",
+  "family": "nicotine-booksearch-provider-response-shape-v1",
+  "source_head": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+  "source_files": 40,
+  "native_nicotine": "3.3.11",
+  "actual_future_grader_executed": true,
+  "baseline": {
+    "source_sha256": "084c53a1a04143423370733473d21c108661058660f0f915c52769d4fc125649",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 12,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "reference": {
+    "source_sha256": "4e143dac8601c53b4a6e6df4661fccbae27807ef8fddc80a22b6454fdd9b44bc",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": true,
+      "passed_cases": 36,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "negative_controls": {
+    "accept-author-string": {
+      "detected": true,
+      "passed_cases": 30,
+      "total_cases": 36
+    },
+    "accept-title-object": {
+      "detected": true,
+      "passed_cases": 35,
+      "total_cases": 36
+    },
+    "discard-all": {
+      "detected": true,
+      "passed_cases": 12,
+      "total_cases": 36
+    },
+    "no-docs-check": {
+      "detected": true,
+      "passed_cases": 30,
+      "total_cases": 36
+    },
+    "no-row-check": {
+      "detected": true,
+      "passed_cases": 30,
+      "total_cases": 36
+    },
+    "no-top-check": {
+      "detected": true,
+      "passed_cases": 31,
+      "total_cases": 36
+    },
+    "prelimit-input": {
+      "detected": true,
+      "passed_cases": 35,
+      "total_cases": 36
+    }
+  },
+  "original_project_tests_each": "83 passed,2subtests passed",
+  "operator_unittest_tests_each": 75,
+  "private_source_sha256": {
+    "check_native.py": "46cab27d3fd07c85357a418ee4308bd74ff0e15a621bb6adf8d56e0c60334dbc",
+    "qualify.py": "93994916aa776cf821fede6b342d152c189e34e0eb2643a4b95baeb43f5e6445",
+    "grader.py": "515f580a700e00664692241c151f66e396bea221c281464a6df0a43c270eb524"
+  },
+  "preexposure_oracle_coverage_addition": "Preserved initial35-case operator check; added explicit missing-author fallback before final36-case qualification and actual grader runs. No actor exposure or replay.",
+  "training_exclusion": {
+    "family_and_slash_descendants": true,
+    "raw_and_prepared_train_and_loss_routes_tested": true,
+    "tests_passed": 90,
+    "seconds": 164.693,
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "uv_available": false
+  },
+  "source_fixtures": {
+    "mimo": {
+      "repo": "chatgpt-codex/nicotineplus-plugins-shape-mimo-20261201",
+      "id": 34418,
+      "head": "9ee794014ed2ac9968aeaeb867fa517105bc1ae0",
+      "all40blobs_verified": true,
+      "blob_sha1": {
+        ".gitattributes": "fb5fe4d19850613c2f90a2ce5e8373c189347dea",
+        ".gitignore": "43ae0e2a6c6d8fca34872506ca0f2e64194fec7c",
+        "README.md": "d76505d7be1b961353005157d9c4041f006a1a89",
+        "announcer/PLUGININFO": "f0969e29797204a046e6a659eacff0a61c57834f",
+        "announcer/README.md": "5610870448b49f6d3424c6476504cbc7f1a38b78",
+        "announcer/__init__.py": "ebadf61f34b349bbd278215293c81dd0840f6d45",
+        "api/PLUGININFO": "614254f288a4899093770eaf8f5a7fa04a2752bb",
+        "api/README.md": "1412e154063c3770fd92ff74630a6ac4ae1c8fad",
+        "api/__init__.py": "12be0e2b1a031d3562eea06a17ec36417cda8a3f",
+        "arrrequests/PLUGININFO": "b1c1e6ef5e33a4294d6f77efcecb14b6ebda9c53",
+        "arrrequests/README.md": "eb45e977d62ef87f2da0e9ded3eeb54b5affb608",
+        "arrrequests/__init__.py": "bdcf598bf213a340ef63e651a10e647852fea129",
+        "autobuddy/PLUGININFO": "a23dbf21d12f7aad833bfa80f8b5d701cf620df2",
+        "autobuddy/__init__.py": "b2f84b2559edc0bf0b0bcd60554e34626b58cc81",
+        "autospamignore/PLUGININFO": "5799ea68de3c0c46b38212abbc4b8155381ff985",
+        "autospamignore/README.md": "39b539a7710a7c42f5f0754187b0925ad149956c",
+        "autospamignore/__init__.py": "3551d74d119967ac88d8fdb9650625bfcfc4b67f",
+        "beetsbridge/PLUGININFO": "392ce9c75991fe6f5a8135501cf9a07ff10cbfc1",
+        "beetsbridge/README.md": "c90aef133d45a8c59e8dc85c9250cfe7ed19e061",
+        "beetsbridge/__init__.py": "793126a5f2ebcd1338b931046e4fc2b01c076e60",
+        "booksearch/PLUGININFO": "642f93454d880879060dd06056c5e61ef9d3b3d7",
+        "booksearch/README.md": "8fcc0a3b240912dacc6f447a33d39b795583204c",
+        "booksearch/__init__.py": "39526d9ef71a8a6579d9ca24c56a5d1dd5ab33d7",
+        "exampleplugin/PLUGININFO": "fd5650d95302492b4233cf8831af0035cce1ec44",
+        "exampleplugin/__init__.py": "3656b6daffd6d5d46600c71e66c599927565cdaf",
+        "localai/PLUGININFO": "b260ecc6a0bd8cc093a5d76341495037596eb55e",
+        "localai/README.md": "a329b9bd3f4f3bd92e7fd4319ba450aa7db0a9f7",
+        "localai/__init__.py": "7ded141f61f07436b3fe8067b546d0360634d3c8",
+        "tests/test_announcer.py": "97aa09876e42392c99e00039cf600d1e6ef0933f",
+        "tests/test_api.py": "009dc3c16ed5e6affb2f045ab21b1cf796de2c95",
+        "tests/test_arrrequests.py": "1e677bbdd8f98214fdc7f7535c5ca5ca19cff5c2",
+        "tests/test_autospamignore.py": "45fb2cd36a6aebd780a66492e286040369adaf26",
+        "tests/test_beetsbridge.py": "7b36250977f4e85d0aeaaf730977df06fda28753",
+        "tests/test_booksearch.py": "d77fbe1752bd56999855e6a5be0ac07d0157338c",
+        "tests/test_localai.py": "2decdc670c7bc00efbd3fd82d17a191831c5c8d4",
+        "tests/test_wolfram.py": "62ec890c30738ab2770c462b0d4eedc88359ee79",
+        "tests/verify_nicotine_core.py": "b62fb6b2f7429f3f5231c508c13713adc1b9fedd",
+        "wolfram/PLUGININFO": "879ab164f504937980e161bfd56aa6c9bfd765a0",
+        "wolfram/README.md": "1a7742b1c94d1b4c592d7a6faa49c3bff5b09d77",
+        "wolfram/__init__.py": "a243a0967e5f588a006eb41595b6ad2df3cee007"
+      }
+    },
+    "vibe": {
+      "repo": "chatgpt-codex/nicotineplus-plugins-shape-vibe-20261201",
+      "id": 34419,
+      "head": "938683f8ba648bc54932928092af6984bca777cc",
+      "all40blobs_verified": true,
+      "blob_sha1": {
+        ".gitattributes": "fb5fe4d19850613c2f90a2ce5e8373c189347dea",
+        ".gitignore": "43ae0e2a6c6d8fca34872506ca0f2e64194fec7c",
+        "README.md": "d76505d7be1b961353005157d9c4041f006a1a89",
+        "announcer/PLUGININFO": "f0969e29797204a046e6a659eacff0a61c57834f",
+        "announcer/README.md": "5610870448b49f6d3424c6476504cbc7f1a38b78",
+        "announcer/__init__.py": "ebadf61f34b349bbd278215293c81dd0840f6d45",
+        "api/PLUGININFO": "614254f288a4899093770eaf8f5a7fa04a2752bb",
+        "api/README.md": "1412e154063c3770fd92ff74630a6ac4ae1c8fad",
+        "api/__init__.py": "12be0e2b1a031d3562eea06a17ec36417cda8a3f",
+        "arrrequests/PLUGININFO": "b1c1e6ef5e33a4294d6f77efcecb14b6ebda9c53",
+        "arrrequests/README.md": "eb45e977d62ef87f2da0e9ded3eeb54b5affb608",
+        "arrrequests/__init__.py": "bdcf598bf213a340ef63e651a10e647852fea129",
+        "autobuddy/PLUGININFO": "a23dbf21d12f7aad833bfa80f8b5d701cf620df2",
+        "autobuddy/__init__.py": "b2f84b2559edc0bf0b0bcd60554e34626b58cc81",
+        "autospamignore/PLUGININFO": "5799ea68de3c0c46b38212abbc4b8155381ff985",
+        "autospamignore/README.md": "39b539a7710a7c42f5f0754187b0925ad149956c",
+        "autospamignore/__init__.py": "3551d74d119967ac88d8fdb9650625bfcfc4b67f",
+        "beetsbridge/PLUGININFO": "392ce9c75991fe6f5a8135501cf9a07ff10cbfc1",
+        "beetsbridge/README.md": "c90aef133d45a8c59e8dc85c9250cfe7ed19e061",
+        "beetsbridge/__init__.py": "793126a5f2ebcd1338b931046e4fc2b01c076e60",
+        "booksearch/PLUGININFO": "642f93454d880879060dd06056c5e61ef9d3b3d7",
+        "booksearch/README.md": "8fcc0a3b240912dacc6f447a33d39b795583204c",
+        "booksearch/__init__.py": "39526d9ef71a8a6579d9ca24c56a5d1dd5ab33d7",
+        "exampleplugin/PLUGININFO": "fd5650d95302492b4233cf8831af0035cce1ec44",
+        "exampleplugin/__init__.py": "3656b6daffd6d5d46600c71e66c599927565cdaf",
+        "localai/PLUGININFO": "b260ecc6a0bd8cc093a5d76341495037596eb55e",
+        "localai/README.md": "a329b9bd3f4f3bd92e7fd4319ba450aa7db0a9f7",
+        "localai/__init__.py": "7ded141f61f07436b3fe8067b546d0360634d3c8",
+        "tests/test_announcer.py": "97aa09876e42392c99e00039cf600d1e6ef0933f",
+        "tests/test_api.py": "009dc3c16ed5e6affb2f045ab21b1cf796de2c95",
+        "tests/test_arrrequests.py": "1e677bbdd8f98214fdc7f7535c5ca5ca19cff5c2",
+        "tests/test_autospamignore.py": "45fb2cd36a6aebd780a66492e286040369adaf26",
+        "tests/test_beetsbridge.py": "7b36250977f4e85d0aeaaf730977df06fda28753",
+        "tests/test_booksearch.py": "d77fbe1752bd56999855e6a5be0ac07d0157338c",
+        "tests/test_localai.py": "2decdc670c7bc00efbd3fd82d17a191831c5c8d4",
+        "tests/test_wolfram.py": "62ec890c30738ab2770c462b0d4eedc88359ee79",
+        "tests/verify_nicotine_core.py": "b62fb6b2f7429f3f5231c508c13713adc1b9fedd",
+        "wolfram/PLUGININFO": "879ab164f504937980e161bfd56aa6c9bfd765a0",
+        "wolfram/README.md": "1a7742b1c94d1b4c592d7a6faa49c3bff5b09d77",
+        "wolfram/__init__.py": "a243a0967e5f588a006eb41595b6ad2df3cee007"
+      }
+    }
+  },
+  "actor_identity_access_admission_complete": false,
+  "protocol_and_actor_profiles_frozen": false,
+  "model_task_exposed": false,
+  "real_model_calls": 0,
+  "GPU_used": false,
+  "actual_issues_or_PRs_created": 0,
+  "production_changes": false,
+  "exact_owned_qualification_containers_removed": true,
+  "private_references_and_checker_not_actor_inputs": true,
+  "next": "Finish native-goal protocol/profile preparation, scoped actor identity/access and strict workspace admission; freeze inputs prospectively; then serial GPU comparison with restore before grading. No model promotion."
+}
