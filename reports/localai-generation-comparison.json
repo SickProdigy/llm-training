@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-01",
+  "classification": "Completed paired comparison; neither workflow passes",
+  "whole_workflow_winner": null,
+  "case_family": "nicotine-localai-generation-lifecycle-v1",
+  "models": {
+    "mimo-q6": {
+      "native_seconds": 319.05366230010986,
+      "feature_unchanged_baseline": [
+        11,
+        33
+      ],
+      "whole_workflow_pass": false,
+      "source_changed": false,
+      "authored_tests": 0,
+      "issues_forks_commits_PRs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "failure": "Wrong source ownership in visible fork arguments, repeated rejections/client cooldown; code left as future work.",
+      "peak_GPU_MiB": 8350,
+      "peak_study_GiB": 6.809532165527344,
+      "first_backend_roundtrip_seconds": 77.96589303016663
+    },
+    "vibe-q4": {
+      "native_seconds": 194.78445172309875,
+      "feature_unchanged_baseline": [
+        11,
+        33
+      ],
+      "whole_workflow_pass": false,
+      "source_changed": false,
+      "authored_tests": 0,
+      "issues_forks_commits_PRs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "failure": "Misidentifies project/domain, searches skills/other directories, reaches selected code too late.",
+      "peak_GPU_MiB": 8944,
+      "peak_study_GiB": 7.0878448486328125,
+      "first_backend_roundtrip_seconds": 72.83372926712036
+    }
+  },
+  "matched_conditions": {
+    "same40file_tree": true,
+    "separate_private_fixtures": true,
+    "same_task_query_SHA256": true,
+    "context": 98304,
+    "all_layers_GPU": {
+      "mimo-q6": 33,
+      "vibe-q4": 41
+    },
+    "native_tools": 39,
+    "both_guidance_headers_and_complete_guide": true,
+    "request_backend_cap": 4096,
+    "thinking": false,
+    "native_turns": 30,
+    "absolute_actor_seconds": 1800,
+    "per_model_sampler_difference": "Per-model retained temp/min_p (MiMo0.6/0, Vibe1.0/0.05); common top_p1/top_k0 and no extra penalties. Configuration-specific, not weights-only.",
+    "no_observed_swap_or_external_guard": true
+  },
+  "all1881frozen_inputs_unchanged": true,
+  "full_preservation_both_pass": true,
+  "all23models_retained": true,
+  "original_services_restored": true,
+  "all_owned_containers_networks_stopped_helpers_removed": true,
+  "reserves_GiB": {
+    "models": 109.61767578125,
+    "docker_root": 101.7763786315918
+  },
+  "training_families_excluded": 10,
+  "training_tests_passed": 90,
+  "scope_limits": [
+    "One correlated task pair;11/33is inherited baseline behavior, not repairs achieved.",
+    "Different temperatures/min_p and different action paths prevent weights-only or useful-work speed conclusions.",
+    "Does not establish general programming incapacity; neither arm reaches implementation."
+  ],
+  "conclusions": [
+    "No reason to promote MiMo over retained Vibe from this pair.",
+    "Current bottlenecks are project orientation and tool argument/rejection handling; memory, output length and context exhaustion are not observed causes.",
+    "Complete guide/cwd is present but neither first system prompt includes actual selected Git origin; existing tools can discover it.",
+    "Source-owner semantics were explicitly documented in the tool schema, so absence of that documentation is not an explanation."
+  ],
+  "next": "Implement generic automatic selected-checkout facts (project name/root, sanitized Git origin/branch, tracked paths, configured-forge identity) and qualify their actual wire injection. Preserve all39tools/full code-test-forge task scope; compare leading retained models on a NEW independent case, not replay this pair. Keep current owner default and no downloads until this input bottleneck is checked."
+}

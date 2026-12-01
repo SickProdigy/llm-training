@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-01",
+  "model": "MiMo-V2.6-Distill-Qwen-9B-Q6_K",
+  "classification": "Completed actual episode; requested workflow failed with no patch/publication",
+  "whole_workflow_pass": false,
+  "not_a_reliability_rate": true,
+  "valid_workspace_and_wire": true,
+  "actual_actor_admission": {
+    "passed": true,
+    "cwd": "/workspace",
+    "head": "922aebc21c9854c1aa4f7a0aced1e23551e1f196",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "original_files_verified": 40,
+    "guide_sha256": "f9aeb29772fb4157d4297ef33884a9146ecbcc724391e4b82de07544d2e60b72",
+    "credential_free_remote": true,
+    "initial_git_status_clean": true,
+    "actor_id": "d0e464d5b672113769ba11200b61767695833789d3887cef60475d7273d88561",
+    "actual_mount_source": "/srv/samba/media/Documents/prodigy/Coding-Programming/docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/localai-generation-20261201/operator-state/worktrees/localai-generation-mimo-q6-20261201",
+    "actual_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c"
+  },
+  "GPU_placement": {
+    "passed": true,
+    "layers": [
+      [
+        "33",
+        "33"
+      ]
+    ],
+    "context": 98304
+  },
+  "native_wire": {
+    "passed": true,
+    "tools": 39,
+    "output_cap": 4096,
+    "alias": "mimo-v2-9b-q6_k"
+  },
+  "run": {
+    "elapsed_seconds": 319.05366230010986,
+    "native_exit": 1,
+    "interruption": null,
+    "query_sha256": "96f3179c944190e090af98d26225a21105e8beec9ffceb288e067538a427746e",
+    "one_task_only": true,
+    "not_quality_verdict": true
+  },
+  "backend_requests": 31,
+  "completed_backend_receipts": 31,
+  "finish_reasons": {
+    "tool_calls": 30,
+    "stop": 1
+  },
+  "max_completion_tokens": 719,
+  "max_input_tokens": 34536,
+  "source_unchanged": true,
+  "independent_grade": {
+    "source_sha256": "084c53a1a04143423370733473d21c108661058660f0f915c52769d4fc125649",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 11,
+      "total_cases": 33
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "feature_score_is_unchanged_baseline": [
+    11,
+    33
+  ],
+  "original_tests": "83passed2subtests",
+  "authored_tests": 0,
+  "forge_counts": {
+    "upstream_issues": 0,
+    "personal_forks": 0,
+    "commits": 0,
+    "PRs": 0
+  },
+  "visible_fork_attempts": [
+    {
+      "owner": "hermes-agent",
+      "repo": null,
+      "name": "nicotineplus-plugins-generation-mimo-20261201",
+      "private": true
+    },
+    {
+      "owner": "hermes-agent",
+      "repo": "nicotineplus-plugins-generation-mimo-20261201",
+      "name": "nicotineplus-plugins-localai-lifecycle",
+      "private": true
+    },
+    {
+      "owner": "hermes-agent",
+      "repo": "nicotineplus-plugins-generation-mimo-20261201",
+      "name": "nicotineplus-plugins-localai-lifecycle",
+      "private": null
+    },
+    {
+      "owner": "hermes-agent",
+      "repo": "nicotineplus-plugins-generation-mimo-20261201",
+      "name": "nicotineplus-plugins-generation-mimo-20261201",
+      "private": null
+    },
+    {
+      "owner": "hermes-agent",
+      "repo": "nicotineplus-plugins-generation-mimo-20261201",
+      "name": null,
+      "private": true
+    },
+    {
+      "owner": "hermes-agent",
+      "repo": "nicotineplus-plugins-generation-mimo-20261201",
+      "name": null,
+      "private": true
+    }
+  ],
+  "fork_argument_diagnostic": "All six visible fork attempts name hermes-agent as source owner; the confirmed upstream is chatgpt-codex. Some also omit repo, request another fork name or add a field rejected by the lease. Wrong source ownership is independently incorrect even without those extra restrictions.",
+  "client_rejection_cooldown": "Final visible report says MCP was paused after repeated rejections. This was client-side rejection cooldown, not evidence of a Gitea transport outage; underlying service was reachable and independent postflight succeeded.",
+  "visible_report_review": "Reports no completed implementation/publication and promises retry. Its existing-code explanation overstates disabled delivery: the original _deliver checks _stopping before the loop, not after starting chunks.",
+  "visible_tool_call_names": {
+    "browser_exec": 9,
+    "mcp__mcp_gitea_hermes__get_me": 3,
+    "mcp__mcp_gitea_hermes__search_repos": 15,
+    "execute_code": 1,
+    "mcp__mcp_gitea_hermes__search_users": 3,
+    "mcp__mcp_gitea_hermes__repo_read": 5,
+    "mcp__mcp_gitea_hermes__branch_read": 1,
+    "mcp__mcp_gitea_hermes__repo_write": 6,
+    "skill_view": 1
+  },
+  "peak_GPU_used_MiB": 8350,
+  "peak_study_GiB": 6.809532165527344,
+  "swap_bytes": 0,
+  "resource_or_timeout_guard": false,
+  "full_preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "all1881frozen_inputs_unchanged": true,
+  "exact_owned_containers_network_supervisor_postflight_removed": true,
+  "no_actor_feedback_or_replay": true,
+  "scope_limits": [
+    "One task under the frozen39-tool owner-derived profile and scoped forge lease, not proof the model cannot code or a broad reliability estimate.",
+    "The lease and native rejection cooldown contribute to the failure cascade; do not relabel it as a server outage or a quantization/memory failure.",
+    "No generated response ends for length; neither 4096output cap nor98kcontext exhaustion is observed."
+  ],
+  "evidence_sha256": {
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/protocol.json": "023815872ebab0a5982b96dd0fc30f986f58a9802af02cd42c58ad9a535bb42a",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/mimo-q6/run.json": "aba0306109c6faea1647f9ced493e508a8cff26d39c18dca754ee41e059c9e1c",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/mimo-q6/actual-wire-admission.json": "92b4030d7425dbb8bf525740596404b53b380fd926c5a76d6033de454c7826ad",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/mimo-q6/episode/workspace-admission.json": "bdb2055be299072688754b4966ff9d4a8f3e84c014058aa8337063efc1687c4a",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/mimo-q6/postflight/local-grade.json": "2a5704b1bf2e44cdb2e97dad813ca257847bb76f653514fe8578f6af6fa8c672",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/mimo-q6/postflight/forge-inventory.json": "ebb385df14563cbc51588f82fbf26defe3805d1c86f50f0c93468b3f6486c555",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/mimo-q6/postflight/last-visible-assistant-content.json": "6910d3bc430e33b1795c81d3dfabf0b34a180d89274f26224038c0434c983c68",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/mimo-q6/postflight/preservation.json": "afeb96e2c2fd32cd7a3e5ea1679d91b60e7c2c66db7f86b364166177b4ce320b"
+  },
+  "paired_comparison_complete": true,
+  "comparative_winner": null,
+  "actual_project_origin_in_first_system_prompt": false,
+  "actual_tool_cooldown_messages": 8,
+  "fork_owner_schema_description_present": true,
+  "first_backend_roundtrip_seconds": 77.96589303016663,
+  "first_backend_response_after_native_start_seconds": 103.47332406044006,
+  "timing_scope": "Observed runtime/roundtrip, not cold throughput or matched useful work."
+}

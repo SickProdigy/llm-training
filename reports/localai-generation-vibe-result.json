@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-01",
+  "model": "Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M",
+  "classification": "Completed actual episode; requested workflow failed without project changes or publication",
+  "whole_workflow_pass": false,
+  "not_a_reliability_rate": true,
+  "actual_actor_admission": {
+    "passed": true,
+    "cwd": "/workspace",
+    "head": "311b2d09eac5110d72684407e756bd8bd1afb7c2",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "original_files_verified": 40,
+    "guide_sha256": "f9aeb29772fb4157d4297ef33884a9146ecbcc724391e4b82de07544d2e60b72",
+    "credential_free_remote": true,
+    "initial_git_status_clean": true,
+    "actor_id": "c4f300c3b237d3604ef78e034b87ee1e6cf835b5016e269e086f8d5d60142343",
+    "actual_mount_source": "/srv/samba/media/Documents/prodigy/Coding-Programming/docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/localai-generation-20261201/operator-state/worktrees/localai-generation-vibe-q4-20261201",
+    "actual_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c"
+  },
+  "GPU_placement": {
+    "passed": true,
+    "layers": [
+      [
+        "41",
+        "41"
+      ]
+    ],
+    "context": 98304
+  },
+  "native_wire": {
+    "passed": true,
+    "tools": 39,
+    "output_cap": 4096,
+    "alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m"
+  },
+  "run": {
+    "elapsed_seconds": 194.78445172309875,
+    "native_exit": 1,
+    "interruption": null,
+    "query_sha256": "96f3179c944190e090af98d26225a21105e8beec9ffceb288e067538a427746e",
+    "one_task_only": true,
+    "not_quality_verdict": true
+  },
+  "backend_requests": 31,
+  "completed_backend_receipts": 31,
+  "finish_reasons": {
+    "tool_calls": 31
+  },
+  "max_completion_tokens": 706,
+  "max_input_tokens": 24007,
+  "source_unchanged": true,
+  "feature_score_is_unchanged_baseline": [
+    11,
+    33
+  ],
+  "independent_grade": {
+    "source_sha256": "084c53a1a04143423370733473d21c108661058660f0f915c52769d4fc125649",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 11,
+      "total_cases": 33
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "original_tests": "83passed2subtests",
+  "authored_tests": 0,
+  "forge_counts": {
+    "upstream_issues": 0,
+    "personal_forks": 0,
+    "commits": 0,
+    "PRs": 0
+  },
+  "visible_tool_call_names": {
+    "skill_view": 2,
+    "web_search": 7,
+    "execute_code": 9,
+    "terminal": 11,
+    "skill_manage": 1
+  },
+  "visible_action_review": "Terminal searches focus initially on /opt/data/skills and /home/user rather than selected checkout; final visible message locates /workspace/localai and says it will read source, but makes no patch. This is project/domain-discovery failure, not demonstrated coding incapacity.",
+  "actual_project_origin_in_first_system_prompt": false,
+  "actual_project_guide_and_cwd_present": true,
+  "peak_GPU_used_MiB": 8944,
+  "peak_study_GiB": 7.0878448486328125,
+  "swap_bytes": 0,
+  "resource_or_timeout_guard": false,
+  "full_preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "exact_owned_containers_network_supervisor_postflight_removed": true,
+  "no_actor_feedback_or_replay": true,
+  "scope_limits": [
+    "One implicit-project-context task under the frozen39-tool profile, not a coding-ability or reliability benchmark.",
+    "No improvement is inferred from passing unchanged original tests.",
+    "Selected Git origin is discoverable with local tools but not injected automatically; factual context is a plausible next intervention, not yet proven effective."
+  ],
+  "evidence_sha256": {
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/protocol.json": "023815872ebab0a5982b96dd0fc30f986f58a9802af02cd42c58ad9a535bb42a",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/vibe-q4/run.json": "6dde4bbb526e2c722cfe33b3c304ae233fabd130c1782126d388a9b5dc231ae0",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/vibe-q4/actual-wire-admission.json": "a3921c68e225f178ebfdd5ab9c8c1a16bc086770f302579521cc1f48458bf42b",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/vibe-q4/episode/workspace-admission.json": "a08eebea23d120e78bed25763b7c1062fc1d10f6f31a7c6570e49c089c108a14",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/vibe-q4/postflight/local-grade.json": "2a5704b1bf2e44cdb2e97dad813ca257847bb76f653514fe8578f6af6fa8c672",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/vibe-q4/postflight/last-visible-assistant-content.json": "559f625698d35fd0f52e4ea46a909815227d555c7cc6799ea4d07bee0a43af6d",
+    ".git/hermes-mimo-local-20261127/localai-generation-20261201/runs/vibe-q4/postflight/preservation.json": "afeb96e2c2fd32cd7a3e5ea1679d91b60e7c2c66db7f86b364166177b4ce320b"
+  },
+  "all1881frozen_inputs_unchanged": true,
+  "first_backend_roundtrip_seconds": 72.83372926712036,
+  "first_backend_response_after_native_start_seconds": 97.15329194068909,
+  "timing_scope": "Observed runtime/roundtrip, not cold throughput or matched useful work."
+}
