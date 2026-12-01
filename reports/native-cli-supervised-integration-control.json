@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-01",
+  "classification": "Reusable native CLI goal driver: actual native40tool and durable supervisor CPU integration; scripted endpoints only",
+  "passed": true,
+  "source_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c",
+  "source_sha256": {
+    "native_cli_episode.py": "fed53c0d5ba070954124f888fd35fd499a926c8f7978e5a3beaa8740ac42dcae",
+    "observe_cli_episode_turn.py": "7997ca205c893ef05c3e1dc5a37920323fa206248af6f960fa4b25d37e033648"
+  },
+  "cases": {
+    "success": {
+      "passed": true,
+      "status": "native_goal_done",
+      "driver_entrypoint_exit_code": 0,
+      "main_requests": 2,
+      "judge_requests": 2,
+      "all40tools_caps_and_guide": true,
+      "durable_terminal": {
+        "terminal": true,
+        "exec_id": "cad03a5f8bcc766e26361a4ee3419a373c733fa82cd03e9e61e9720a92cedf93",
+        "container_id": "f6e79b32b7784804c49f097d7f1f3956d6c400b87401828f30701d1d31e20116",
+        "exit_code": 0,
+        "interruption": null,
+        "new_exec_requests": 0,
+        "deadline_epoch": 1796103713.338129,
+        "observed_epoch": 1796103612.747855
+      },
+      "cleanup_passed": true,
+      "exact_actor_absent": true,
+      "peak_study_memory_bytes": 692334592,
+      "max_study_swap_bytes": 0,
+      "minimum_free_bytes": 108714602496
+    },
+    "failure": {
+      "passed": true,
+      "status": "native_failed_turn",
+      "driver_entrypoint_exit_code": 3,
+      "main_requests": 1,
+      "judge_requests": 0,
+      "all40tools_caps_and_guide": true,
+      "durable_terminal": {
+        "terminal": true,
+        "exec_id": "2bf86e53682334b17f7b36e823c3f02ff1f1a4b45f59837a7d1fd36645f75b3d",
+        "container_id": "341fa338a1f192413819cde0c2494a4f7fd79d8bad6c9c15494ab6e7952247be",
+        "exit_code": 0,
+        "interruption": null,
+        "new_exec_requests": 0,
+        "deadline_epoch": 1796103763.2416742,
+        "observed_epoch": 1796103662.6440117
+      },
+      "cleanup_passed": true,
+      "exact_actor_absent": true,
+      "peak_study_memory_bytes": 716910592,
+      "max_study_swap_bytes": 0,
+      "minimum_free_bytes": 108811550720
+    },
+    "blocked": {
+      "passed": true,
+      "status": "native_goal_paused",
+      "driver_entrypoint_exit_code": 2,
+      "main_requests": 1,
+      "judge_requests": 1,
+      "all40tools_caps_and_guide": true,
+      "durable_terminal": {
+        "terminal": true,
+        "exec_id": "658d22f0aa91cf04a280be5a9289ca38e463efa1244b9154db1d72352d23dcf3",
+        "container_id": "b102ef70f35f7c94b92a562ac19583bc5f727e41770286a6769ae0dbb67cc4fd",
+        "exit_code": 0,
+        "interruption": null,
+        "new_exec_requests": 0,
+        "deadline_epoch": 1796103813.102843,
+        "observed_epoch": 1796103712.523184
+      },
+      "cleanup_passed": true,
+      "exact_actor_absent": true,
+      "peak_study_memory_bytes": 719544320,
+      "max_study_swap_bytes": 0,
+      "minimum_free_bytes": 108809924608
+    }
+  },
+  "production_pauses": 0,
+  "real_model_calls": 0,
+  "real_forge_calls": 0,
+  "GPU_used": false,
+  "model_quality_claim": false,
+  "strict_workspace_and_real_model_first_wire_integration_tested": false,
+  "fresh_session_public_gate_attachment_supported": false,
+  "partial_provider_failure_transport_tested": false,
+  "initial_failed_integration_preserved": {
+    "root": "native-cli-supervised-20261201-v1",
+    "cause": "Operator reused one Episode actor journal for multiple actors, then closed twice; second execution refused; first cleanup removed actors and duplicate cleanup could not inspect removed IDs",
+    "independent_owned_actor_absence_verified": true,
+    "failed_stage_not_counted_as_integration_pass": true
+  },
+  "exact_owned_trusted_supervisor_removed": true
+}
