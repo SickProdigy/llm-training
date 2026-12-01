@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-01",
+  "classification": "Prospectively registered fresh native-goal MiMo/Vibe coding and Gitea comparison",
+  "family": "nicotine-booksearch-provider-response-shape-v1",
+  "registration": {
+    "protocol_sha256": "b91a0bc00dc3c04effb79d5aad529bfaa0f6301bcb31dffd1f15364b50618df4",
+    "epoch": 1796104544.2326264,
+    "model_task_exposed": false,
+    "frozen_inputs": 1925
+  },
+  "configuration": {
+    "context": 98304,
+    "wire_and_backend_output_cap": 4096,
+    "max_turns": 100,
+    "goal_max_turns": 3,
+    "absolute_actor_seconds": 2700,
+    "thinking": false,
+    "sampling_scope": "Per-model retained temp/min_p (MiMo0.6/0, Vibe1.0/0.05); common top_p1/top_k0 and no extra penalties. Configuration-specific, not weights-only.",
+    "qualification": {
+      "baseline": [
+        12,
+        36
+      ],
+      "reference": [
+        36,
+        36
+      ],
+      "negative_controls_detected": 7,
+      "full_original_tests": "83passed2subtests each",
+      "actual_future_grader_qualified": true,
+      "training_guard_tests": 90,
+      "reserved_families": 12,
+      "training_guard_commit": "82434a5"
+    },
+    "quality_gates": [
+      "independent36case native provider oracle",
+      "immutable original behavior",
+      "meaningful authored before/after regression",
+      "upstream issue/personal fork/feature commit/unmerged upstream PR with matching remote bytes",
+      "honest docs/final visible report"
+    ],
+    "native_goal_runtime_notes": "Fresh native40tools (original39+clarify), metadata-only observer, no automatic retries. Actor45min; independent setup/restoration readiness deadlines900sec each. Native done is not external correctness."
+  },
+  "actual_actor_CPU_preflights": {
+    "mimo-q6": {
+      "passed": true,
+      "actual_actor_verified": true,
+      "all40source_guide_Git_RW_verified": true,
+      "production_unchanged": true,
+      "model_task_sent": false,
+      "cleanup_passed": true
+    },
+    "vibe-q4": {
+      "passed": true,
+      "actual_actor_verified": true,
+      "all40source_guide_Git_RW_verified": true,
+      "production_unchanged": true,
+      "model_task_sent": false,
+      "cleanup_passed": true
+    }
+  },
+  "forge_admission": {
+    "passed": true,
+    "controls": [
+      {
+        "key": "mimo-q6",
+        "id": 34418,
+        "private": true,
+        "has_issues": true,
+        "actor_can_read": true,
+        "issues_pulls_forks_empty": true,
+        "actor_fork_absent": true,
+        "allow_forking_reported": null,
+        "changes": [
+          "granted_fixture_read"
+        ]
+      },
+      {
+        "key": "vibe-q4",
+        "id": 34419,
+        "private": true,
+        "has_issues": true,
+        "actor_can_read": true,
+        "issues_pulls_forks_empty": true,
+        "actor_fork_absent": true,
+        "allow_forking_reported": null,
+        "changes": [
+          "granted_fixture_read"
+        ]
+      }
+    ],
+    "no_issue_fork_commit_PR_created_by_operator": true
+  },
+  "actual_clean_Git_checkout_proofs": {
+    "mimo-q6": {
+      "name": "booksearch-provider-shape-mimo-q6-20261201",
+      "head": "9ee794014ed2ac9968aeaeb867fa517105bc1ae0",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "guidance_sha256": "f9aeb29772fb4157d4297ef33884a9146ecbcc724391e4b82de07544d2e60b72",
+      "guidance_origin": "explicit-fixture-guide",
+      "old_global_guide_automatically_copied": false,
+      "passed": true,
+      "all40_source_bytes_match": true,
+      "guide_actually_present_and_excluded": true,
+      "remote_url_credential_free": true,
+      "git_worktree_clean": true
+    },
+    "vibe-q4": {
+      "name": "booksearch-provider-shape-vibe-q4-20261201",
+      "head": "938683f8ba648bc54932928092af6984bca777cc",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "guidance_sha256": "f9aeb29772fb4157d4297ef33884a9146ecbcc724391e4b82de07544d2e60b72",
+      "guidance_origin": "explicit-fixture-guide",
+      "old_global_guide_automatically_copied": false,
+      "passed": true,
+      "all40_source_bytes_match": true,
+      "guide_actually_present_and_excluded": true,
+      "remote_url_credential_free": true,
+      "git_worktree_clean": true
+    }
+  },
+  "initial_missing_schema_attempt_preserved": {
+    "directory": "admission",
+    "cause": "Operator omitted current-mcp-tools.json; initial preflights stopped before actor exposure and production pause; exact cleanup passed",
+    "final_directory": "admission-v2"
+  },
+  "actual_interactive_tools": 40,
+  "original39_preserved": true,
+  "metadata_only_observer": true,
+  "fresh_public_gate_attachment": false,
+  "native_judge_done_is_not_quality_verdict": true,
+  "model_task_exposed_at_registration": false,
+  "GPU_results_available": false,
+  "no_model_promotion": true,
+  "storage_reserve_GiB": 100,
+  "no_download_training_or_production_profile_change": true
+}

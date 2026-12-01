@@ -135,3 +135,5 @@ Git holds code, configs, the dependency lock, synthetic examples and sanitized r
 See [roadmap](docs/roadmap.md) and [primary sources](docs/sources.md). Model and teacher licenses/terms still apply to their respective weights, traces and derivative artifacts.
 
 The [new Book Search response-shape family](reports/booksearch-provider-shape-operator-qualification.json) is prospectively excluded from both training and loss, including descendants. All90tests pass. Operator baseline12/36/reference36/36 and seven negative controls qualify; no model task exposure or training-data change occurred.
+
+The [fresh native-goal comparison is prospectively registered](reports/booksearch-provider-shape-native-goal-registration.json) with1,925input hashes and both actual actor preflights passing. Goal mode uses100inner iterations/3goal turns and45minutes actor wall time. No new model result yet.
