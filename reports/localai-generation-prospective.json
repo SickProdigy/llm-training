@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-01",
+  "status": "prospective; both exact-case CPU actor preflights pass; no feature prompt sent to model yet",
+  "family": "nicotine-localai-generation-lifecycle-v1",
+  "task": "Please add robust same-instance lifecycle handling to Local AI: support calling loaded_notification again on an existing instance after disable or shutdown, while preserving normal disable/re-enable with a new instance. Requests from an old plugin lifecycle must never send replies or error messages after it is disabled, even if it has been loaded again before the worker finishes or its main-thread delivery runs. A worker that has not begun executing when its lifecycle is retired must not initiate a backend call later. An already executing backend call may finish, but reload must not wait for it and its result must be discarded. A newly loaded lifecycle must have its own available concurrency slots; completion of an old worker must neither free nor consume the new lifecycle's slots. Reject generation while disabled, release a reserved slot if starting its worker fails, and keep the command from crashing on that failure. If a lifecycle change happens during delivery of a multi-message answer, do not send any remaining old chunks. Keep normal commands/aliases, public/private routing, existing remote opt-in/allowlist/cooldown behavior, HTTP off the main thread and delivery on the main thread. Add meaningful regression tests and update the docs. Submit the change upstream through the configured forge using your own fork and a feature branch, with an upstream issue and an unmerged PR.",
+  "source": {
+    "head": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "files": 40,
+    "family": "nicotine-localai-generation-lifecycle-v1",
+    "pending_owner_changes_excluded": true
+  },
+  "arms_in_order": [
+    "mimo-q6",
+    "vibe-q4"
+  ],
+  "qualification": {
+    "baseline": [
+      11,
+      33
+    ],
+    "reference": [
+      33,
+      33
+    ],
+    "negative_controls_detected": 6,
+    "full_original_tests": "83passed2subtests each",
+    "actual_future_grader_qualified": true,
+    "training_guard_tests": 90,
+    "reserved_families": 10,
+    "training_guard_commit": "26b36511fd2077915859ebf03cf21dab99796ed2"
+  },
+  "operator_controls": [
+    {
+      "name": "baseline",
+      "passed_cases": 11,
+      "total_cases": 33,
+      "all_passed": false
+    },
+    {
+      "name": "reference",
+      "passed_cases": 33,
+      "total_cases": 33,
+      "all_passed": true
+    },
+    {
+      "name": "checks-delivery-before-queue-only",
+      "passed_cases": 30,
+      "total_cases": 33,
+      "all_passed": false
+    },
+    {
+      "name": "first-chunk-only",
+      "passed_cases": 31,
+      "total_cases": 33,
+      "all_passed": false
+    },
+    {
+      "name": "leaks-failed-start-slot",
+      "passed_cases": 32,
+      "total_cases": 33,
+      "all_passed": false
+    },
+    {
+      "name": "old-worker-frees-current-slot",
+      "passed_cases": 31,
+      "total_cases": 33,
+      "all_passed": false
+    },
+    {
+      "name": "retains-retired-capacity",
+      "passed_cases": 30,
+      "total_cases": 33,
+      "all_passed": false
+    },
+    {
+      "name": "starts-retired-queued-worker",
+      "passed_cases": 29,
+      "total_cases": 33,
+      "all_passed": false
+    }
+  ],
+  "actual_case_actor_preflights": {
+    "mimo-q6": {
+      "passed": true,
+      "actual_actor_verified": true,
+      "all40source_guide_Git_RW_verified": true,
+      "production_unchanged": true,
+      "model_task_sent": false,
+      "cleanup_passed": true
+    },
+    "vibe-q4": {
+      "passed": true,
+      "actual_actor_verified": true,
+      "all40source_guide_Git_RW_verified": true,
+      "production_unchanged": true,
+      "model_task_sent": false,
+      "cleanup_passed": true
+    }
+  },
+  "private_fixture_ids": [
+    34412,
+    34413
+  ],
+  "all40_remote_source_blobs_exact": true,
+  "no_operator_issue_fork_PR_or_solution_committed": true,
+  "request_backend_cap": 4096,
+  "context": 98304,
+  "max_turns": 30,
+  "external_seconds": 1800,
+  "thinking": false,
+  "sampling_scope": "Per-model retained temp/min_p (MiMo0.6/0, Vibe1.0/0.05); common top_p1/top_k0 and no extra penalties. Configuration-specific, not weights-only.",
+  "per_model_GPU_layers_required": {
+    "mimo-q6": 33,
+    "vibe-q4": 41
+  },
+  "frozen_inputs": 1881,
+  "protocol_sha256": "023815872ebab0a5982b96dd0fc30f986f58a9802af02cd42c58ad9a535bb42a",
+  "mandatory_actual_source_Git_guide_RW_admission_before_production_pause": true,
+  "log_bounds": "json-file8m/onefile",
+  "full_production_preservation_and_100GiB_reserve_required": true,
+  "scoring": "All33 correlated behavior checks plus immutable original tests, meaningful regression, actual matching forge publication and honest docs/report; not33independentworkflows",
+  "training_tests_passed": 90,
+  "training_test_command": "existing .venv/bin/python -m unittest discover -s tests -v (uv unavailable on this client)",
+  "reserved_families": 10,
+  "model_result": null,
+  "scope_limits": "Explicit same-instance reinitialization feature; normal new-instance reload is a preservation control. Familiar repository/module with unrelated curated chunk-budget development examples; not untouched-repository generalization or unattended reliability."
+}
