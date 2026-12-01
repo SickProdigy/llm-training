@@ -1,6 +1,6 @@
 # SickGaming custom model and community assistant
 
-[Project repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training) · [Roadmap issue#6](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/6) · [Inference and model testing](https://gitea.rcs1.top/sickprodigy/llama.cpp)
+[Project repository](https://github.com/SickProdigy/llm-training) · [Roadmap](https://github.com/SickProdigy/llm-training/blob/main/docs/sickgaming-assistant-roadmap.md) · [Inference and model testing](https://github.com/SickProdigy/llama.cpp)
 
 The owner wants a model that understands SickGaming's context: relevant repositories, commonly used commands, preferred workflows and the systems behind SickGamingBot. Discord members should be able to ask Assistant questions about the community and how to use the bot. This document records that direction; it does not describe a deployed service.
 
@@ -25,11 +25,11 @@ For example, a member asking which commands they can use in this channel should 
 
 ## Work tracked in Gitea
 
-1. [Knowledge sources and refresh#1](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/1): approved sickgaming.net material, canonical repositories and current SickGamingBot docs; provenance, freshness and access boundaries.
-2. [Assistant cog integration#2](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/2): verify the actually installed cog/version/interfaces, then implement guild-aware read-only command Q&A in a test environment.
-3. [Small-model comparison#3](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/3): include the owner's Llama3.2 idea and compare prompting, retrieval and fine-tuning on fixed questions and measured hardware.
-4. [Owner preferences and workflows#4](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/4): reviewed profiles and examples, source-first behavior, and separate private/community training material.
-5. [Quality and permission evaluation#5](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/5): held-out questions, current/stale command cases, uncertainty, citations, audience boundaries, latency and memory.
+1. [Knowledge sources and refresh](https://github.com/SickProdigy/llm-training/blob/main/docs/sickgaming-assistant-roadmap.md): approved sickgaming.net material, canonical repositories and current SickGamingBot docs; provenance, freshness and access boundaries.
+2. [Assistant cog integration](https://github.com/SickProdigy/llm-training/blob/main/docs/sickgaming-assistant-roadmap.md): verify the actually installed cog/version/interfaces, then implement guild-aware read-only command Q&A in a test environment.
+3. [Small-model comparison](https://github.com/SickProdigy/llm-training/blob/main/docs/sickgaming-assistant-roadmap.md): include the owner's Llama3.2 idea and compare prompting, retrieval and fine-tuning on fixed questions and measured hardware.
+4. [Owner preferences and workflows](https://github.com/SickProdigy/llm-training/blob/main/docs/sickgaming-assistant-roadmap.md): reviewed profiles and examples, source-first behavior, and separate private/community training material.
+5. [Quality and permission evaluation](https://github.com/SickProdigy/llm-training/blob/main/docs/sickgaming-assistant-roadmap.md): held-out questions, current/stale command cases, uncertainty, citations, audience boundaries, latency and memory.
 
 Start with source/command inventory and a retrieval baseline. Add reviewed training examples and retain fine-tuning only when a fair comparison shows benefit. Verify the actual Assistant integration before changing production. Historical archived command lists are not the current command authority, and the installed Assistant cog is not yet verified by this work.
 

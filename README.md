@@ -2,7 +2,7 @@
 
 Fine-tune and evaluate self-hosted language models for coding workflows, personalized assistants and community knowledge applications. This repository provides reviewed-data validation, task-family splits, pinned training environments, resumable LoRA and GGUF export tooling. Hermes is the client used for the existing coding evaluations; the project is not limited to that client. No improved agent or replacement production model is established.
 
-The canonical [Gitea repository](https://gitea.rcs1.top/sickprodigy/llm-training) preserves the complete `hermes-tool-training` commit history. The existing [SickGaming custom-model roadmap#6](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues/6). See the [SickGaming assistant direction](docs/sickgaming-assistant-roadmap.md) for community Q&A, current bot-command knowledge, owner preferences and the small Llama3.2 candidate track. The [llama.cpp repository](https://gitea.rcs1.top/sickprodigy/llama.cpp) remains the serving/model-test companion.
+The public [GitHub repository](https://github.com/SickProdigy/llm-training) preserves the complete `hermes-tool-training` commit history. See the [SickGaming assistant direction](docs/sickgaming-assistant-roadmap.md) for community Q&A, current bot-command knowledge, owner preferences and the small Llama3.2 candidate track. The [llama.cpp repository](https://github.com/SickProdigy/llama.cpp) remains the serving/model-test companion.
 
 ## Current status — December 1
 

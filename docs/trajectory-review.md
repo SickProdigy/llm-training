@@ -41,7 +41,7 @@ Preserve the latest observed failure or incomplete result for each relevant test
 
 Keep user intent separate from the actor's implementation hypothesis. A summary must not turn “prevent stale queued sends” into a user requirement to track unrelated file-transfer status. Keep original local versus forge tool provenance, and do not assign a traceback/error cause to a different test when its details are missing or elided. Approval hashes bind the reviewed content; they do not make these claims true automatically.
 
-The separate [checkpoint study](https://gitea.rcs1.top/sickprodigy/llama.cpp/src/branch/main/evaluations/2026-11-27-mimo-local-training/checkpoint-evidence-pair.md) found both model hallucinations and an initial mechanical no-op classification bug. Its corrected ledger is an evaluation probe with explicit source boundaries and a qualified producer/schema, not a general factual validator or prerequisite for importing data here. Both study families and their children remain excluded from SFT/loss. No failed study output is approved by this guidance, and the four existing reviewed seeds are unchanged.
+The separate [checkpoint study](https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-11-27-mimo-local-training/checkpoint-evidence-pair.md) found both model hallucinations and an initial mechanical no-op classification bug. Its corrected ledger is an evaluation probe with explicit source boundaries and a qualified producer/schema, not a general factual validator or prerequisite for importing data here. Both study families and their children remain excluded from SFT/loss. No failed study output is approved by this guidance, and the four existing reviewed seeds are unchanged.
 
 ## Token admission is a separate gate
 

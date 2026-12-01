@@ -23,3 +23,7 @@ Current reviewed data handoff is `data/private/handoffs/curated-components-disco
 Latest reviewed handoff is `data/private/handoffs/curated-components-hydra-20261201`:12components,11train/5families,1Auto-Buddy development-loss. New `hydra-missingconfig-pickle-development` is training data, not an unseen test. Its exact upstream whole-errors-module/native red-green control passes28fixture tests, with attribution and offset masks verified; no full Hydra/Ray or autonomous workflow claim. Prior11records and12reserved benchmark exclusions remain unchanged. No training has used this latest bundle.
 
 The first16-update exploratory NF4 pilot is prospectively registered in docs/pilot16-prospective.md. Keep final step16 selection fixed. New `nicotine-example-local-echo-command-v1` and slash descendants are excluded from SFT/loss (13reserved families); it is a local-only echo feature, distinct from session status. Actual operator/core/negative/forge controls must pass before actor exposure; registration is not qualification or a model win.
+
+## Public documentation links
+
+Use verified public `https://github.com/SickProdigy/` mirrors for project links in public documentation. Do not publish private forge URLs or assume issue numbers are mirrored. Keep configured Git remotes, actual Gitea tool routing and frozen machine-readable evaluation evidence unchanged.

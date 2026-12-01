@@ -1,10 +1,10 @@
 # Repository migration and publication review
 
-The canonical repository is [sickprodigy/llm-training](https://gitea.rcs1.top/sickprodigy/llm-training). The full148-commit history through `2e8adb059761ffa98a3603ed179f94e6ca36f77d` is retained unchanged as ancestry; migration documentation adds a new commit. No historical commits were rewritten or squashed.
+The canonical repository is [sickprodigy/llm-training](https://github.com/SickProdigy/llm-training). The full148-commit history through `2e8adb059761ffa98a3603ed179f94e6ca36f77d` is retained unchanged as ancestry; migration documentation adds a new commit. No historical commits were rewritten or squashed.
 
 The scope is reusable local-model training and evaluation. Hermes remains an evaluated client, and its historical results keep their original scope. Legacy Python package/CLI names and the existing workspace location are retained for compatibility with qualified environments, checkpoints and recorded paths.
 
-The existing SickGaming roadmap issues currently remain in [the original repository](https://gitea.rcs1.top/chatgpt-codex/hermes-tool-training/issues). Moving Git history does not move Gitea issues automatically. Historical evidence and links retain their original provenance.
+The existing roadmap issues remain on the original private forge; Git mirroring does not copy issues. Public readers can use the [SickGaming assistant roadmap](https://github.com/SickProdigy/llm-training/blob/main/docs/sickgaming-assistant-roadmap.md) for the workstreams. Historical machine-readable evidence retains its original provenance.
 
 ## Publication review
 
