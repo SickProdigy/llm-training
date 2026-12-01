@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-01",
+  "passed": true,
+  "scope": "Detached operator episode lifecycle with durable native CLI exec, bounded resources, exact cleanup and real P100 service restoration; no model-quality evaluation",
+  "unit_tests": {
+    "supervised_episode": 6,
+    "durable_exec": 10,
+    "total": 16
+  },
+  "CPU_controls": {
+    "normal": {
+      "passed": true,
+      "mode": "normal",
+      "error": null,
+      "expected_injection_caught": false,
+      "cleanup_passed": true,
+      "real_model_calls": 0,
+      "forge_calls": 0,
+      "production_stops": 0
+    },
+    "signal": {
+      "passed": true,
+      "mode": "signal",
+      "error": null,
+      "expected_injection_caught": true,
+      "cleanup_passed": true,
+      "real_model_calls": 0,
+      "forge_calls": 0,
+      "production_stops": 0
+    },
+    "deadline": {
+      "passed": true,
+      "mode": "deadline",
+      "error": null,
+      "expected_injection_caught": false,
+      "cleanup_passed": true,
+      "real_model_calls": 0,
+      "forge_calls": 0,
+      "production_stops": 0
+    },
+    "resource": {
+      "passed": true,
+      "mode": "resource",
+      "error": null,
+      "expected_injection_caught": false,
+      "cleanup_passed": true,
+      "real_model_calls": 0,
+      "forge_calls": 0,
+      "production_stops": 0
+    },
+    "setup-failure": {
+      "passed": true,
+      "mode": "setup-failure",
+      "error": null,
+      "expected_injection_caught": true,
+      "cleanup_passed": true,
+      "real_model_calls": 0,
+      "forge_calls": 0,
+      "production_stops": 0
+    }
+  },
+  "GPU_control": {
+    "candidate": "Retained original VibeForged v2 Q4_K_M",
+    "admission": {
+      "passed": true,
+      "layers": [
+        [
+          "41",
+          "41"
+        ]
+      ],
+      "context": 98304,
+      "backend_n_predict": 4096,
+      "alias": "durable-lifecycle-vibe-20261201",
+      "no_real_inference_requests": true
+    },
+    "native_actor_exit": 0,
+    "scripted_native_requests": 2,
+    "actual_terminal_executions": 1,
+    "model_API_inference_requests": 0,
+    "real_forge_calls": 0,
+    "training_jobs": 0,
+    "resource_samples": 66,
+    "peak_study_GiB": 6.479518890380859,
+    "observed_study_swap_bytes": 0,
+    "minimum_sampled_reserve_GiB": 103.72258377075195,
+    "cleanup_restoration_passed": true,
+    "exact_detached_worker_archived_removed": true,
+    "all_owned_containers_network_removed": true,
+    "full_preservation": {
+      "passed": true,
+      "checks": {
+        "Codex_exact_runtime": true,
+        "hermes_same_identity_image_configuration": true,
+        "hermes_running": true,
+        "hermes_no_automatic_restart": true,
+        "llama-cpp_same_identity_image_configuration": true,
+        "llama-cpp_running": true,
+        "llama-cpp_no_automatic_restart": true,
+        "profiles": true,
+        "stage_volume_signature": true,
+        "GPU_inventory": true,
+        "files": true,
+        "templates_sha256": true,
+        "owner_pending_source": true,
+        "original_alias_context": true,
+        "backend_healthy_idle": true,
+        "all23models": true,
+        "reserves": true,
+        "all954frozen_inputs_unchanged": true
+      },
+      "allowed_runtime_differences": "Planned original Hermes/backend stop and restart only; starts/network runtime may change, identities/configurations remain fixed."
+    },
+    "final_reserves_GiB": {
+      "model_filesystem": 109.79844284057617,
+      "docker_root": 103.73717498779297
+    },
+    "peak_sampled_GPU_used_MiB": 8898,
+    "GPU_samples": 17,
+    "first_model_API_call_seconds": null
+  },
+  "implementation": {
+    "module": "probes/supervised_episode.py",
+    "trusted_detached_worker_required": true,
+    "journal_outside_actor": true,
+    "no_command_replay": true,
+    "absolute_deadline_retained": true,
+    "supervisor_memory_in_study_bound": true,
+    "create_reply_loss_adopted_for_cleanup_only": true,
+    "signals_deferred_during_cleanup": true,
+    "restoration_even_after_log_failure": true,
+    "operator_provisions_and_qualifies_wire_readiness_forge_scope_and_grader": true
+  },
+  "limits": [
+    "Scripted native API and harmless terminal control are not evidence of model coding/Gitea correctness.",
+    "Real GPU service restoration is tested on normal completion; SIGTERM/deadline/resource/setup failures are exercised with CPU stand-ins.",
+    "Deliberately lowered memory threshold proves the guard path, not physical memory exhaustion.",
+    "No SIGKILL, host reboot, Docker-daemon loss or disk power-loss durability guarantee.",
+    "No quality benchmark was replayed; no new training example or model promotion.",
+    "A fresh coding case still needs its own independent checker, frozen protocol, actual model wire admission and scoped forge qualification before exposure."
+  ],
+  "evidence_sha256": {
+    "evaluations/2026-11-27-mimo-local-training/probes/supervised_episode.py": "cc272de22e0cce9a268f889bb1f951f980252033cb0363ca58dd885f28753f71",
+    "evaluations/2026-11-27-mimo-local-training/probes/test_supervised_episode.py": "5a423a4aa66aea74a122b5a36e87e1fbc05fa3cac02605cc9b13e835ee326de2",
+    "evaluations/2026-11-27-mimo-local-training/probes/durable_exec.py": "b8ccb52fe7287323be5eb09654c25e446554965a700adf93f222e3224e276868",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/control.py": "0c141bf7a1405bf635aeadb337392b706fc16a81d11ff2fa7ac6a1e6f866939d",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/launch_suite.py": "37389512f3672be445af850deb7e21ee7ed063c400bc877f83c1f0824aba9470",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/control.py": "8c1f3c04ebc4b24ebf79a4c1d14e160b0d6e3955b70dbfbcf20f2210b913aeea",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/launch.py": "1913cb0cd0eab87e86b72652e5b4e8167f56fd318a315ba806dab1c3dcaeceaa",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/frozen-inputs.json": "aeedefe6d49adb6a430ba8bf5a2553ad0c6603f6f45c4beca990800f13641dd6",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/GPU-admission.json": "2e89d107db4d4967170fb1210d7207c22ed81208ecb6d8f7fcf518483c7430b8",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/result.json": "39d90314b37e9bb825a19cec008d47a7cfbc0b96470cccbd5785ea699f07ef66",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/preservation-reconciled.json": "7976e68720e4f67f2c04e1a161be1d7968473800b3e5913bfc937bdaf676d16e",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/run/cleanup.json": "c092a02c227ed9de34e03f0d62e350a3462a7a2de81c2a9ea3eb9b20387eee70",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/run/actor-terminal.json": "8e692e9ab0632d1cbd05385c050d90f0d96baab78b7e263fb16d2f23246f3ae4",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/normal/result.json": "59e614b8a2936e869d116cd324a15d173aa64a3c58741b4330a2f67d7e6487f4",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/signal/result.json": "96f2d0148f5043ab9e30a0f707da529f6f506de1ce3f5e12d651acdd9bb91f48",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/deadline/result.json": "42efd1a58e101d07d0ae28f5fedd091be11b9df6048151573547a473d464eef8",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/resource/result.json": "b5f5b3613f744b36573fce1df05118c6f4783d2ab14a2fa1a9773c2e77873263",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/setup-failure/result.json": "aa6010783c39b8ca322a9fad25ba9ea1840e675c9eb3621ff9e1358410f1b26b",
+    ".git/hermes-mimo-local-20261127/episode-controller-qualification-20261201/signal/inflight-proof.json": "85d6107ea9ac800379f0990cdd82f5df322dce307dfd6cc61a8389eb8a6d8391",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/GPU-samples.jsonl": "f6371602b686a264cb61abcd246858d6b512876b5f44acad279a8d7898d9cef0",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/run/resource-samples.jsonl": "daea3fd983d4778153ceff8fd590cda3e7c7fabc757f155e5a3bdf99029dac20",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/run/supervisor.json": "bdba0e7a2246dfe5bd57f913a61d14ae635fce40d8800c117cde212f8c1d0f26",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/before-snapshot.stdout": "bf31e929eeebd034205c9b284473c23ec2b6a56fab3af7524657b15e907a0b2c",
+    ".git/hermes-mimo-local-20261127/episode-GPU-restoration-qualification-20261201/after-snapshot.stdout": "9b5c36dbe157b9859f96d4b3f5dc689f9b7f52b51515996f6577503aaf15da00"
+  },
+  "next": "Prepare a new independent coding/Gitea comparison using the qualified detached episode lifecycle. Keep interrupted and completed cases frozen and excluded; do not repeat the supervision qualification without a new failure or source change."
+}
