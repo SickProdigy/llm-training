@@ -1,5 +1,7 @@
 # Hermes tool training
 
+[Mellum Thinking exploratory result](reports/api-dispatch-exploratory-mellum-result.json): an actual native event-queue check disproves its claimed queued-operation retirement. Original tests pass but no regression test/docs/publication is added; strict feature score1/14. Failed patch remains excluded from training. Production preservation/restoration and cleanup pass for this arm;35B is live.
+
 [Automatic-context pair completed](reports/api-dispatch-expiry-comparison.json): neither MiMoQ6 nor VibeQ4 completes the full workflow. Both leave baseline4/14unchanged, with no code/tests/publication, despite verified project facts, forge identity and full39tools. Production/full preservation and exact cleanup pass. No useful training gain or model promotion. Eleven benchmark families stay excluded from SFT/loss; all90software tests pass.
 
 The [completed owner-profile4096-budget comparison](reports/api-pagination-comparison.json) finds no replacement: VibeQ4 andMiMo9BQ6 each pass4/28native pagination checks, leave broken search reads, and add no tests or issue/fork/PR. The output cap now reaches both models correctly; neither hits it. All production restoration/preservation/cleanup gates pass. The [current-interface training seed](reports/current-mcp-curated-components.json) is now validated, while useful specialization and controlled base/adapter agent-quality gains remain unproven.
