@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-01",
+  "classification": "Actual native CLI blocked and turn-budget stop controls with scripted endpoints; no model quality claim",
+  "actual_native_CLI": true,
+  "controls": {
+    "blocked": {
+      "passed": true,
+      "main_requests": 1,
+      "judge_requests": 1,
+      "status": "paused",
+      "turns_used": 1,
+      "max_turns": 2,
+      "last_verdict": "blocked",
+      "paused_reason": "judged unachievable: scripted native CLI control",
+      "extra_requests_during_post_pause_observation": 0,
+      "post_pause_observation_seconds": 2,
+      "native_state_read_in_parent_process": true,
+      "exact_owned_container_removed": true,
+      "script_sha256": "a0bb82aad28e7e9e26974bd846617cc1dc26b63e080bf1fba7ad7657905ac91f"
+    },
+    "budget": {
+      "passed": true,
+      "main_requests": 2,
+      "judge_requests": 2,
+      "status": "paused",
+      "turns_used": 2,
+      "max_turns": 2,
+      "last_verdict": "continue",
+      "paused_reason": "turn budget exhausted (2/2)",
+      "extra_requests_during_post_pause_observation": 0,
+      "post_pause_observation_seconds": 2,
+      "native_state_read_in_parent_process": true,
+      "exact_owned_container_removed": true,
+      "script_sha256": "18053b183737f1eed35da1add89fdd595ce9ae6e1e25bd6afc03b66b580c307f"
+    }
+  },
+  "native_tools": 40,
+  "original39_preserved": true,
+  "added_tool": "clarify",
+  "real_model_calls": 0,
+  "real_forge_calls": 0,
+  "GPU_used": false,
+  "production_changes": false,
+  "failed_turn_handling_qualified": false,
+  "public_gate_in_actual_CLI_qualified": false,
+  "full_runtime_qualified": false,
+  "startup_setup_failure_preserved": {
+    "roots": [
+      "native-goal-cli-blocked-20261201-v1",
+      "native-goal-cli-budget-20261201-v1"
+    ],
+    "cause": "Operator copied profiles with insecure permissions; actual CLI refused before model calls. Fresh v2 profiles use owner-only permissions and explicit shared-metrics opt-out."
+  }
+}

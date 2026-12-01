@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-01",
+  "classification": "Actual regular CLI cross-process resume of paused goal using scripted endpoints; no model improvement claim",
+  "passed": true,
+  "result": {
+    "passed": true,
+    "actual_native_CLI": true,
+    "PTY": true,
+    "main_requests": 1,
+    "judge_requests": 1,
+    "control": "cross-process-resume",
+    "terminal_state": "done",
+    "same_native_session": true,
+    "prior_history_retained": true,
+    "same_session_history": true,
+    "goal_rows": [
+      {
+        "key": "goal:local-79050b14668c5433b9a508dae0bb4dc618b133db8c2fe33036a773a5f4a839ee",
+        "state": {
+          "goal": "Produce ACK when this synthetic qualification task is complete.",
+          "status": "done",
+          "turns_used": 1,
+          "max_turns": 2,
+          "created_at": 1796102532.3247254,
+          "last_turn_at": 1796102845.9117458,
+          "last_verdict": "done",
+          "last_reason": "scripted native CLI control",
+          "paused_reason": null,
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": []
+        }
+      }
+    ],
+    "native_tools": 40,
+    "all_original39_preserved": true,
+    "interactive_tool_added": "clarify",
+    "guide_and_headers": true,
+    "sent_input": [
+      "read-only status",
+      "one goal command"
+    ],
+    "GPU_used": false,
+    "real_model_calls": 0,
+    "real_forge_calls": 0,
+    "model_quality_claim": false
+  },
+  "source_session": "native-goal-cli-budget-20261201-v2",
+  "source_status": "paused",
+  "source_turns_used": 2,
+  "resumed_same_session_id": true,
+  "original_creation_time_retained": true,
+  "prior_assistant_history_present_in_actual_first_request": true,
+  "explicit_goal_resume_resets_turn_counter": true,
+  "model_endpoint_stable_across_restart": true,
+  "script_sha256": "3cd879a50818a43196d57b166aae02a036392c9ba23d819d1cf26cea6c574e7b",
+  "initial_failures_preserved": {
+    "v1": "Copy rejected stale Unix socket; no container started",
+    "v2": "Startup status inputs coalesced with resume; zero main calls",
+    "v3": "Status submitted before interactive readiness; no main calls",
+    "v4": "Resume accepted but session restored old loopback endpoint; new temporary endpoint not used; zero completed model requests"
+  },
+  "exact_owned_containers_removed": true,
+  "real_model_calls": 0,
+  "real_forge_calls": 0,
+  "GPU_used": false,
+  "production_changes": false,
+  "remaining": [
+    "Authoritative failed-turn handling",
+    "Actual regular CLI public verification gate",
+    "Fresh independently predeclared real model task with explicit inner/goal budgets"
+  ],
+  "full_runtime_qualified": false
+}
