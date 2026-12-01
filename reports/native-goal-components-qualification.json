@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-01",
+  "classification": "Installed component and actual auxiliary-client wire qualification only; not complete native CLI or model quality",
+  "evaluator_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c",
+  "components": {
+    "passed": true,
+    "controls": [
+      {
+        "control": "real-state-reload-continue-done",
+        "passed": true,
+        "detail": "Real native store reload preserves goal, count, continuation and done state."
+      },
+      {
+        "control": "blocked-is-not-done",
+        "passed": true,
+        "detail": "Blocked verdict pauses; it never becomes done."
+      },
+      {
+        "control": "turn-budget-stop",
+        "passed": true,
+        "detail": "Both initial/user and continuation turns consume the declared budget."
+      },
+      {
+        "control": "parse-failure-stop",
+        "passed": true,
+        "detail": {
+          "native_threshold": 3,
+          "done": false
+        }
+      },
+      {
+        "control": "transport-failure-stop",
+        "passed": true,
+        "detail": {
+          "native_threshold": 5,
+          "done": false
+        }
+      },
+      {
+        "control": "public-gate-before-judge-and-recheck",
+        "passed": true,
+        "detail": "Actual shell gate blocks a false claim, then rechecks repaired input before judging."
+      },
+      {
+        "control": "kanban-missing-finalizer-does-not-pass",
+        "passed": true,
+        "detail": "A done judge cannot complete a Kanban task without native finalization."
+      }
+    ],
+    "scope": "Installed component controls with injected judge decisions; real isolated persistence and public shell gate.",
+    "actual_native_CLI_qualified": false,
+    "actual_judge_API_routing_qualified": false,
+    "Kanban_claim_authority_qualified": false,
+    "model_quality_claim": false,
+    "real_model_calls": 0,
+    "real_forge_calls": 0,
+    "production_profiles_mounted": false,
+    "GPU_used": false
+  },
+  "judge_wire_matrix": {
+    "thinking-off": {
+      "passed": true,
+      "actual_installed_auxiliary_client": true,
+      "scripted_localhost_requests": 3,
+      "judge_model": "offline-goal-judge",
+      "wire_cap": 4096,
+      "thinking": false,
+      "tools": 0,
+      "continue_then_persisted_reload_then_done": true,
+      "blocked_not_done": true,
+      "actual_native_CLI_qualified": false,
+      "model_quality_claim": false,
+      "real_model_calls": 0,
+      "real_forge_calls": 0,
+      "production_profile_mounted": false,
+      "GPU_used": false
+    },
+    "thinking-on": {
+      "passed": true,
+      "actual_installed_auxiliary_client": true,
+      "scripted_localhost_requests": 3,
+      "judge_model": "offline-goal-judge",
+      "wire_cap": 4096,
+      "thinking": true,
+      "tools": 0,
+      "continue_then_persisted_reload_then_done": true,
+      "blocked_not_done": true,
+      "actual_native_CLI_qualified": false,
+      "model_quality_claim": false,
+      "real_model_calls": 0,
+      "real_forge_calls": 0,
+      "production_profile_mounted": false,
+      "GPU_used": false
+    }
+  },
+  "current_public_sources_sha256": {
+    "qualify_judge_wire.py": "5ce7e3912a8b0bc259c4fe01ca360a7c92dffb6b0b57a8a4aac7f5260cbf751d",
+    "qualify_components.py": "eac4edb5084fb135db73f82e521832c0678b9e1249b5e923aeac30f120a03c95"
+  },
+  "scope_limits": [
+    "Judge verdicts in component controls are injected; state persistence reload is within process.",
+    "Wire matrix uses actual installed auxiliary client and scripted loopback HTTP responses, no real model.",
+    "Actual native CLI goal invocation, cross-process session resume and full39tool retention still need qualification before a model task.",
+    "No Kanban claim/lease authorization is qualified or bypassed. Existing39tool profile lacks a Kanban finalizer, so regular session GoalManager/CLI path is preferred for further testing."
+  ],
+  "initial_wire_cap_failure": {
+    "preserved": true,
+    "private_root": "native-goal-judge-wire-20261201",
+    "actual_requests": 3,
+    "cap_omitted_despite_top_level_max_tokens": true,
+    "corrected_by": "Set auxiliary.goal_judge.extra_body.max_tokens4096 as well as its top-level setting; both thinking modes now serialize cap and kwargs."
+  },
+  "real_model_calls": 0,
+  "real_forge_calls": 0,
+  "GPU_used": false,
+  "production_changes": false,
+  "services_after_35B_restoration_unchanged": [
+    {
+      "name": "hermes",
+      "same_id_image_start_time_restart_count": true,
+      "running": true
+    },
+    {
+      "name": "llama-cpp",
+      "same_id_image_start_time_restart_count": true,
+      "running": true
+    },
+    {
+      "name": "hermes-codex",
+      "same_id_image_start_time_restart_count": true,
+      "running": true
+    }
+  ],
+  "cleanup": [
+    {
+      "root": "native-goal-components-20261201",
+      "id": "bda1911c3457085803913dd36e136c060bedcaea7eb3502120817b58f30dfe6b",
+      "network": "none",
+      "GPU_requests": false,
+      "exact_owned_container_removed": true
+    },
+    {
+      "root": "native-goal-judge-wire-20261201-v2",
+      "id": "f1c0eb60d291e50ccb3694c55b755bb8400b6bed647175f02e20c1462b7e6506",
+      "network": "none",
+      "GPU_requests": false,
+      "exact_owned_container_removed": true
+    },
+    {
+      "root": "thinking-off",
+      "id": "04878a94a273bd695c5c88cbe703fd331876fbd38d3af373b2eed2571735fdf7",
+      "network": "none",
+      "GPU_requests": false,
+      "exact_owned_container_removed": true
+    },
+    {
+      "root": "thinking-on",
+      "id": "d651fcce8bdaa5135bc1984aade9b0bad866bfc5e7b32ab81902c32959d28a06",
+      "network": "none",
+      "GPU_requests": false,
+      "exact_owned_container_removed": true
+    }
+  ],
+  "native_CLI_qualified": false,
+  "model_improvement_proven": false,
+  "training_started": false,
+  "next": "Qualify actual regular CLI session goal path with scripted model/judge responses, normal39tools, continuation/done/stop and cross-process persistence; then predeclare a fresh full coding/Gitea task with appropriate budgets."
+}

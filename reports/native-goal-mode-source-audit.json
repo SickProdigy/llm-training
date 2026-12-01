@@ -45,5 +45,17 @@
   ],
   "production_changed": false,
   "training_started": false,
-  "actual_model_benefit_proven": false
+  "actual_model_benefit_proven": false,
+  "additional_regular_CLI_source_sha256": {
+    "cli_loops_mixin.py": "fcf56990b1b29fdac3ffcd9b3bd07bce8b5b86073f35276622031805bcea4912",
+    "cli_chat_turn_mixin.py": "93080d7b2dcea3c5c364d56c3e6e6f86bd4f6cda1398d63df8444c7886a502ef",
+    "cli_commands_mixin.py": "26eea68324542f2d77b2419dedda244153840c4c959301158b411015cb026341",
+    "cli_init_mixin.py": "8d3e69fc70b705cd51a14ca2c785355beb2081a42edcfe4bed7320ac32ff0ff4"
+  },
+  "additional_findings": [
+    "Regular interactive CLI has per-session GoalManager start and post-turn continuation hooks, distinct from the one-shot Kanban helper.",
+    "Component controls confirm regular GoalManager can mark done without a Kanban finalizer; actual CLI invocation remains unqualified.",
+    "Auxiliary routing needs explicit extra_body.max_tokens in this installed version; both thinking flags now pass scripted local wire checks."
+  ],
+  "component_and_wire_report": "native-goal-components-qualification.json"
 }
