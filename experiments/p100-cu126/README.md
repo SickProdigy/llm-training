@@ -1,10 +1,10 @@
 # P100 CUDA 12.6 candidate stack
 
-Status: **bounded pretrained Qwen4B FP16 optimizer/save/resume passes;
+Status: **bounded pretrained Qwen4B FP16 and standalone NF4 optimizer/save/resume pass;
 longer pilots and agent-quality improvement remain unqualified**.
 This separate project preserves a reproducible alternative to the main
 CUDA13.2/BF16 stack. Its packages are now installed in a separate ignored
-environment. Physical kernel prerequisites and the bounded pretrained FP16 run summarized below pass. Longer pilots and full-model QLoRA remain unqualified.
+environment. Physical kernel prerequisites and the bounded pretrained FP16 run summarized below pass. A subsequent standalone full-model NF4 two-update qualification also passes; longer pilots and its merge/export path remain unqualified.
 The main `pyproject.toml`, `uv.lock`, configs and CPU-smoke environment remain
 unchanged. See the [initial metadata evidence](../../reports/p100-cu126-stack-metadata.json)
 from commit81825ed and the [integrated79-package software receipt](../../reports/explicit-dependency-lock-software.json).
@@ -67,8 +67,10 @@ that actual kernels must test.
 No claim is made that unquantized9Btraining fits16GB, that a4096-token training
 window behaves like98k inference, or that NF4 supports our model/training/export
 path merely because it appears in a hardware table. QLoRA loader, contract,
-resume and exact-base export need their own validation. The eight-component
-corpus and unseen behavioral evaluation still need further work.
+resume and exact-base export need their own validation. The bounded standalone
+NF4 loader/resume validation now passes below; its export path remains pending.
+The current ten-component corpus and unseen behavioral evaluation still need
+further work.
 
 Read-only resolution check from repository root:
 
@@ -267,3 +269,59 @@ aggregate stderr-warning count is unavailable. No uncaught CUDA OOM or
 container OOM kill occurred. The tested bounded recipe works, with modest
 headroom; no other context/model/GPU or long-run guarantee follows. Future
 controllers must preserve stderr as well as stdout.
+
+
+## Bounded full4B NF4 training qualification — December 1
+
+[Actual P100 receipt](../../reports/p100-qwen4b-nf4-training-qualification.json):
+248 text modules use NF4/double quantization with FP16 compute;64rank16
+adapter tensors stay FP32. Vision and the language head remain outside4bit
+conversion. At4096tokens/batch1/accumulation4/seed3407/initial scale128, two
+finite optimizer updates and a separate-process checkpoint1-to-2 resume pass.
+Adapters, full optimizer and scaler states match exactly. All64adapters change;
+frozen parameter and NF4 quantization-state fingerprints remain unchanged.
+Original numeric masks and actual collation are checked before optimization.
+An extra all-supervised4096-token backward with disclosed EOS padding passes
+after optimizer state allocation; it does not add an optimizer update.
+
+The first attempt was rejected before an update because installed TRL1.19
+unconditionally casts quantized-model adapters to BF16. The standalone helper
+captures original FP32 adapters before constructing SFTTrainer and restores
+those exact bytes before optimizer creation. Merely upcasting rounded BF16
+would lose the original initialization. A CPU control executes that exact
+installed cast AST and verifies64exact restorations plus rejection controls;
+the subsequent actual full-model GPU run passes the FP32 guard. No installed
+package or main trainer was patched.
+
+Peak Torch allocation is11.12GiB; worst reservation is15.25GiB during resume.
+This is limited headroom, not a larger-model/context or long-run guarantee.
+Aggregate sampled study RAM stays below8GiB with zero swap; every observed
+filesystem retains100GiB. Original services,23models, staged volume, owner
+changes and independent Hermes-Codex pass restoration/preservation. A separate
+CPU weights-only checkpoint audit independently confirms adapter, full
+optimizer and scaler equality and step1-to-2 changes.
+
+The retained HDD environment is preserved. A separate7.22GB runtime cache on
+the faster drive passes all29,177file bytes and1,054symlink checks. Read-only
+child mounts at the original environment/interpreter paths preserve absolute
+symlinks; actual Python and TorchCUDA storage-device checks pass. CPU import
+preflight takes11.25seconds, but this is not a matched cold-storage benchmark.
+No new model or package was downloaded for this qualification.
+
+Reproduction uses the [loader-policy example](qwen35-4b-nf4-loader.example.json)
+with the exact verified local checkpoint, prepared data, template and source
+pins, followed by fresh CPU admission via `qualify_qwen4b_nf4_loader.py`.
+Under a qualified idle-GPU supervisor, the standalone entry point is:
+
+```sh
+/path/to/qualified/python -B scripts/qualify_qwen4b_nf4_training.py \
+  /path/to/verified-loader-policy.json /path/to/passed-admission \
+  /path/to/fresh-qualification-output --phase suite
+```
+
+This command exercises the fixed bounded recipe. Its suite starts distinct
+initial/resume processes; it requires fresh output and does not enable a
+portable training mode. Main `hermes-train train` still rejects quantization.
+A longer pilot needs a validated portable recipe, separately qualified NF4
+merge/GGUF lineage, broader complete demonstrations and fresh independent
+base-versus-adapter evaluation. No agent-quality improvement is established.
