@@ -1,0 +1,14 @@
+{
+  "family": "nicotine-api-dispatch-queued-expiry-v1",
+  "slash_children_excluded": true,
+  "excluded_from": [
+    "SFT",
+    "development_loss",
+    "held_out_loss"
+  ],
+  "unit_tests": 90,
+  "elapsed_seconds": 139.888,
+  "passed": true,
+  "model_exposure_before_guard": false,
+  "training_started": false
+}
