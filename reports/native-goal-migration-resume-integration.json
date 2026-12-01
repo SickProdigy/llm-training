@@ -119,5 +119,6 @@
   "real_model_calls": 0,
   "GPU_used": false,
   "no_interrupted_model_replay_or_resume": true,
-  "no_new_model_quality_claim": true
+  "no_new_model_quality_claim": true,
+  "postflight_actual_guide_and_system_headers_checked": true
 }
