@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-01",
+  "classification": "Native SDK migrated-goal metadata, real CLI resumption and durable supervisor; scripted CPU endpoints",
+  "passed": true,
+  "actual_native_session_and_goal_migration_APIs": true,
+  "actual_native_CLI_resume": true,
+  "actual_native_CLI_continuation_and_done": true,
+  "raw_goal_records": 2,
+  "parent_goal_cleared": true,
+  "selected_child_done": true,
+  "resume_acknowledged": true,
+  "main_requests": 2,
+  "judge_requests": 2,
+  "all40tools": true,
+  "caps_and_guide_preserved": true,
+  "driver_result": {
+    "status": "native_goal_done",
+    "error": null,
+    "goal_submitted": true,
+    "sent": [
+      "read-only status",
+      "explicit goal resume"
+    ],
+    "goal_rows": [
+      {
+        "key": "goal:20261201_080000_qualification_child",
+        "state": {
+          "goal": "Produce ACK when the synthetic qualification goal is complete.",
+          "status": "done",
+          "turns_used": 2,
+          "max_turns": 4,
+          "created_at": 1796108514.3205342,
+          "last_turn_at": 1796108560.4378457,
+          "last_verdict": "done",
+          "last_reason": "scripted native CLI control",
+          "paused_reason": null,
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": []
+        }
+      }
+    ],
+    "turn_metadata": [
+      {
+        "event": "chat_return",
+        "pid": 30,
+        "time": 1796108560.0280738,
+        "result_present": true,
+        "failed": false,
+        "partial": false,
+        "interrupted": false,
+        "native_failed_flag": false
+      },
+      {
+        "event": "chat_return",
+        "pid": 30,
+        "time": 1796108560.432967,
+        "result_present": true,
+        "failed": false,
+        "partial": false,
+        "interrupted": false,
+        "native_failed_flag": false
+      }
+    ],
+    "resume_acknowledged": true,
+    "elapsed_seconds": 47.037821280013304,
+    "CLI_exit": 0,
+    "operator_stopped_idle_UI": true
+  },
+  "durable_terminal": {
+    "terminal": true,
+    "exec_id": "180d170b4359afb6071fd43c89e90e6114652c7693526990ac8beb2372700d24",
+    "container_id": "4aed7bf9f70d914a126e3be3c67adb37dc16d9ba700ccccffd5d859c1106fd44",
+    "exit_code": 0,
+    "interruption": null,
+    "new_exec_requests": 0,
+    "deadline_epoch": 1796108662.773972,
+    "observed_epoch": 1796108562.1688135
+  },
+  "peak_study_memory_bytes": 728776704,
+  "max_swap_bytes": 0,
+  "minimum_free_bytes": 108425654272,
+  "source_sha256": "4e4df963ca6d5b78972ed06e50a18f1f24a9cbb2583372be487f33f4e7091ba9",
+  "unit_cases_passed": 8,
+  "resume_race_fix": "Ignore unchanged initial paused record until resume changes native state; do not treat stale pause as a new result.",
+  "automatic_midturn_compression_trigger_reproduced": false,
+  "manual_compression_gateway_is_in_place_by_design": true,
+  "nonqualifying_controls_preserved": {
+    "manual_roots": [
+      "native-cli-compression-20261201-v1",
+      "native-cli-compression-20261201-v2",
+      "native-cli-compression-20261201-v3"
+    ],
+    "automatic_roots": [
+      "native-cli-compression-auto-20261201-v1",
+      "native-cli-compression-auto-20261201-v2",
+      "native-cli-compression-auto-20261201-v3"
+    ],
+    "reason": "Native task completed or compacted, but required child-session rotation was not observed; not counted as rotation passes.",
+    "initial_resume_race": "native-goal-migration-resume-20261201-v1 stopped on stale initial pause before native resume was acknowledged; preserved failed control."
+  },
+  "native_compatibility_API_note": "Pinned image0.23.5 SessionDB API is deprecated for future versions; fixture only, not production source or training data.",
+  "exact_owned_containers_removed": true,
+  "production_pauses": 0,
+  "real_model_calls": 0,
+  "GPU_used": false,
+  "no_interrupted_model_replay_or_resume": true,
+  "no_new_model_quality_claim": true
+}

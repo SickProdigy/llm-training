@@ -141,3 +141,5 @@ The [fresh native-goal comparison is prospectively registered](reports/booksearc
 [MiMo native goal fails the fresh response-shape workflow](reports/booksearch-provider-shape-mimo-result.json): unchanged12/36, no authored tests/docs or forge publication. Native goal pauses as blocked despite correct repository metadata. [Vibe is interrupted by a driver compression-lineage error](reports/booksearch-provider-shape-vibe-interrupted.json); its partial18/36 is not a completed model score. Both arms restore and preserve correctly. No failed/held-out result is imported into training.
 
 The [future goal-driver lineage correction](reports/native-goal-lineage-software-correction.json) passes8unit controls and read-only replay of saved metadata only (no model replay). Actual native compression integration remains pending.
+
+[Native migrated-goal resumption and durable integration](reports/native-goal-migration-resume-integration.json) pass on scripted CPU endpoints, including a stale-pause race correction. Automatic compression triggering remains unreplicated; no benchmark conversation is replayed.
