@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-01",
+  "classification": "Read-only reconciliation of existing qualification; no new GPU job",
+  "verified_original_private_evidence_sha256": {
+    "probe.py": "f25f8b096b8ceb12c1a75c523861e8635febe8cadd79e5dd2b1489b1db3556a4",
+    "controller.py": "fe66a5f1396cc23e4fc252bc28472b3ec0d5edf270fd2e6b97fe16ea539bb017",
+    "kernel-results.json": "37b0f75b7de61df0818949d99b3ff19c747cf221799a5fb7cdbe520494ce7cd2",
+    "preservation.json": "63fa9e0baa200bd62f277cc19b3d13072f2f0f1b326ceda2e712f65878a5eb89",
+    "kernel-terminal.json": "1f8bb841d667578ab1eab173b16e50757d6a9b7ab9db623134ad5bb8b2af21ec",
+    "cleanup-runtime.json": "4d55d8b9d41f6754f41816e600d518ce189b6aa70fae889a786bc95edd2998cd"
+  },
+  "all_six_original_hashes_match": true,
+  "qualified_stack": "existing isolated cu126 lock with bitsandbytes0.49.0",
+  "already_passed": {
+    "seconds": 1.5026681119925343,
+    "bitsandbytes": "0.49.0",
+    "quant_type": "nf4",
+    "compute_dtype": "fp16",
+    "input_gradient_checked": true,
+    "adapter_optimizer_dtype": "fp32",
+    "optimizer_steps": 2,
+    "losses": [
+      0.333182692527771,
+      0.33306804299354553
+    ],
+    "finite_gradients_weights": true,
+    "both_adapter_tensors_updated": true,
+    "tiny_matrix_only": true
+  },
+  "not_passed": [
+    "NF4 adapter and optimizer checkpoint save/resume",
+    "HF pretrained quantized loader and architecture integration",
+    "4096-token NF4 full-model memory/stability",
+    "useful agent quality improvement"
+  ],
+  "newer_0_50_2_wheel": "Downloaded CPU-only admission, not installed or required by existing0.49control",
+  "next_gate": "Use qualified0.49stack for fresh bounded NF4 checkpoint/resume integration before full pretrained4B quantized fit; serialize after current inference cohort. No repeat of completed tiny kernel-only qualification.",
+  "GPU_started": false,
+  "existing_environment_changed": false,
+  "training_or_model_download_started": false
+}

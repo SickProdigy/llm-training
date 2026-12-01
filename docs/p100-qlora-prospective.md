@@ -1,6 +1,6 @@
 # P100 NF4/QLoRA follow-up — November 30
 
-This is a documented eligibility lead, not a qualified training path. The existing bounded P100 FP16 LoRA run and the production inference stack remain separate. No NF4 kernel, quantized-model training, save/resume, merge or GGUF quality claim follows from this note.
+Full-model QLoRA remains unqualified. The existing cu126/bitsandbytes0.49.0 stack already passed a tiny physical P100 NF4 forward/backward and two FP32 adapter updates; checkpoint/resume and pretrained quantized-model fit remain unqualified. The bounded pretrained FP16 LoRA run and production inference stack remain separate. See the evidence reconciliation below.
 
 The current [bitsandbytes installation table](https://huggingface.co/docs/bitsandbytes/installation) lists Pascal/P100 compute capability 6.0 for NF4/FP4 and 8-bit optimizers. Its Linux x86-64 CUDA 11.8–12.6 binaries include `sm60`; The listed Linux CUDA 12.8 and 13.0–13.2 binaries omit it. LLM.int8 requires capability 7.5, so that feature must not be used as a proxy for NF4 support. These documentation claims were checked on November 30; pin and inspect the actual wheel before qualification.
 
@@ -23,3 +23,9 @@ The [official PyPI0.50.2 release metadata](https://pypi.org/pypi/bitsandbytes/0.
 The wheel is retained in the ignored `docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/p100-nf4-wheel-admission-20261201` directory on the same filesystem as llama.cpp. It was not installed or imported; no existing environment, production image, driver or training checkpoint was changed. Compiledsm60target support, actual P100 kernels, finite training updates, save/resume and full-model fit remain unqualified. CUDA126in a filename is insufficient evidence.
 
 The official installation table was rechecked onDecember1 and still lists sm60 for LinuxCUDA11.8–12.6, separately from newer toolkit targets. Next use only an isolated derivative of the already qualified cu126 environment, pin this wheel, then run the bounded kernel/update/resume control on an idle GPU. Do not cohost it with inference. No additional model download is needed for that tiny control.
+
+## December 1 reconciliation: retain the already tested 0.49 stack
+
+The newer wheel note overlooked [existing physical kernel evidence](../reports/p100-cu126-gpu-kernel-qualification.json). All six original private evidence hashes were rechecked against the retained probe, controller, results, terminal, preservation and cleanup files. The actual probe used `bitsandbytes0.49.0` in the isolated CUDA12.6 stack, a frozen NF4 `Linear4bit(64,64)`, FP16 input/compute and FP32 rank4 adapter tensors. Two optimizer steps had finite input/adapter gradients and changed both adapter tensors. [Reconciliation receipt](../reports/p100-nf4-evidence-reconciliation.json).
+
+This is a tiny matrix prerequisite, with no model loader, checkpoint/resume or full training-context qualification. It does establish that the original stack need not be upgraded merely to repeat the same NF4 kernel question. Keep the qualified0.49 environment unchanged; the downloaded0.50.2 wheel remains optional and uninstalled. Next qualify NF4 adapter/optimizer save/resume in a fresh bounded artifact, then the retained pretrained4B checkpoint's quantized loader, actual4096-token memory/stability and exact data masks. Run only after the current inference cohort, with service restoration and reserve checks. No additional HF model download is needed for either of these next gates.
