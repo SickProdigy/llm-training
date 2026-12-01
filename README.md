@@ -145,3 +145,5 @@ The [future goal-driver lineage correction](reports/native-goal-lineage-software
 [Native migrated-goal resumption and durable integration](reports/native-goal-migration-resume-integration.json) pass on scripted CPU endpoints, including a stale-pause race correction. Automatic compression triggering remains unreplicated; no benchmark conversation is replayed.
 
 [Retained MellumThinking/35BIQ3 exploratory arms](reports/booksearch-shape-exploratory-registration.json) are registered before new model exposure with explicit selection/driver confounds. The existing response-shape family exclusion applies; no new training data or model result is claimed.
+
+[Exploratory response-shape Mellum result](reports/booksearch-shape-mellum-result.json): 18.90 minutes, 12/36 independent checks, added test also passes baseline, no docs or forge publication. Malformed issue calls do not prove the claimed authentication failure. Preservation/restoration/cleanup pass; the registered 35B arm is running. No promotion or failed/held-out training-data inclusion.

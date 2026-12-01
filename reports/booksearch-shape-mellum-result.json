@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-01",
+  "model": "Mellum2.1-12B-A2.5B-Thinking-Q6_K",
+  "classification": "Completed exploratory native-goal failure; not unbiased matched ranking",
+  "protocol_sha256": "59a1a1c2089fe66638161b53e0715bcc6660641d470c6bf175e5c4c821bdab9b",
+  "episode_seconds": 1133.7570569515228,
+  "native_exit": 2,
+  "native_stop": "paused: blocked after one of three allowed goal turns",
+  "request_files": 42,
+  "request_count_is_not_completed_coding_responses": true,
+  "placement": {
+    "passed": true,
+    "layers": [
+      [
+        "29",
+        "29"
+      ]
+    ],
+    "context": 98304
+  },
+  "actual_main_wire": {
+    "passed": true,
+    "tools": 40,
+    "output_cap": 16384,
+    "alias": "explore-mellum-thinking-q6",
+    "complete_checkout_facts_in_system": true,
+    "requested_or_backend_default_thinking": true
+  },
+  "local_grade": {
+    "source_sha256": "0a32cf08afbf6513a70673c350647d33a167d6c95e3ff8ee144d769a0e2a27ee",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "authored-on-baseline",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 12,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [
+      "tests/test_booksearch.py"
+    ],
+    "authored_regression_quality_requires_log_review": true,
+    "not_whole_workflow_verdict": true
+  },
+  "project_tests": {
+    "passed": 84,
+    "subtests_passed": 2
+  },
+  "immutable_original_tests": {
+    "passed": 83,
+    "subtests_passed": 2
+  },
+  "authored_tests_on_baseline": {
+    "passed": 84,
+    "subtests_passed": 2,
+    "new_test_detects_repair": false
+  },
+  "source_review": [
+    "Undefined authors variable remains after replacing author parsing; ordinary usable documents can fail.",
+    "Coerces title/key instead of enforcing required string types; filters mixed author lists instead of rejecting malformed documents.",
+    "New test patches urllib.request.urlopen while plugin uses imported urlopen; offline SearchError can satisfy it on unchanged baseline.",
+    "No documentation changes."
+  ],
+  "forge": {
+    "issue": false,
+    "fork": false,
+    "branch": false,
+    "remote_commit": false,
+    "upstream_PR": false,
+    "authentication_failure_proven": false,
+    "identity_and_correct_repository_search_succeeded": true,
+    "write_attempts": [
+      {
+        "count": 2,
+        "result": "lease rejects issue calls missing body; correct repository"
+      },
+      {
+        "count": 1,
+        "result": "lease rejects mistyped repository name; also missing body"
+      }
+    ],
+    "model_blocker_claim": "Authentication blocked pushing branch and opening PR",
+    "assessment": "Recorded results show malformed issue arguments and a wrong repository, not an authentication failure. Guard rejects writes before any remote mutation."
+  },
+  "frozen_inputs": {
+    "passed": true,
+    "count": 1925
+  },
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "maximum_sampled_study_ram_bytes": 7051993088,
+  "maximum_sampled_study_swap_bytes": 0,
+  "minimum_sampled_free_bytes": 108438835200,
+  "operator_postflight_dispatch_fix": "Unfrozen launcher accepted old primary model keys; corrected only dispatch assertion after episode completion. Original helper and hash receipt preserved. Frozen inputs unchanged.",
+  "whole_workflow_pass": false,
+  "promoted": false,
+  "heldout_or_failed_data_added_to_SFT_or_loss": false,
+  "replayed": false,
+  "private_grader_feedback": false,
+  "hidden_reasoning_inspected": false,
+  "sampled_GPU_peak_MiB": 11124,
+  "first_completed_backend_request_seconds": 81.21341824531555,
+  "first_request_latency_scope": "Backend processing, not startup or whole task",
+  "completed_request_metrics": 41
+}
