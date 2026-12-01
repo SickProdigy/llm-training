@@ -73,3 +73,7 @@ remains frozen diagnostic evidence; queued comparator arms are held before
 exposure. Use a new independent task after correction, with actual source,
 roles/schema/caps and grader admission. Do not infer model inability from a
 missing-dependency route or replay an exposed case for a better score.
+
+The prospectively reserved `nicotine-example-local-echo-command-v1` family and descendants are excluded from both SFT/loss. Its operator-only native dispatcher/echo boundary controls now pass: reference15/15, unchanged plugin1/15, seven incorrect variants detected, and83original tests plus2subtests unchanged. A first operator harness hit a slot-protected logger method; a later control incorrectly counted unknown-command text as usage. Both are preserved and corrected before any model exposure. This is behavioral component qualification, not completed forge/actor admission or a model score. See reports/echo-command-operator-qualification.json.
+
+The future bridge uses `scoped_native_mcp_policy.py` through the new `scoped_native_mcp_bridge.py`, with the policy adjacent on Python's import path. Its actual HTTP transport passes the captured native-schema optional-body/state control, and actual Hermes-MCP read-only tools/identity/repository/schema admission passes. The old frozen bridges and model results are unchanged. Real disposable-fixture write permissions, execution-gate and native actor preflight still require qualification before exposure. See reports/echo-forge-bridge-admission.json.

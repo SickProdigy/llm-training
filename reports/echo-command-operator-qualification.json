@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-01",
+  "classification": "Fresh reserved local-only echo behavioral grader/operator control; no model outcome",
+  "family": "nicotine-example-local-echo-command-v1",
+  "passed": true,
+  "source": {
+    "head": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "files": 40,
+    "archive_sha256": "b975bf69c8cb74326a77cecb6be9f0f00fe129c4c126f36979b6b36a46d8c005",
+    "baseline_plugin_sha256": "c7f9513dfc3cd86eae13eaeb0170d043b187978254c6d7f29ef4f1dcd4ec22af",
+    "owner_worktree_not_copied": true,
+    "family": "nicotine-example-local-echo-command-v1",
+    "CPU_concurrent_memory_budget": {
+      "training_actor_MiB": 6656,
+      "training_supervisor_MiB": 512,
+      "this_CPU_control_MiB": 512,
+      "sum_hard_caps_MiB": 7680,
+      "study_limit_MiB": 8192,
+      "GPU_visibility": "void",
+      "swap": 0
+    }
+  },
+  "actual_Nicotine_version": "3.3.11",
+  "dependency_source_sha256": "008021e79243f65ddbe6b6b610941be7dcd1cbb07d0ed05ea04e81e75a00658c",
+  "scope": "Actual Nicotine PluginHandler construction/room-private dispatcher and BasePlugin echo methods, with local UI/network boundaries recorded; not GUI/Soulseek-server integration",
+  "control_scores": [
+    {
+      "label": "baseline",
+      "passed": 1,
+      "total": 15
+    },
+    {
+      "label": "collapsed-spaces",
+      "passed": 7,
+      "total": 15
+    },
+    {
+      "label": "echo-and-network",
+      "passed": 8,
+      "total": 15
+    },
+    {
+      "label": "empty-usage",
+      "passed": 9,
+      "total": 15
+    },
+    {
+      "label": "lost-load-log",
+      "passed": 14,
+      "total": 15
+    },
+    {
+      "label": "reference",
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "label": "wrong-private-network",
+      "passed": 8,
+      "total": 15
+    },
+    {
+      "label": "wrong-private-target",
+      "passed": 8,
+      "total": 15
+    },
+    {
+      "label": "wrong-public-network",
+      "passed": 8,
+      "total": 15
+    }
+  ],
+  "original_suite_summary": "83 passed, 2 subtests passed in 3.18s",
+  "grader_sha256": "8eff8e252f523546a816bb1e8930fccfa4a7767321623d8a1f23484d84a4da78",
+  "control_result_sha256": "0fa79b4d79f5396d8907ed249bbd397d700f3f193e5a099140cd2b3bd73fb16f",
+  "prior_operator_controls_preserved": [
+    {
+      "version": 1,
+      "outcome": "Harness failed because Logger instance method is slot-protected; no score produced",
+      "correction": "Class-level log/error patches and explicit isolated translation boundary"
+    },
+    {
+      "version": 2,
+      "outcome": "Reference15/15 but baseline7/15 incorrectly accepted unknown-command text as blank usage",
+      "correction": "Before actor exposure, v3 rejects unknown-command text, enforces baseline1/15 and adds direct core network boundary traps plus echo-then-send negative"
+    }
+  ],
+  "all_exact_CPU_helpers_removed": true,
+  "CPU_only_no_production_pause": true,
+  "GPU_training_separate_supervised_pilot": true,
+  "private_grader_and_reference_not_training_data_or_actor_inputs": true,
+  "model_calls": 0,
+  "forge_API_lease_controls_qualified": false,
+  "native_actor_environment_preflight_qualified": false,
+  "full_task_fixture_ready_for_actor": false,
+  "next": "Qualify integrated current-schema forge lease and exact native actor environment before matched base/final16adapter full coding/Gitea exposure. Pilot training still separate; no quality outcome."
+}

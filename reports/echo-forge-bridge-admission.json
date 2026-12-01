@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "classification": "Future integrated bridge software transport and actual Hermes-MCP read-only admission; no actor or mutation qualification",
+  "passed": true,
+  "synthetic_HTTP_control": {
+    "passed": true,
+    "actual_HTTP_bridge_executed": true,
+    "native_schema_fixture_used": true,
+    "optional_body_absent_and_state_forwarded_unchanged": true,
+    "lease_state_updated_from_upstream_response": true,
+    "second_issue_wrong_repo_and_other_issue_denied_before_forwarding": true,
+    "tools_list_schema_unchanged": true,
+    "calls": 6,
+    "upstream": "Isolated synthetic schema-validating HTTP server; no actual Gitea writes",
+    "bridge_sha256": "d9a9712af8772fe6b6b9d877b77016538fa05b4ce1c597e74c692c501bf5e99c",
+    "policy_sha256": "ef712077287d177a6d44a03fc0f42ef634fb21bcbc9462eb07cbc07dd70ea699",
+    "not_actual_forge_or_actor_qualification": true
+  },
+  "actual_MCP_read_control": {
+    "passed": true,
+    "actual_Hermes_MCP_tools": 25,
+    "actual_authenticated_identity": "hermes-agent",
+    "actual_target_repo_and_personal_fork_metadata_visible": true,
+    "live_issue_schema_matches_preserved_fixture": true,
+    "read_only_mutation_denied_before_forward": true,
+    "MCP_mutations": 0,
+    "model_calls": 0,
+    "scope": "Actual bridged tools/list, get_me and filtered repository search; actual create/fork/commit/PR fixture permissions and execution gate remain pending",
+    "bridge_sha256": "d9a9712af8772fe6b6b9d877b77016538fa05b4ce1c597e74c692c501bf5e99c"
+  },
+  "private_control_source_sha256": {
+    "synthetic": "a46d6973f53f13f97a615de36ddcad52296b9251a050ddf1178c1b0bafbf99a9",
+    "live_read": "05ce10ffcf039eca81872f73f35a759d74a36d43ef82255fec3d963ccf74d54a"
+  },
+  "CPU_helpers_exactly_removed": true,
+  "historical_bridges_conversations_and_scores_unchanged": true,
+  "MCP_mutations": 0,
+  "model_calls": 0,
+  "pending": "Exact new coding fixture permissions, real issue/fork/commit/PR and execution-gate admission, plus native actor preflight, before model exposure."
+}

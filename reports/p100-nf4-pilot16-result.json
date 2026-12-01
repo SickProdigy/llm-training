@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-01",
+  "classification": "First prospectively fixed16-update exploratory specialization pilot plus exact unmerged GGUF export; no agent-quality result",
+  "passed": true,
+  "registration_sha256": "d9703f64e50ddf8347f5fab1742dac2f49b5457369489d691f719b847f40b043",
+  "all_frozen_training_input_hashes_rechecked": true,
+  "training": {
+    "passed": true,
+    "global_step": 16,
+    "final_checkpoint_selected_prospectively": true,
+    "FP32_finite_adapter_tensors": 64,
+    "nonzero_learned_B_weights": true,
+    "source_tokens_and_labels_preserved": true,
+    "peak_allocated_bytes": 11275919872,
+    "peak_reserved_bytes": 16443768832,
+    "allocator_retries": 2,
+    "development_eval_loss": 0.37156856060028076,
+    "no_agent_quality_claim": true
+  },
+  "optimizer_loop_seconds": 865.7,
+  "training_data": {
+    "records": 12,
+    "train_records": 11,
+    "training_families": 5,
+    "development_loss_records": 1,
+    "prepared_manifest_sha256": "0f100cc5599b6ec0bdb666696297d294cedf169dff0c1e666c04c164633ef7e3",
+    "reserved_behavioral_families": 13
+  },
+  "checkpoint_selection": "Step16fixed before training, no checkpoint cherry-picking by development loss or task outcomes",
+  "resources": {
+    "primary_episode_peak_sampled_RAM_bytes": 6082113536,
+    "primary_episode_max_swap_bytes": 0,
+    "minimum_observed_free_bytes": 108362899456,
+    "minimum_storage_reserve_bytes": 107374182400,
+    "concurrent_CPU_controls_max_container_bytes": 536870912,
+    "sum_concurrent_container_memory_limits_bytes": 8053063680,
+    "study_memory_limit_bytes": 8589934592,
+    "container_limits_include_trusted_supervisor": true
+  },
+  "training_preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "training_cleanup_passed": true,
+  "unmerged_export": {
+    "passed": true,
+    "CPU_only": true,
+    "pinned_converter_revision": "abca6920035ed77c1d80eaf23d066e9d3a7c5b23",
+    "no_mtp_class_flag": true,
+    "all64_FP32_adapter_tensor_values_and_shapes_exact": true,
+    "bytes": 12588256,
+    "sha256": "840c5a513c570d19a09c610f5dc2aae833694631a7b3d0a9d63041dd860539dd",
+    "runtime_or_quality_qualified": false,
+    "source_adapter_sha256": "fc2caecf72dddd1fbcd42ceb69425423c0a4655e58b42ffbfe3fdbd4f7afc429"
+  },
+  "export_preservation": {
+    "passed": true,
+    "original_services_never_paused": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "export_cleanup_passed": true,
+  "production_configuration_changed": false,
+  "agent_quality_gain_qualified": false,
+  "limits": [
+    "Allocator recovered twice; no indefinite stability or larger training-context claim",
+    "Development loss is not held-out coding or community Q&A accuracy",
+    "New step16adapter has not passed native q4KV application or full Hermes/Gitea evaluation",
+    "Dense NF4 merge remains unqualified; deploy only through independently qualified unmerged route"
+  ],
+  "next": "Qualify final16adapter native q4KV load/application and disposable full-workflow fixture/forge admission, then fresh matched base-versus-adapter actors; keep SickGaming community roadmap separate."
+}
