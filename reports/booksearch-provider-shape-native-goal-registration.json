@@ -3,10 +3,13 @@
   "classification": "Prospectively registered fresh native-goal MiMo/Vibe coding and Gitea comparison",
   "family": "nicotine-booksearch-provider-response-shape-v1",
   "registration": {
-    "protocol_sha256": "b91a0bc00dc3c04effb79d5aad529bfaa0f6301bcb31dffd1f15364b50618df4",
-    "epoch": 1796104544.2326264,
+    "protocol_sha256": "3d84a4a317d2dc785d38ef37ef290be9c5c52e2df9d5a14eed63ab4f1b8ebc38",
+    "epoch": 1796104631.209093,
     "model_task_exposed": false,
-    "frozen_inputs": 1925
+    "frozen_inputs": 1925,
+    "revision": 2,
+    "supersedes_unexposed_protocol_sha256": "b91a0bc00dc3c04effb79d5aad529bfaa0f6301bcb31dffd1f15364b50618df4",
+    "operator_launcher_correction": "Restore recipe initialization removed during adapter preparation; initial launch NameError before Docker create. All actor/controller/profile/reference inputs unchanged."
   },
   "configuration": {
     "context": 98304,
