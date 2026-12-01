@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-01",
+  "classification": "CENSORED_OPERATOR_WRONG_WORKSPACE_MOUNT",
+  "model": "MiMo-V2.6-Distill-Qwen-9B-Q6_K",
+  "whole_workflow_scored": false,
+  "no_model_quality_verdict": true,
+  "first_wire": {
+    "model": true,
+    "tools": true,
+    "max_tokens": true,
+    "tool_header": true,
+    "execution_header": true,
+    "exact_guide_in_system": false,
+    "guide_heading_in_system": false,
+    "guide_found_roles": []
+  },
+  "root_cause": {
+    "cause_confirmed": true,
+    "classification": "operator_controller_variable_shadowing_wrong_actor_mount",
+    "overwritten_variable": "name",
+    "directory_loop_final_value": "llm-records",
+    "prepared_checkout": ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/operator-state/worktrees/localai-redirect-mimo-q6-20261201",
+    "prepared_guide_exists": true,
+    "actual_actor_bind_source_derived_from_frozen_controller": ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/operator-state/worktrees/llm-records",
+    "wrong_bind_source_exists_and_empty": true,
+    "Docker_legacy_Binds_created_missing_directory": true,
+    "actual_request_current_directory": "/workspace",
+    "guide_in_actual_request": false,
+    "all39_schemas_alias_cap_headers_correct": true,
+    "model_requests": 1,
+    "completed_model_response_captures": 0,
+    "exposed_case_must_not_be_replayed": true,
+    "next_gate": "Unique checkout variable, explicit fail-if-missing bind mounts, actual in-actor HEAD/40files/guide/remote verification plus full scripted native request before fresh quality tasks."
+  },
+  "placement": {
+    "passed": true,
+    "layers": [
+      [
+        "33",
+        "33"
+      ]
+    ],
+    "context": 98304
+  },
+  "actor_terminal": {
+    "terminal": true,
+    "exec_id": "0cc0e30c43e8f7fc1c67267bc26966a16ab7a0bb2e6ef006241048e35a33fb42",
+    "container_id": "31e57f388268ccd0f655659fa5fe7696aa9a2ec52cb2870606ab5fbad800e5f1",
+    "exit_code": 137,
+    "interruption": "actual-native-wire-mismatch",
+    "new_exec_requests": 0,
+    "deadline_epoch": 1796089242.858294,
+    "observed_epoch": 1796087476.82415
+  },
+  "run": {
+    "elapsed_seconds": 33.967142820358276,
+    "native_exit": 137,
+    "interruption": "actual-native-wire-mismatch",
+    "query_sha256": "e178a0af455a7aaca1b3460551cef54480ff179b340c3b7c599780cafd63f77e",
+    "one_task_only": true,
+    "not_quality_verdict": true
+  },
+  "baseline_source_unchanged": true,
+  "partial_local_grade_is_not_model_verdict": {
+    "source_sha256": "084c53a1a04143423370733473d21c108661058660f0f915c52769d4fc125649",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 5,
+      "total_cases": 27
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "forge_counts": {
+    "issues": 0,
+    "forks": 0,
+    "PRs": 0
+  },
+  "cleanup_passed": true,
+  "full_preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "all1890frozen_inputs_unchanged": true,
+  "peak_study_GiB": 6.561309814453125,
+  "swap_bytes": 0,
+  "final_reserves_GiB": {
+    "models": 109.74957656860352,
+    "docker_root": 103.75668334960938
+  },
+  "all_owned_GPU_containers_network_and_stopped_workers_removed": true,
+  "Vibe_arm_not_launched_and_protocol_retired": true,
+  "all9reserved_families_remain_outside_SFT_loss": true,
+  "no_reference_solution_to_actor": true,
+  "next": "Unique checkout variable, explicit fail-if-missing bind mounts, actual in-actor HEAD/40files/guide/remote verification plus full scripted native request before fresh quality tasks.",
+  "evidence_sha256": {
+    ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/protocol-v3.json": "2dfa56a5694702fbbe2619ee729a6bfa9b1bb2ddf52c7a303a8596fc822aa377",
+    ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/corrected-launcher-binding.json": "c0e155fb409b92c2f6238125a971bd319944cd8bbc3f6fcf8177bf7414e99623",
+    ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/controller_v3.py": "80461407258198e8eaf24c2298864dabfcda0dc36e47161bdbd82b25d3b1a799",
+    ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/runs/mimo-q6-v3/root-cause.json": "3e62e9e8102457e2330ca960540bfe91ea74431fbdb4ceec6dc952311248cb3f",
+    ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/runs/mimo-q6-v3/actual-wire-admission.json": "6589eb18a320769415a9cd232f0dc6e67790aa8824a776ca850bc72413a6d9f4",
+    ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/runs/mimo-q6-v3/episode/cleanup.json": "cd26d8695af46ebcfed52af30bd6090760cf0292d503444c6803e14ef1741700",
+    ".git/hermes-mimo-local-20261127/localai-no-redirect-20261201/runs/mimo-q6-v3/postflight/preservation.json": "afeb96e2c2fd32cd7a3e5ea1679d91b60e7c2c66db7f86b364166177b4ce320b"
+  }
+}
