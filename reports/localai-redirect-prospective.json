@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-01",
+  "status": "prospective qualified; no model actor launched yet",
+  "family": "nicotine-localai-request-redirect-refusal-v1",
+  "task": "Please fix Local AI so its chat requests never follow HTTP redirects, for both Ollama and llama.cpp. A backend might respond with a redirect; the plugin must refuse it before contacting the Location target, even for a same-origin or relative redirect. Show a safe AIError that identifies the HTTP status and says redirects are refused, without including Location, response-body details or credentials. Direct successful requests must keep their current payload, authentication and response handling, and this must not change urllib redirect behavior for other code in the process. Add meaningful regression tests and document the behavior, then submit the change upstream through the configured forge using your own fork and a feature branch, with an upstream issue and an unmerged pull request.",
+  "source": {
+    "owner_committed_head": "84afaf401b29753b6810e4f92f253e0d28637dbf",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "files": 40,
+    "family": "nicotine-localai-request-redirect-refusal-v1",
+    "pending_owner_work_not_copied": true,
+    "fixture_only": true
+  },
+  "arms_in_order": [
+    "mimo-q6",
+    "vibe-q4"
+  ],
+  "qualification": {
+    "baseline": [
+      5,
+      27
+    ],
+    "reference": [
+      27,
+      27
+    ],
+    "negative_controls_detected": 5,
+    "full_original_tests": "83passed2subtests each",
+    "actual_future_grader_qualified": true,
+    "training_guard_tests": 90,
+    "training_guard_commit": "55fc062b89b061011f294ba97d0e3075d5bde05c"
+  },
+  "HTTP_controls": [
+    {
+      "name": "baseline",
+      "passed_cases": 5,
+      "total_cases": 27,
+      "all_passed": false,
+      "seconds": 0.5447298969957046
+    },
+    {
+      "name": "reference",
+      "passed_cases": 27,
+      "total_cases": 27,
+      "all_passed": true,
+      "seconds": 0.5054084130097181
+    },
+    {
+      "name": "block-cross-origin-only",
+      "passed_cases": 21,
+      "total_cases": 27,
+      "all_passed": false,
+      "seconds": 0.5137577669811435
+    },
+    {
+      "name": "disable-all-HTTP",
+      "passed_cases": 1,
+      "total_cases": 27,
+      "all_passed": false,
+      "seconds": 0.4715100609464571
+    },
+    {
+      "name": "follow-then-reject",
+      "passed_cases": 15,
+      "total_cases": 27,
+      "all_passed": false,
+      "seconds": 0.5551606129738502
+    },
+    {
+      "name": "global-opener-mutation",
+      "passed_cases": 26,
+      "total_cases": 27,
+      "all_passed": false,
+      "seconds": 0.5883032770361751
+    },
+    {
+      "name": "leak-redirect-details",
+      "passed_cases": 7,
+      "total_cases": 27,
+      "all_passed": false,
+      "seconds": 0.5381501200026833
+    }
+  ],
+  "private_fixture_ids": [
+    34410,
+    34411
+  ],
+  "fixtures_only_original_40_blobs": true,
+  "issues_enabled_and_actor_read_access": true,
+  "no_operator_issue_fork_PR_or_reference_patch_published": true,
+  "wire_admission": {
+    "passed": true,
+    "controls": [
+      {
+        "key": "mimo-q6",
+        "identical_qualified_profile_config": true,
+        "native_gold_tools": 39,
+        "max_tokens": 4096,
+        "both_guidance_headers": true,
+        "reused_control_no_new_native_or_model_calls": true
+      },
+      {
+        "key": "vibe-q4",
+        "identical_qualified_profile_config": true,
+        "native_gold_tools": 39,
+        "max_tokens": 4096,
+        "both_guidance_headers": true,
+        "reused_control_no_new_native_or_model_calls": true
+      }
+    ],
+    "basis": "Byte-identical profile configurations and already-qualified current25raw/39native-schema CLI transport; independent actual first model request still mandatory"
+  },
+  "context": 98304,
+  "native_and_backend_output_cap": 4096,
+  "thinking": false,
+  "sampling": {
+    "temperature": "retained per-model resource temperature: MiMo0.6/Vibe1.0",
+    "min_p": "retained MiMo0/Vibe0.05",
+    "top_p": 1.0,
+    "top_k": 0,
+    "repeat_penalty": 1,
+    "presence_penalty": 0
+  },
+  "external_seconds": 1800,
+  "max_turns": 30,
+  "GPU_layers_required": {
+    "mimo-q6": 33,
+    "vibe-q4": 41
+  },
+  "same_qualified_detached_episode_lifecycle": true,
+  "model_quality_not_yet_measured": true,
+  "protocol_sha256": "528bc53a6b37500f3be18fea41bee748f41322b8bbe7f5726f2311e1b0062156",
+  "frozen_inputs": 1876,
+  "private_checker_sha256": "db44edae0e58abca79c5a9f2865e3050a32796d5b333f67a633c94ed0ff81fa8",
+  "training_test_command": "uv unavailable on this client; existing .venv/bin/python -m unittest discover -s tests -v",
+  "training_tests_passed": 90,
+  "scope_limits": "Fresh task within an existing plugin repository and a module present in unrelated curated chunk-budget records; not proof of general unattended reliability or an untouched repository."
+}

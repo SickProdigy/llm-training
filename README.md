@@ -6,6 +6,8 @@ Specialize an instruction checkpoint for local coding and the configured Gitea w
 
 ## Current status
 
+- **Fresh LocalAI task qualified before exposure:** [the redirect-refusal comparison](reports/localai-redirect-prospective.json) has baseline5/27 and reference27/27 actual HTTP checks, five detected negative controls and intact83original tests/2subtests. MiMoQ6 thenVibeQ4 are prospective. The ninth family and descendants are excluded from training/loss;90tooling tests pass. No model result yet.
+
 - **Integrated supervision now qualifies:** [five CPU lifecycle controls and real P100 restoration](reports/supervised-episode-qualification.json) pass using the detached supervisor and durable exec. Original services/configuration, all23models and full Hermes-Codex state are preserved. Scripted native replies establish plumbing only; next is a fresh independent coding/Gitea comparison, not another replay or a model promotion.
 
 - **Latest 35B workflow is censored:** [the unfinished Book Search draft](reports/booksearch-limit-35b-interrupted.json) passes 21/22 native checks and all original tests, but the supervision process disappeared and a recovery helper failed. Cleanup restored services; original-client preservation passes. Authored tests remain failing and no contribution was published. This cannot rank the model. The detached lifecycle now passes CPU controls and real P100 restoration; this interrupted case remains frozen and unrankable.
