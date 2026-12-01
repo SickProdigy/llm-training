@@ -383,3 +383,7 @@ were censored by a900-second cold-load deadline and an explicit operator stop;
 neither supplies a numerical verdict. All source/artifacts, failure receipts
 and service restoration/preservation remain recorded. The new unmerged export
 does not turn that failed merged-HF check into a pass.
+
+## Experimental main-runner NF4 mode
+
+The [portable main-runner recipe](../../docs/p100-nf4-training.md) now passes actual two-update/separate-process-resume qualification on the P100, with exact adapter/optimizer/scaler equality and94repository tests. The standalone historical controls remain unchanged. Allocator retries recovered in both main-runner phases; no long-run or agent-quality result follows. Dense NF4 merge/export remains unqualified.

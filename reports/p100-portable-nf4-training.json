@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-01",
+  "classification": "Experimental portable main-runner NF4 two-update and separate-process checkpoint-resume qualification; not useful pilot or agent quality",
+  "passed": true,
+  "main_entrypoint": "hermes_training.training.run (same implementation called by hermes-train train)",
+  "config_example": "configs/qwen35-4b-p100-nf4.json",
+  "mode": "nf4-p100-experimental",
+  "scope": {
+    "GPU": "one Tesla P100",
+    "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "quantized_text_linears": 248,
+    "NF4_double_quant": true,
+    "compute_dtype": "fp16",
+    "adapter_dtype": "fp32",
+    "rank": 16,
+    "max_length": 4096,
+    "natural_reviewed_examples_only_no_extra_fullwindow_backward": true,
+    "updates": 2,
+    "resume_checkpoint": 1,
+    "gradient_accumulation": 4,
+    "batch_size": 1,
+    "train_records": 9,
+    "development_loss_records": 1
+  },
+  "result": {
+    "passed": true,
+    "actual_portable_training_run": true,
+    "all64_FP32_adapters_and_complete_optimizer_scaler_resume_exact": true,
+    "agent_quality_tested": false
+  },
+  "GPU_memory": {
+    "initial": {
+      "peak_allocated_bytes": 11180296192,
+      "peak_reserved_bytes": 16085155840
+    },
+    "resume": {
+      "peak_allocated_bytes": 11180295680,
+      "peak_reserved_bytes": 15988686848
+    }
+  },
+  "allocator_retry_warnings": 2,
+  "resources": {
+    "max_sampled_aggregate_memory_bytes": 7012048896,
+    "max_swap_bytes": 0,
+    "min_free_bytes": 108811997184,
+    "minimum_storage_reserve_bytes": 107374182400
+  },
+  "tests": {
+    "passed": 94,
+    "seconds": 4.295,
+    "first_suite": "93pass/1failure because existing test required QLoRA diagnostic text; message corrected, no assertions weakened",
+    "CPU_plan": {
+      "train": 9,
+      "eval": 1,
+      "starts_training": false,
+      "downloads_weights": false
+    }
+  },
+  "prior_integration_attempt": {
+    "passed": false,
+    "stopped_before_weight_load_or_updates": true,
+    "cause": "Harness HF_HOME pointed at256MiB tmpfs; unchanged storage floor rejected it",
+    "fix": "New isolated v2 uses persistent study cache; old evidence preserved",
+    "restore_preservation_cleanup_passed": true
+  },
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "qualified_dependency_lock_sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989",
+  "source_sha256": {
+    "src/hermes_training/training.py": "bf16d270c7b6b560559cf05989961edadb9dfdb763b65c9bebae3aa7202686df",
+    "src/hermes_training/nf4.py": "7efabd6cf9ad24dd1eb90430d085b8415940907444ac8cd3bb75b86e82b4d8dc"
+  },
+  "evidence_sha256": {
+    "protocol.json": "9983005acf7eb29855f1f2acb0fffba0753163fb73add2c48fd4acad3781b78e",
+    "worker.py": "74759dc440ccd672e2d65439b6bb2504d90b3b9b9a191f7f8496a959b1b610bc",
+    "run/output/result.json": "74bae5010696e0ac7dd933c178e028a82ecfeec5cb572ef72f5195e4aea49c2d",
+    "run/preservation.json": "105a4d868a76e632977477ae59cba64ff1f6b45164508d4c2ff7247aae715a9e",
+    "run/episode/cleanup.json": "50b68e52f392fe8825c10770068be2c68619f196178ba729219b802bfba3dc8d",
+    "run/independent-adapter-audit.json": "1892e2c9552f28a75a4700d0964c0fd6e7fdf8fe673f5760db632145644e6c7b"
+  },
+  "limits": [
+    "Allocator retry warnings observed; no long-run stability or larger-context claim",
+    "Only ten component seeds, not broad autonomous trajectories",
+    "NF4 dense merge/export remains unqualified and main commands reject it",
+    "Adapter weights are byte-identical and configuration semantically equal to the standalone control used for unmerged GGUF runtime qualification; no native coding-quality evaluation exists"
+  ],
+  "agent_quality_gain_qualified": false,
+  "production_configuration_changed": false,
+  "new_model_downloads": false,
+  "next": "Broader reviewed successful current-interface trajectories, bounded specialization pilot and fresh held-out base/adapter native coding/Gitea evaluation.",
+  "independent_adapter_audit": {
+    "passed": true,
+    "CPU_weights_only_independent_audit": true,
+    "FP32_tensors": 64,
+    "finite_tensors": 64,
+    "changed_checkpoint1_to2": 64,
+    "resumed_vs_uninterrupted_all64_exact": true,
+    "final_adapter_sha256": "316a2a5c1a764853ce3311a8a66b01f69c246dae2f61ec1a37bf2a1f7bd35c8a"
+  },
+  "portable_vs_prior_standalone_adapter": {
+    "weights_byte_identical_sha256": "316a2a5c1a764853ce3311a8a66b01f69c246dae2f61ec1a37bf2a1f7bd35c8a",
+    "config_equal_except_unordered_target_module_list_order": true,
+    "config_not_byte_identical": true
+  }
+}

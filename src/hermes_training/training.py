@@ -16,6 +16,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from .data import DataError, canonical, digest, verify_prepared
+from . import nf4
 from .device import check_device
 from .loss_backend import configure_chunked_loss_backend
 from .precision import fp16_initial_scale, configure_fp16_scaler
@@ -103,8 +104,7 @@ def config(path):
         raise DataError("Unsupported loss mode")
     if any(type(c[k]) is not int or c[k] <= 0 for k in ("max_length", "max_steps", "rank", "minimum_free_GiB")):
         raise DataError("Lengths, steps, rank and reserve must be positive integers")
-    if c.get("quantization") is not None:
-        raise DataError("This first pipeline uses unquantized LoRA; QLoRA needs separate qualification")
+    nf4.validate(c)
     if c.get("chunked_loss_backend", "auto") not in ("auto", "torch"):
         raise DataError("chunked_loss_backend must be auto or torch")
     fp16_initial_scale(c)
@@ -210,12 +210,16 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
     os.environ.setdefault("HF_HOME", str(cache))
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
     packages = {n: importlib.metadata.version(n) for n in ("torch", "transformers", "trl", "peft", "datasets", "accelerate")}
+    quantized = nf4.validate(c)
+    if quantized:
+        packages["bitsandbytes"] = importlib.metadata.version("bitsandbytes")
     selected_lock = dependency_lock(c, packages)
     import torch
     from datasets import Dataset
-    from peft import LoraConfig
+    from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
     from trl import SFTConfig, SFTTrainer
+    from transformers import set_seed
 
     cpu = bool(c.get("cpu_smoke", False))
     if cpu and not allow_synthetic:
@@ -232,6 +236,7 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
                 "dependency_lock_sha256": selected_lock["sha256"],
                 "trainer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "loss_selector_source_sha256": hashlib.sha256(Path(__file__).with_name("loss_backend.py").read_bytes()).hexdigest(),
+                "nf4_source_sha256": hashlib.sha256(Path(__file__).with_name("nf4.py").read_bytes()).hexdigest(),
                 "precision_source_sha256": hashlib.sha256(Path(__file__).with_name("precision.py").read_bytes()).hexdigest(),
                 "device_prerequisite_source_sha256": hashlib.sha256(Path(__file__).with_name("device.py").read_bytes()).hexdigest(),
                 "training_scope": "assistant completions only; tool results and prompts masked"}
@@ -268,12 +273,18 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
         datasets[split] = Dataset.from_list(expected_tokens[split])
     # Reject oversized data before downloading/loading model weights.
     loader = AutoModelForCausalLM if c["loader"] == "causal" else AutoModelForImageTextToText
-    model = loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype,
-                                   attn_implementation="eager", trust_remote_code=False)
+    set_seed(c["seed"])
+    model = (nf4.load_model(loader, c, torch) if quantized else
+             loader.from_pretrained(c["model_id"], revision=c["revision"], dtype=dtype,
+                                    attn_implementation="eager", trust_remote_code=False))
     model.config.use_cache = False
     lora = LoraConfig(r=c["rank"], lora_alpha=2*c["rank"], lora_dropout=0.0,
                       target_modules=c.get("target_modules", ["q_proj", "k_proj", "v_proj", "o_proj"]),
                       exclude_modules=c.get("exclude_modules"), bias="none", task_type="CAUSAL_LM")
+    original_adapters = None
+    if quantized:
+        model = get_peft_model(model, lora)
+        original_adapters = nf4.capture_adapters(model, torch)
     args = SFTConfig(output_dir=str(output), max_length=c["max_length"], max_steps=c["max_steps"],
                      per_device_train_batch_size=1, per_device_eval_batch_size=1,
                      gradient_accumulation_steps=c.get("gradient_accumulation_steps", 4),
@@ -288,7 +299,18 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
                      eval_strategy="steps", eval_steps=c.get("save_steps", 10), logging_steps=1,
                      report_to="none", dataloader_num_workers=0, optim="adamw_torch")
     trainer = SFTTrainer(model=model, args=args, train_dataset=datasets["train"],
-                         eval_dataset=datasets["eval"], processing_class=tokenizer, peft_config=lora)
+                         eval_dataset=datasets["eval"], processing_class=tokenizer, peft_config=None if quantized else lora)
+    if quantized:
+        adapter_policy = nf4.restore_adapters(trainer, original_adapters, torch)
+        del original_adapters
+        (output / f"adapter-precision-{time.time_ns()}.json").write_text(json.dumps(adapter_policy) + "\n")
+        original_save = model.save_pretrained
+        def adapter_only_save(*args, **kwargs):
+            if any(v.modules_to_save for v in model.peft_config.values()):
+                raise DataError("NF4 export must contain adapter tensors only")
+            kwargs['save_embedding_layers'] = False
+            return original_save(*args, **kwargs)
+        model.save_pretrained = adapter_only_save
     scaler_policy = configure_fp16_scaler(trainer, c, torch_module=torch)
     with (output / f"fp16-scaler-init-{time.time_ns()}.json").open("x") as receipt:
         receipt.write(json.dumps(scaler_policy, indent=2) + "\n")
@@ -328,6 +350,8 @@ def run(config_path, data_path, output, *, resume=None, allow_synthetic=False):
 def export_plan(run_dir, llama_root, output_dir, quant="Q6_K"):
     run_dir = Path(run_dir).resolve()
     contract = json.loads((run_dir / "run-contract.json").read_text())
+    if contract["config"].get("quantization") is not None:
+        raise DataError("NF4 requires separately qualified unmerged GGUF adapter export; dense merge is unqualified")
     if not (run_dir / "adapter/adapter_config.json").is_file():
         raise DataError("A completed adapter export is required")
     if quant not in ("Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0"):
@@ -372,6 +396,8 @@ def _save_checkpoint(run_dir, output_dir, *, with_adapter, minimum_free_gib=None
     run_dir, output = Path(run_dir).resolve(), Path(output_dir).resolve()
     contract = json.loads((run_dir / "run-contract.json").read_text())
     c = contract["config"]
+    if c.get("quantization") is not None:
+        raise DataError("NF4 dense export is unqualified; use the separately qualified unmerged adapter route")
     adapter = run_dir / "adapter"
     adapter_config = json.loads((adapter / "adapter_config.json").read_text())
     if adapter_config.get("base_model_name_or_path") != c["model_id"]:
