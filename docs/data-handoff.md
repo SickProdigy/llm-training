@@ -1,5 +1,7 @@
 # Moving reviewed data to another training PC
 
+The current reviewed handoff is `data/private/handoffs/curated-components-discovery-owner-profile-20261201`:11components,10train across4families and1Auto-Buddy development-loss record. [Discovery review](../reports/current-mcp-discovery-component.json). Earlier handoffs below are preserved historical snapshots.
+
 `bundle-data` creates a local, private directory containing only the approved source JSONL, exact prepared train/evaluation files, their original manifest, and a checksum receipt. It revalidates review attestations and reconstructs both splits from the source before accepting them. No raw captures, hidden reasoning, credentials, weights, checkpoints, tokenizer downloads, or other files from the private-data directory are copied.
 
 Use an existing synchronized environment with `--no-sync` so a data-only command does not remove its selected CPU/training extras. On a new checkout, install the base environment with `uv sync --frozen` first; choose hardware-specific extras separately.
@@ -80,3 +82,13 @@ uv run --frozen --no-sync python scripts/audit_tool_interface.py \
 ```
 
 The receiving request must contain the actual deployment tool schemas. Local validation passes all10records against the current39tools. All10fit4096tokens with actual MiMo/Qwen tokenizers and reference-equal rendering; role-opening/reasoning delimiters are not supervised. The forge components preserve actual raw call arguments and result payload bytes, use exact native bridge names/schemas, and disclose the deterministic owner presentation envelope. They are expert-authored components, not a full native CLI or autonomous model workflow. The new private bundle has not been transferred to another PC. Hardware qualification and broader useful data remain required before a new training pilot. [Source, encoding, compatibility and handoff receipt](../reports/current-mcp-curated-components.json).
+
+## Owner-profile discovery handoff, December1
+
+The new record combines one actual native `terminal` Git-remote read and two actual Hermes Gitea MCP identity/search calls. The user context supplies neither forge-account names nor upstream/fork owners. Fixture preparation cloned the existing private development fork and configured `upstream` from its independently verified real parent; it is excluded from the positive calls. No code/issue/fork/PR mutation or GPU use occurred. Context and final answer are explicitly expert-authored; this is one discovery component, not an autonomous workflow.
+
+The terminal parameter schema matches the owner profile. Its longer owner description is supplied explicitly from the captured deployment registry; the raw stock terminal capture and earlier untrained variant remain preserved. MCP server text is unchanged under the previously qualified owner presentation envelope. MiMo/Qwen lengths are2235/2483tokens, with240/286supervised targets; exact reference rendering and masks pass. All earlier ten records remain unchanged. The family stays with Local AI development in training, and the existing Auto Buddy loss family stays separate. All twelve reserved benchmark families remain excluded. No training has used this new bundle yet.
+
+```sh
+uv run --frozen --no-sync hermes-train verify-bundle data/private/handoffs/curated-components-discovery-owner-profile-20261201
+```

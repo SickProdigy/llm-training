@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-01",
+  "records": 11,
+  "train_records": 10,
+  "training_families": 4,
+  "development_loss_records": 1,
+  "review": {
+    "passed": true,
+    "classification": "Read-only checkout/account/upstream discovery expert component; not autonomous quality or new family",
+    "actual_native_terminal_calls": 1,
+    "actual_raw_MCP_calls": 2,
+    "model_calls": 0,
+    "fixture_parent_independently_verified": {
+      "operator_only_readback": true,
+      "parent": "chatgpt-codex/nicotineplus-plugins-train-localai-20261130",
+      "fork": "hermes-agent/nicotineplus-plugins-train-localai-20261130",
+      "configured_upstream_remote_from_actual_parent": true,
+      "no_remote_mutations": true,
+      "actor_and_upstream_tool_context_not_user_supplied": true
+    },
+    "schemas_exact_current_deployment": true,
+    "terminal_owner_profile_description_bound": true,
+    "stock_terminal_parameters_unchanged": true,
+    "terminal_description_only_variant_disclosed": true,
+    "owner_registry_sha256": "a957ae96be26e8e7d0da0d315f0240b11fcd0b90610e739c67fa64135b2b109a",
+    "raw_selected_calls_results_unchanged": true,
+    "native_MCP_name_and_owner_envelope_mapping_disclosed": true,
+    "no_upstream_or_fork_mutation": true,
+    "no_issues_created": true,
+    "helper_cleanup_passed": true,
+    "production_never_paused": true,
+    "source_capture_sha256": "82973dd617bdc6c97311db5d1744fbd9d927fe39fe4028350ece78f450fc723d",
+    "encoding": {
+      "MiMo": {
+        "tokens": 2235,
+        "supervised_tokens": 240
+      },
+      "Qwen": {
+        "tokens": 2483,
+        "supervised_tokens": 286
+      }
+    },
+    "benchmark_or_hidden_reasoning_included": false,
+    "full_native_workflow_or_quality_claim": false,
+    "old10records_unchanged": true
+  },
+  "prepared_manifest_sha256": "ebb6d299e1ee4992cc5202b484c2a0c52a2ca4e336bf9edf81d56e17df950ef8",
+  "handoff_verified": {
+    "passed": true,
+    "format": 1,
+    "files_verified": 4,
+    "train_records": 10,
+    "eval_records": 1,
+    "synthetic_only_smoke": false,
+    "source_and_split_revalidated": true,
+    "training_hardware_qualified": false
+  },
+  "training_started": false,
+  "new_family_breadth_added": false,
+  "missing": "Broader independent successful coding families and complete workflow demonstrations; a measured specialization pilot and fresh held-out native evaluation remain pending.",
+  "current_source": "data/private/curated-gitea-discovery-owner-profile-20261201/components-with-discovery.jsonl",
+  "current_prepared": "data/prepared/curated-components-discovery-owner-profile-20261201",
+  "current_handoff": "data/private/handoffs/curated-components-discovery-owner-profile-20261201",
+  "source_sha256": "72e01bd9c2e11dd8d143392c0a94a414fdd0fbbcb47e530557a3f5a947bae071",
+  "CLI_verify_bundle": {
+    "passed": true,
+    "format": 1,
+    "files_verified": 4,
+    "train_records": 10,
+    "eval_records": 1,
+    "synthetic_only_smoke": false,
+    "source_and_split_revalidated": true,
+    "training_hardware_qualified": false
+  },
+  "CPU_training_plan": {
+    "train_conversations": 10,
+    "eval_conversations": 1,
+    "starts_training": false,
+    "downloads_weights": false
+  },
+  "earlier_stock_description_variant_preserved_untrained": true
+}
