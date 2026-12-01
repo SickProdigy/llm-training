@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-01",
+  "classification": "Actual physical P100 tiny NF4 separate-process checkpoint/resume qualification; not full-model QLoRA",
+  "passed": true,
+  "source_sha256": "ce3ee35372ef90fb769ac1b4a6208fa9692612e959d5f98a55ef43ed3649ea95",
+  "original_attempts_preserved": [
+    {
+      "attempt": "operator-startup-v1",
+      "outcome": "snapshot output path mismatch before service pause or actual GPU probe"
+    },
+    {
+      "attempt": "GPU-v2",
+      "outcome": "first child TimeoutExpired180s without phase result; exact stage unknown, not a kernel verdict"
+    }
+  ],
+  "CPU_preflight": {
+    "passed": true,
+    "CPU_only_preflight": true,
+    "no_GPU_device_nodes": true,
+    "versions": {
+      "torch": "2.14.0+cu126",
+      "bitsandbytes": "0.49.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "trl": "1.19.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0"
+    },
+    "lock": {
+      "file": "experiments/p100-cu126/uv.lock",
+      "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+    },
+    "bnb_cuda126_sha256": "f32d6c1a7c06b78b4e72d72d78edce7ee377a64bb3f08815d8afbf40b963d413",
+    "elapsed_seconds": 127.64255099801812,
+    "GPU_kernel_or_training_qualified": false
+  },
+  "CPU_preflight_stages": [
+    {
+      "stage": "started",
+      "phase": "preflight",
+      "elapsed_seconds": 1.1569936759769917e-06
+    },
+    {
+      "stage": "import_dependency_validator",
+      "phase": "preflight",
+      "elapsed_seconds": 0.09380510199116543
+    },
+    {
+      "stage": "package_metadata",
+      "phase": "preflight",
+      "elapsed_seconds": 5.025439292017836
+    },
+    {
+      "stage": "import_torch",
+      "phase": "preflight",
+      "elapsed_seconds": 5.610783301992342
+    },
+    {
+      "stage": "import_bitsandbytes",
+      "phase": "preflight",
+      "elapsed_seconds": 37.2052731430158
+    },
+    {
+      "stage": "hash_cuda126_library",
+      "phase": "preflight",
+      "elapsed_seconds": 125.78177704202244
+    },
+    {
+      "stage": "pinned_imports_and_binary_passed",
+      "phase": "preflight",
+      "elapsed_seconds": 127.64232637704117
+    }
+  ],
+  "startup_observation": "During CPU imports, proc21 observed inD/folio_wait_bit_common while read_bytes advanced128929792to205238272. This supports file-read delays in that preflight; it does not prove the exact cause/stage of the earlier uninstrumented timeout.",
+  "GPU_result": {
+    "passed": true,
+    "three_separate_worker_processes": true,
+    "exact_resumed_vs_uninterrupted_checkpoint": true,
+    "optimizer_steps": 2,
+    "scope": "Tiny random NF4 matrix, FP16 compute, FP32 rank4 adapters and AdamW; no HF loader or full-model fit",
+    "full_model_QLoRA_qualified": false,
+    "agent_quality_qualified": false
+  },
+  "phases": {
+    "full": {
+      "passed": true,
+      "phase": "full",
+      "contract": {
+        "script_sha256": "ce3ee35372ef90fb769ac1b4a6208fa9692612e959d5f98a55ef43ed3649ea95",
+        "lock": {
+          "file": "experiments/p100-cu126/uv.lock",
+          "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+        },
+        "versions": {
+          "torch": "2.14.0+cu126",
+          "bitsandbytes": "0.49.0",
+          "transformers": "5.24.1",
+          "peft": "0.22.0",
+          "trl": "1.19.0",
+          "accelerate": "1.16.0",
+          "datasets": "5.2.0"
+        },
+        "bnb_cuda126_sha256": "f32d6c1a7c06b78b4e72d72d78edce7ee377a64bb3f08815d8afbf40b963d413",
+        "device": "Tesla P100-PCIE-16GB",
+        "compute_capability": [
+          6,
+          0
+        ],
+        "seed": 3407,
+        "quant_type": "nf4",
+        "compute_dtype": "fp16",
+        "adapter_dtype": "fp32",
+        "rank": 4
+      },
+      "completed_steps": 2,
+      "losses": [
+        0.3699781000614166,
+        0.3426949977874756
+      ],
+      "peak_allocated_bytes": 67152896,
+      "peak_reserved_bytes": 69206016,
+      "frozen_packed_base_unchanged": true
+    },
+    "partial": {
+      "passed": true,
+      "phase": "partial",
+      "contract": {
+        "script_sha256": "ce3ee35372ef90fb769ac1b4a6208fa9692612e959d5f98a55ef43ed3649ea95",
+        "lock": {
+          "file": "experiments/p100-cu126/uv.lock",
+          "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+        },
+        "versions": {
+          "torch": "2.14.0+cu126",
+          "bitsandbytes": "0.49.0",
+          "transformers": "5.24.1",
+          "peft": "0.22.0",
+          "trl": "1.19.0",
+          "accelerate": "1.16.0",
+          "datasets": "5.2.0"
+        },
+        "bnb_cuda126_sha256": "f32d6c1a7c06b78b4e72d72d78edce7ee377a64bb3f08815d8afbf40b963d413",
+        "device": "Tesla P100-PCIE-16GB",
+        "compute_capability": [
+          6,
+          0
+        ],
+        "seed": 3407,
+        "quant_type": "nf4",
+        "compute_dtype": "fp16",
+        "adapter_dtype": "fp32",
+        "rank": 4
+      },
+      "completed_steps": 1,
+      "losses": [
+        0.3699781000614166
+      ],
+      "peak_allocated_bytes": 67148800,
+      "peak_reserved_bytes": 69206016,
+      "frozen_packed_base_unchanged": true
+    },
+    "resume": {
+      "passed": true,
+      "phase": "resume",
+      "contract": {
+        "script_sha256": "ce3ee35372ef90fb769ac1b4a6208fa9692612e959d5f98a55ef43ed3649ea95",
+        "lock": {
+          "file": "experiments/p100-cu126/uv.lock",
+          "sha256": "31a5c275d4445e4646f00b4c70fd2e7a8516d59a89267c0b1a3e92b2ea08b989"
+        },
+        "versions": {
+          "torch": "2.14.0+cu126",
+          "bitsandbytes": "0.49.0",
+          "transformers": "5.24.1",
+          "peft": "0.22.0",
+          "trl": "1.19.0",
+          "accelerate": "1.16.0",
+          "datasets": "5.2.0"
+        },
+        "bnb_cuda126_sha256": "f32d6c1a7c06b78b4e72d72d78edce7ee377a64bb3f08815d8afbf40b963d413",
+        "device": "Tesla P100-PCIE-16GB",
+        "compute_capability": [
+          6,
+          0
+        ],
+        "seed": 3407,
+        "quant_type": "nf4",
+        "compute_dtype": "fp16",
+        "adapter_dtype": "fp32",
+        "rank": 4
+      },
+      "completed_steps": 2,
+      "losses": [
+        0.3699781000614166,
+        0.3426949977874756
+      ],
+      "peak_allocated_bytes": 67151872,
+      "peak_reserved_bytes": 69206016,
+      "frozen_packed_base_unchanged": true
+    }
+  },
+  "GPU_suite_stages": [
+    {
+      "stage": "started",
+      "phase": "suite",
+      "elapsed_seconds": 1.1399970389902592e-06
+    },
+    {
+      "stage": "worker_start",
+      "phase": "suite",
+      "elapsed_seconds": 0.0001191999763250351,
+      "worker_phase": "full"
+    },
+    {
+      "stage": "worker_finished",
+      "phase": "suite",
+      "elapsed_seconds": 51.394425935985055,
+      "worker_phase": "full"
+    },
+    {
+      "stage": "worker_start",
+      "phase": "suite",
+      "elapsed_seconds": 51.394607199996244,
+      "worker_phase": "partial"
+    },
+    {
+      "stage": "worker_finished",
+      "phase": "suite",
+      "elapsed_seconds": 67.32959213096183,
+      "worker_phase": "partial"
+    },
+    {
+      "stage": "worker_start",
+      "phase": "suite",
+      "elapsed_seconds": 67.32972275296925,
+      "worker_phase": "resume"
+    },
+    {
+      "stage": "worker_finished",
+      "phase": "suite",
+      "elapsed_seconds": 80.1021929269773,
+      "worker_phase": "resume"
+    },
+    {
+      "stage": "comparison_import_torch",
+      "phase": "suite",
+      "elapsed_seconds": 80.10230938094901
+    },
+    {
+      "stage": "checkpoint_comparison_passed",
+      "phase": "suite",
+      "elapsed_seconds": 83.49075754795922
+    }
+  ],
+  "maximum_Torch_allocated_bytes": 67152896,
+  "maximum_Torch_reserved_bytes": 69206016,
+  "maximum_sampled_study_RAM_bytes": 841502720,
+  "maximum_sampled_swap_bytes": 0,
+  "minimum_sampled_free_bytes": 108369084416,
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true
+  },
+  "cleanup_passed": true,
+  "independent_CPU_artifact_audit_pending": false,
+  "full_pretrained_quantized_loader_qualified": false,
+  "full_4096_token_quantized_fit_qualified": false,
+  "agent_quality_gain_qualified": false,
+  "new_weights_or_packages_downloaded": false,
+  "production_driver_or_configuration_changed": false,
+  "heldout_training_data_used": false,
+  "next_gate": "Retained pretrained4B HF quantized loader, real4096-token finite optimizer/update/save-resume fit, exact prepared-data masks and immutable base identity; main runner still rejects QLoRA.",
+  "independent_CPU_artifact_audit": {
+    "passed": true,
+    "scope": "Independent CPU weights-only load and per-tensor canonical hashes of actual checkpoint artifacts",
+    "checkpoint_file_sha256": {
+      "full": "2738b2b84bdbea8ec295cab5e62cb3c1469291392cbcd32aaa3cdfd92c996165",
+      "partial": "616acf1eee2123e5b9874ca2d1934d72182e7c53d118c4590bfd1ed06122d513",
+      "resume": "eeeb49200ae686bcb995ee9910955e09d6bd4f8af1c31ea6bb0f626546364fa7"
+    },
+    "full_resume_canonical_equal": true,
+    "partial_is_step1_and_different": true,
+    "optimizer_step_counters_1_to_2": true,
+    "all_checkpoint_keys_checked": [
+      "adapters",
+      "base_quant_state",
+      "base_weight",
+      "contract",
+      "cpu_rng",
+      "cuda_rng",
+      "losses",
+      "optimizer",
+      "step"
+    ],
+    "GPU_kernels_rerun": false
+  }
+}

@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 
 def save_json(path, value):
@@ -22,7 +23,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--dependency-lock-sha256", required=True)
-    parser.add_argument("--phase", choices=["suite", "full", "partial", "resume"], default="suite")
+    parser.add_argument("--phase", choices=["preflight", "suite", "full", "partial", "resume"], default="suite")
     args = parser.parse_args()
     out = args.output.resolve()
     if out.exists() or args.output.is_symlink():
@@ -31,13 +32,28 @@ def main():
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    started = time.monotonic()
+
+    def progress(stage, **fields):
+        row = {"stage": stage, "phase": args.phase, "elapsed_seconds": time.monotonic()-started, **fields}
+        with (out / "progress.jsonl").open("a") as stream:
+            stream.write(json.dumps(row) + "\n")
+            stream.flush()
+
+    progress("started")
     try:
+        if args.phase == "preflight":
+            os.environ["CUDA_VISIBLE_DEVICES"] = ""
+            assert not list(Path('/dev').glob('nvidia*')), "CPU preflight requires no GPU device nodes"
         if args.phase == "suite":
             for phase in ["full", "partial", "resume"]:
+                progress("worker_start", worker_phase=phase)
                 command = [sys.executable, "-B", str(Path(__file__).resolve()), str(out / phase),
                            "--phase", phase, "--dependency-lock-sha256", args.dependency_lock_sha256]
                 with (out / (phase + ".stdout.log")).open("w") as stdout, (out / (phase + ".stderr.log")).open("w") as stderr:
                     subprocess.run(command, check=True, timeout=180, stdout=stdout, stderr=stderr)
+                progress("worker_finished", worker_phase=phase)
+            progress("comparison_import_torch")
             import torch
 
             def equal(a, b):
@@ -55,22 +71,38 @@ def main():
             resumed = torch.load(out / "resume/checkpoint.pt", map_location="cpu", weights_only=True)
             assert full["step"] == resumed["step"] == 2
             assert equal(full, resumed), "Resumed base/adapters/optimizer/RNG/losses differ from uninterrupted run"
+            progress("checkpoint_comparison_passed")
             save_json(out / "result.json", {"passed": True, "three_separate_worker_processes": True,
                       "exact_resumed_vs_uninterrupted_checkpoint": True, "optimizer_steps": 2,
                       "scope": "Tiny random NF4 matrix, FP16 compute, FP32 rank4 adapters and AdamW; no HF loader or full-model fit",
                       "full_model_QLoRA_qualified": False, "agent_quality_qualified": False})
             return
+        progress("import_dependency_validator")
         from hermes_training.training import dependency_lock
+        progress("package_metadata")
         versions = {name: importlib.metadata.version(name) for name in ["torch", "bitsandbytes", "transformers", "peft", "trl", "accelerate", "datasets"]}
         lock = dependency_lock({"dependency_lock_file": "experiments/p100-cu126/uv.lock",
                                 "dependency_lock_sha256": args.dependency_lock_sha256}, versions)
         assert versions["bitsandbytes"] == "0.49.0"
+        progress("import_torch")
         import torch
+        progress("import_bitsandbytes")
         import bitsandbytes as bnb
 
+        progress("hash_cuda126_library")
         library = Path(bnb.__file__).parent / "libbitsandbytes_cuda126.so"
-        library_sha256 = hashlib.sha256(library.read_bytes()).hexdigest()
+        with library.open("rb") as source:
+            library_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
         assert library_sha256 == "f32d6c1a7c06b78b4e72d72d78edce7ee377a64bb3f08815d8afbf40b963d413"
+        progress("pinned_imports_and_binary_passed")
+        if args.phase == "preflight":
+            assert not torch.cuda.is_available()
+            save_json(out / "result.json", {"passed": True, "CPU_only_preflight": True,
+                      "no_GPU_device_nodes": True, "versions": versions, "lock": lock,
+                      "bnb_cuda126_sha256": library_sha256, "elapsed_seconds": time.monotonic()-started,
+                      "GPU_kernel_or_training_qualified": False})
+            return
+        progress("GPU_admission")
         assert torch.cuda.is_available() and torch.cuda.device_count() == 1
         assert torch.cuda.get_device_capability() == (6, 0)
         assert "P100" in torch.cuda.get_device_name()
@@ -90,6 +122,7 @@ def main():
         a = torch.nn.Parameter(torch.randn(4, 64, device="cuda", dtype=torch.float32) * .01)
         b = torch.nn.Parameter(torch.zeros(64, 4, device="cuda", dtype=torch.float32))
         optimizer = torch.optim.AdamW([a, b], lr=.001, foreach=False)
+        progress("adapter_and_optimizer_created")
 
         def cpu(value):
             if isinstance(value, torch.Tensor):
@@ -116,6 +149,7 @@ def main():
             base = base.to("cuda")
             start, losses = 0, []
         base.requires_grad_(False)
+        progress("quantized_base_ready", resumed_from_step=start)
         assert base.weight.quant_state.quant_type == "nf4"
         original_weight = cpu(base.weight)
         original_adapters = [cpu(a), cpu(b)]
@@ -132,6 +166,7 @@ def main():
             assert all(torch.isfinite(p).all().item() for p in [a, b])
             assert base.weight.grad is None and torch.equal(original_weight, cpu(base.weight))
             losses.append(loss.item())
+            progress("optimizer_step_finished", step=step+1, loss=losses[-1])
         if args.phase != "partial":
             assert all(not torch.equal(old, cpu(new)) for old, new in zip(original_adapters, [a, b]))
         torch.cuda.synchronize()
@@ -139,11 +174,13 @@ def main():
                     "base_weight": cpu(base.weight), "base_quant_state": cpu(base.weight.quant_state.as_dict(packed=True)),
                     "adapters": [cpu(a), cpu(b)], "optimizer": cpu(optimizer.state_dict()),
                     "cpu_rng": torch.get_rng_state(), "cuda_rng": cpu(torch.cuda.get_rng_state_all())}, out / "checkpoint.pt")
+        progress("checkpoint_saved")
         save_json(out / "result.json", {"passed": True, "phase": args.phase, "contract": contract,
                   "completed_steps": len(losses), "losses": losses,
                   "peak_allocated_bytes": torch.cuda.max_memory_allocated(),
                   "peak_reserved_bytes": torch.cuda.max_memory_reserved(), "frozen_packed_base_unchanged": True})
     except BaseException as error:
+        progress("error", error_type=type(error).__name__)
         save_json(out / "error.json", {"type": type(error).__name__, "message": str(error)})
         raise
 
