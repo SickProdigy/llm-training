@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-01",
+  "model": "Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M",
+  "classification": "Completed valid episode; whole workflow failed with unchanged source",
+  "whole_workflow_pass": false,
+  "no_reliability_rate_claim": true,
+  "automatic_checkout_context": {
+    "passed": true,
+    "facts": {
+      "kind": "selected-checkout-facts-v1",
+      "root": "/workspace",
+      "directory_name": "workspace",
+      "sanitized_origin": "gitea.rcs1.top/chatgpt-codex/nicotineplus-plugins-dispatch-vibe-20261201.git",
+      "branch": "main",
+      "tracked_file_count": 40,
+      "tracked_paths": [
+        ".gitattributes",
+        ".gitignore",
+        "README.md",
+        "announcer/PLUGININFO",
+        "announcer/README.md",
+        "announcer/__init__.py",
+        "api/PLUGININFO",
+        "api/README.md",
+        "api/__init__.py",
+        "arrrequests/PLUGININFO",
+        "arrrequests/README.md",
+        "arrrequests/__init__.py",
+        "autobuddy/PLUGININFO",
+        "autobuddy/__init__.py",
+        "autospamignore/PLUGININFO",
+        "autospamignore/README.md",
+        "autospamignore/__init__.py",
+        "beetsbridge/PLUGININFO",
+        "beetsbridge/README.md",
+        "beetsbridge/__init__.py",
+        "booksearch/PLUGININFO",
+        "booksearch/README.md",
+        "booksearch/__init__.py",
+        "exampleplugin/PLUGININFO",
+        "exampleplugin/__init__.py",
+        "localai/PLUGININFO",
+        "localai/README.md",
+        "localai/__init__.py",
+        "tests/test_announcer.py",
+        "tests/test_api.py",
+        "tests/test_arrrequests.py",
+        "tests/test_autospamignore.py",
+        "tests/test_beetsbridge.py",
+        "tests/test_booksearch.py",
+        "tests/test_localai.py",
+        "tests/test_wolfram.py",
+        "tests/verify_nicotine_core.py",
+        "wolfram/PLUGININFO",
+        "wolfram/README.md",
+        "wolfram/__init__.py"
+      ],
+      "paths_truncated": false,
+      "authenticated_configured_forge_login": "hermes-agent"
+    },
+    "source": "verified actual actor Git metadata and actual scoped MCP get_me"
+  },
+  "actual_actor_workspace": {
+    "passed": true,
+    "cwd": "/workspace",
+    "head": "85b07f6e5c7da2932b5e87c912c5131ed47880fa",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "original_files_verified": 40,
+    "guide_sha256": "f9aeb29772fb4157d4297ef33884a9146ecbcc724391e4b82de07544d2e60b72",
+    "credential_free_remote": true,
+    "initial_git_status_clean": true,
+    "actor_id": "ee9da8717b9b1b96734b6d7397e228985962f38a08105140fa04e034fcdbcddc",
+    "actual_mount_source": "/srv/samba/media/Documents/prodigy/Coding-Programming/docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/api-dispatch-expiry-20261201/operator-state/worktrees/api-dispatch-expiry-vibe-q4-20261201",
+    "actual_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c"
+  },
+  "actual_wire": {
+    "passed": true,
+    "tools": 39,
+    "output_cap": 4096,
+    "alias": "qwen3.6-14b-a3b-vibeforged-v2-q4_k_m",
+    "complete_checkout_facts_in_system": true
+  },
+  "GPU_placement": {
+    "passed": true,
+    "layers": [
+      [
+        "41",
+        "41"
+      ]
+    ],
+    "context": 98304
+  },
+  "run": {
+    "elapsed_seconds": 227.64213013648987,
+    "native_exit": 1,
+    "interruption": null,
+    "query_sha256": "00c678aff669ff9d87df7e038e1e0e12450591d5b38c192c0c8c4f01b65b6e9f",
+    "one_task_only": true,
+    "not_quality_verdict": true
+  },
+  "backend_requests": 31,
+  "completed_backend_receipts": 31,
+  "finish_reasons": {
+    "tool_calls": 31
+  },
+  "max_input_tokens": 32912,
+  "max_completion_tokens": 204,
+  "source_unchanged": true,
+  "independent_grade": {
+    "source_sha256": "084c53a1a04143423370733473d21c108661058660f0f915c52769d4fc125649",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 4,
+      "total_cases": 14,
+      "native_nicotine": "3.3.11",
+      "route_thread": "main",
+      "HTTP_worker": "real thread",
+      "timing": "bounded completion wait seam; real locks; explicit pending callback seam"
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "original_tests": "83passed2subtests",
+  "forge_counts": {
+    "upstream_issues": 0,
+    "forks": 0,
+    "PRs": 0,
+    "commits": 0
+  },
+  "visible_tool_names": {
+    "web_search": 3,
+    "search_files": 1,
+    "read_file": 1,
+    "execute_code": 21,
+    "terminal": 4
+  },
+  "visible_content_review": "Actor locates dispatch at lines239-261 and reads actual native event methods via working terminal. Then repeatedly inspects dependencies; execute_code includes nonexistent importlib.util.find_spec_for_module and importlib.get_distribution_names. No source implementation/publication follows. Only visible content and tool calls/results reviewed.",
+  "peak_study_GiB": 7.070301055908203,
+  "peak_GPU_MiB": 8944.0,
+  "study_swap_bytes": 0,
+  "preservation": {
+    "passed": true,
+    "original_services_restored": true,
+    "all23_models_profiles_templates_stage_pending_source_and_full_Codex_preserved": true
+  },
+  "all_frozen_inputs_unchanged": true,
+  "frozen_input_count": 1925,
+  "protocol_sha256": "1d9408a66816a0a39dfe6bf935d6a736ed95eb571d1a4fd54e180f205400a397",
+  "owned_containers_network_supervisors_removed": true,
+  "production_restored_before_grade": true,
+  "training_excluded_families": 11,
+  "training_guard_commit": "8a5fe06",
+  "no_download_training_or_owner_default_change": true,
+  "interpretation": "Correct checkout facts are delivered and the actor locates the right source method, but neither implementation nor publication follows. No proof that terminal, native event imports or selected source were unavailable. No weights-only comparison or causal context-effect estimate.",
+  "paired_MiMo": "Completed; same unchanged baseline4/14 and no new tests/publication"
+}

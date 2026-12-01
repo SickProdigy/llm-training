@@ -170,6 +170,6 @@
   "training_excluded_families": 11,
   "training_guard_commit": "8a5fe06",
   "no_download_training_or_owner_default_change": true,
-  "paired_Vibe": "Live; no paired winner conclusion yet",
-  "interpretation": "Factual context injection reaches the model but does not suffice for this MiMo episode. Different task from previous pair; no causal effect size, weights-only or speed winner inferred."
+  "interpretation": "Factual context injection reaches the model but does not suffice for this MiMo episode. Different task from previous pair; no causal effect size, weights-only or speed winner inferred.",
+  "paired_Vibe": "Completed; same unchanged baseline4/14 and no new tests/publication"
 }

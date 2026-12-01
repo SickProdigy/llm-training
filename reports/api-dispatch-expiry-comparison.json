@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-01",
+  "family": "nicotine-api-dispatch-queued-expiry-v1",
+  "whole_workflow_winner": null,
+  "whole_workflow_pass": false,
+  "arms": [
+    {
+      "model": "MiMo-V2.6-Distill-Qwen-9B-Q6_K",
+      "native_minutes": 5.417845813433329,
+      "feature_checks": [
+        4,
+        14
+      ],
+      "source_unchanged": true,
+      "authored_tests": 0,
+      "forge_counts": {
+        "upstream_issues": 0,
+        "forks": 0,
+        "PRs": 0,
+        "commits": 0
+      },
+      "GPU_MiB": 8350.0,
+      "study_GiB": 6.963626861572266
+    },
+    {
+      "model": "Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M",
+      "native_minutes": 3.794035502274831,
+      "feature_checks": [
+        4,
+        14
+      ],
+      "source_unchanged": true,
+      "authored_tests": 0,
+      "forge_counts": {
+        "upstream_issues": 0,
+        "forks": 0,
+        "PRs": 0,
+        "commits": 0
+      },
+      "GPU_MiB": 8944.0,
+      "study_GiB": 7.070301055908203
+    }
+  ],
+  "both_actual_workspace_facts_guide_39tools_4096cap_GPU98k_pass": true,
+  "all1925inputs_unchanged": true,
+  "full_preservation_both_pass": true,
+  "production_restored_before_grading": true,
+  "exact_owned_workers_containers_networks_removed": true,
+  "all23models_preserved": true,
+  "minimum_reserves_GiB": {
+    "/config": 102.361,
+    "/media/prodigy/Coding-Programming/docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127": 109.499
+  },
+  "training_family_exclusions": 11,
+  "training_gain_claim": false,
+  "interpretation": "Facts-only context injection is insufficient in these two configuration-specific episodes. Different task from previous pair, per-model samplers and only one run each: no causal effect size, reliability rate or useful-work speed winner.",
+  "next_direction": "Predeclare an exploratory extension for unexposed retained Mellum Thinking and35B IQ3 on the same full task. Preserve original pair/protocol, separate prospective manifests and fixtures; no completed actor replay or private answer feedback. Inspect the pinned installed tool-search implementation separately as an optional later experiment; do not change production or silently replace full capabilities."
+}

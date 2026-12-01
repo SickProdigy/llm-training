@@ -1,6 +1,6 @@
 # Hermes tool training
 
-[Fresh automatic-context MiMo result](reports/api-dispatch-expiry-mimo-result.json): correct checkout facts and forge identity reach the actual39-tool request, but source stays baseline4/14 with no new tests or publication. Production is restored and preservation passes. Vibe is still live on a separate fixture; no training gain or model promotion follows.
+[Automatic-context pair completed](reports/api-dispatch-expiry-comparison.json): neither MiMoQ6 nor VibeQ4 completes the full workflow. Both leave baseline4/14unchanged, with no code/tests/publication, despite verified project facts, forge identity and full39tools. Production/full preservation and exact cleanup pass. No useful training gain or model promotion. Eleven benchmark families stay excluded from SFT/loss; all90software tests pass.
 
 The [completed owner-profile4096-budget comparison](reports/api-pagination-comparison.json) finds no replacement: VibeQ4 andMiMo9BQ6 each pass4/28native pagination checks, leave broken search reads, and add no tests or issue/fork/PR. The output cap now reaches both models correctly; neither hits it. All production restoration/preservation/cleanup gates pass. The [current-interface training seed](reports/current-mcp-curated-components.json) is now validated, while useful specialization and controlled base/adapter agent-quality gains remain unproven.
 
