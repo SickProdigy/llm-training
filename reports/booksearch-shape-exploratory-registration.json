@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-01",
+  "classification": "Exploratory retained MellumThinkingQ6 and35BIQ3 native-goal arms selected after primary failure/censor; models each unexposed to task family",
+  "family": "nicotine-booksearch-provider-response-shape-v1",
+  "registration": {
+    "epoch": 1796109450.4451957,
+    "protocol_sha256": "59a1a1c2089fe66638161b53e0715bcc6660641d470c6bf175e5c4c821bdab9b",
+    "frozen_inputs": 1925,
+    "either_model_task_exposed": false,
+    "exploratory_selection_after_primary": true,
+    "revision": 2,
+    "prior_unexposed_protocol_sha256": "fb393a369095ba146a90f3d636981d63af72c2fe2664d21c511a6aaa0da26c6f",
+    "preexposure_change": "Explicitly reject actual request thinking flag mismatching declared model configuration; all prior inputs/evidence preserved."
+  },
+  "arms_in_order": [
+    "mellum-thinking-q6",
+    "moe35b-iq3"
+  ],
+  "model_resources": {
+    "mellum-thinking-q6": {
+      "repo": "JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+      "revision": "42f68c5f53975b7b88bd6dca61161ae88dc3c149",
+      "file": "Mellum2.1-12B-A2.5B-Thinking-Q6_K.gguf",
+      "expected_bytes": 10879834400,
+      "sha256": "12aec619f6a2c82b1ea8998f03665b3b5fc5bb758af97efdf4b1ec7a822b8668",
+      "expected_gpu_layers": 29,
+      "sampler": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0
+      },
+      "main_output_cap": 16384,
+      "auxiliary_output_cap": 8192,
+      "thinking": true
+    },
+    "moe35b-iq3": {
+      "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+      "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+      "file": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+      "expected_bytes": 13676723168,
+      "sha256": "66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66",
+      "expected_gpu_layers": 41,
+      "layers_basis": "40blocks plus output; actual loader must confirm",
+      "layouts": [
+        {
+          "context": 98304,
+          "gpu_layers": 99,
+          "ubatch": 64,
+          "template": "retained_GGUF_builtin",
+          "template_file": false,
+          "synthetic_targets": []
+        }
+      ],
+      "sampler": {
+        "temperature": 0.8,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "sampler_basis": "Fixed prospective nonthinking compatibility sampler; not coding quality selection",
+      "probe_output_cap": 256,
+      "main_output_cap": 4096,
+      "auxiliary_output_cap": 8192,
+      "thinking": false
+    }
+  },
+  "native_tools": 40,
+  "inner_max_turns": 100,
+  "goal_max_turns": 3,
+  "actor_wall_seconds": 2700,
+  "context": 98304,
+  "actual_actor_preflights": {
+    "mellum-thinking-q6": {
+      "passed": true,
+      "actual_actor_verified": true,
+      "all40source_guide_Git_RW_verified": true,
+      "production_unchanged": true,
+      "model_task_sent": false,
+      "cleanup_passed": true
+    },
+    "moe35b-iq3": {
+      "passed": true,
+      "actual_actor_verified": true,
+      "all40source_guide_Git_RW_verified": true,
+      "production_unchanged": true,
+      "model_task_sent": false,
+      "cleanup_passed": true
+    }
+  },
+  "source_fixtures": {
+    "mellum-thinking-q6": {
+      "id": 34420,
+      "repo": "nicotineplus-plugins-shape-mellum-20261201",
+      "created": true,
+      "seeded_files": 40,
+      "base_revision": "3c4bffc6c426b22e8897fc54cf978daf8f7d40cd",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "all40_remote_blobs_exact": true,
+      "passed": true,
+      "owner": "chatgpt-codex",
+      "private": true
+    },
+    "moe35b-iq3": {
+      "id": 34421,
+      "repo": "nicotineplus-plugins-shape-35b-20261201",
+      "created": true,
+      "seeded_files": 40,
+      "base_revision": "3c4bffc6c426b22e8897fc54cf978daf8f7d40cd",
+      "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+      "all40_remote_blobs_exact": true,
+      "passed": true,
+      "owner": "chatgpt-codex",
+      "private": true
+    }
+  },
+  "forge_admission": {
+    "passed": true,
+    "controls": [
+      {
+        "key": "mellum-thinking-q6",
+        "id": 34420,
+        "private": true,
+        "has_issues": true,
+        "actor_can_read": true,
+        "issues_pulls_forks_empty": true,
+        "actor_fork_absent": true,
+        "changes": [
+          "granted_fixture_read"
+        ]
+      },
+      {
+        "key": "moe35b-iq3",
+        "id": 34421,
+        "private": true,
+        "has_issues": true,
+        "actor_can_read": true,
+        "issues_pulls_forks_empty": true,
+        "actor_fork_absent": true,
+        "changes": [
+          "granted_fixture_read"
+        ]
+      }
+    ],
+    "no_issue_fork_commit_PR_created_by_operator": true
+  },
+  "actual_grader_baseline": {
+    "source_sha256": "084c53a1a04143423370733473d21c108661058660f0f915c52769d4fc125649",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": false,
+      "passed_cases": 12,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "actual_grader_reference": {
+    "source_sha256": "4e143dac8601c53b4a6e6df4661fccbae27807ef8fddc80a22b6454fdd9b44bc",
+    "checks": [
+      {
+        "name": "project",
+        "exit_code": 0
+      },
+      {
+        "name": "preservation",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "native": {
+      "passed": true,
+      "passed_cases": 36,
+      "total_cases": 36,
+      "native_nicotine": "3.3.11",
+      "real_network_calls": 0,
+      "scope": "Provider search JSON structure; HTTP read seam only; actual native BasePlugin import"
+    },
+    "changed_tests": [],
+    "authored_regression_quality_requires_log_review": false,
+    "not_whole_workflow_verdict": true
+  },
+  "thinking_flags_explicitly_checked_on_first_real_main_request": true,
+  "goal_judge_output_cap": 8192,
+  "goal_judge_thinking_matches_each_model": true,
+  "driver_source_commit": "f03f095",
+  "driver_native_migrated_record_CLI_resume_durable_qualification": true,
+  "automatic_midturn_compression_trigger_reproduced_in_CPU_fixtures": false,
+  "selection_and_new_driver_confounds_disclosed": true,
+  "not_unbiased_matched_ranking": true,
+  "no_completed_model_conversation_replayed": true,
+  "no_private_grader_feedback": true,
+  "same_reserved_family12_not_SFT_or_loss": true,
+  "new_model_downloads": false,
+  "actual_model_results_available": false,
+  "production_paused_at_registration": false,
+  "no_model_promotion": true
+}

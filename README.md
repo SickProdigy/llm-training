@@ -143,3 +143,5 @@ The [fresh native-goal comparison is prospectively registered](reports/booksearc
 The [future goal-driver lineage correction](reports/native-goal-lineage-software-correction.json) passes8unit controls and read-only replay of saved metadata only (no model replay). Actual native compression integration remains pending.
 
 [Native migrated-goal resumption and durable integration](reports/native-goal-migration-resume-integration.json) pass on scripted CPU endpoints, including a stale-pause race correction. Automatic compression triggering remains unreplicated; no benchmark conversation is replayed.
+
+[Retained MellumThinking/35BIQ3 exploratory arms](reports/booksearch-shape-exploratory-registration.json) are registered before new model exposure with explicit selection/driver confounds. The existing response-shape family exclusion applies; no new training data or model result is claimed.
