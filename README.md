@@ -1,5 +1,7 @@
 # Hermes tool training
 
+[Fresh automatic-context MiMo result](reports/api-dispatch-expiry-mimo-result.json): correct checkout facts and forge identity reach the actual39-tool request, but source stays baseline4/14 with no new tests or publication. Production is restored and preservation passes. Vibe is still live on a separate fixture; no training gain or model promotion follows.
+
 The [completed owner-profile4096-budget comparison](reports/api-pagination-comparison.json) finds no replacement: VibeQ4 andMiMo9BQ6 each pass4/28native pagination checks, leave broken search reads, and add no tests or issue/fork/PR. The output cap now reaches both models correctly; neither hits it. All production restoration/preservation/cleanup gates pass. The [current-interface training seed](reports/current-mcp-curated-components.json) is now validated, while useful specialization and controlled base/adapter agent-quality gains remain unproven.
 
 Specialize an instruction checkpoint for local coding and the configured Gitea workflow, then measure actual Hermes behavior. The repository provides reviewed-data validation, task-family splits, pinned training environments, resumable LoRA and GGUF export tooling. No improved agent or replacement production model is established yet.
