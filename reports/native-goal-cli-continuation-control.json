@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-01",
+  "classification": "Actual regular native CLI continuation/done and tool-action controls with scripted endpoints; not a real-model improvement",
+  "evaluator_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c",
+  "continue_done_control": {
+    "passed": true,
+    "actual_native_CLI": true,
+    "PTY": true,
+    "main_requests": 2,
+    "judge_requests": 2,
+    "same_session_history": true,
+    "goal_rows": [
+      {
+        "key": "goal:local-0e5708d474e73a9d9e385cab3f130e15e91adc814d3cb55f2c86d7f7ca95fa91",
+        "state": {
+          "goal": "Produce ACK when this synthetic qualification task is complete.",
+          "status": "done",
+          "turns_used": 2,
+          "max_turns": 4,
+          "created_at": 1796100919.491403,
+          "last_turn_at": 1796100924.2683833,
+          "last_verdict": "done",
+          "last_reason": "scripted native CLI control",
+          "paused_reason": null,
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": []
+        }
+      }
+    ],
+    "native_tools": 40,
+    "all_original39_preserved": true,
+    "interactive_tool_added": "clarify",
+    "guide_and_headers": true,
+    "sent_input": [
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "one goal command"
+    ],
+    "GPU_used": false,
+    "real_model_calls": 0,
+    "real_forge_calls": 0,
+    "model_quality_claim": false
+  },
+  "native_tool_action_control": {
+    "passed": true,
+    "actual_native_CLI": true,
+    "PTY": true,
+    "main_requests": 3,
+    "judge_requests": 2,
+    "actual_native_file_write": true,
+    "scripted_MCP_issue_calls": 1,
+    "real_forge_calls": 0,
+    "same_session_history": true,
+    "goal_rows": [
+      {
+        "key": "goal:local-b608172c5dc62c1485c6c6195436e2caba9a2cff3129b3dd206a2835379056ba",
+        "state": {
+          "goal": "Create marker in the selected checkout and create one synthetic issue through the scripted MCP service, then reply ACK.",
+          "status": "done",
+          "turns_used": 2,
+          "max_turns": 4,
+          "created_at": 1796101592.875401,
+          "last_turn_at": 1796101597.4871068,
+          "last_verdict": "done",
+          "last_reason": "scripted native CLI control",
+          "paused_reason": null,
+          "consecutive_parse_failures": 0,
+          "consecutive_transport_failures": 0,
+          "subgoals": [],
+          "waiting_on_pid": null,
+          "waiting_on_session": null,
+          "waiting_until": 0.0,
+          "waiting_on_delegations": 0,
+          "waiting_reason": null,
+          "waiting_since": 0.0,
+          "contract": {
+            "outcome": "",
+            "verification": "",
+            "constraints": "",
+            "boundaries": "",
+            "stop_when": ""
+          },
+          "gates": []
+        }
+      }
+    ],
+    "native_tools": 40,
+    "all_original39_preserved": true,
+    "interactive_tool_added": "clarify",
+    "guide_and_headers": true,
+    "sent_input": [
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "read-only status",
+      "one goal command"
+    ],
+    "GPU_used": false,
+    "real_model_calls": 0,
+    "model_quality_claim": false
+  },
+  "all_original39_tools_preserved": true,
+  "interactive_addition": "clarify",
+  "native_tools": 40,
+  "no_extra_human_continue_or_approval_input": true,
+  "only_goal_and_readonly_status_commands_submitted": true,
+  "native_state_persisted_and_read_from_separate_parent_process": true,
+  "resume_of_unfinished_goal_tested": false,
+  "actual_CLI_public_gate_tested": false,
+  "actual_CLI_budget_or_blocked_stop_tested": false,
+  "failed_turn_stop_qualified": false,
+  "full_runtime_qualified_for_model_benchmark": false,
+  "real_model_calls": 0,
+  "real_forge_calls": 0,
+  "GPU_used": false,
+  "production_changes": false,
+  "initial_v1_assertion_failure_preserved": {
+    "private_root": "native-goal-cli-20261201-v1",
+    "cause": "Native goal had continued and persisted done, but control expected39tools; interactive mode addsclarify.",
+    "correction": "Fresh profile/control strictly requires original39 plusclarify, with no tools removed. No SDK behavior patched."
+  },
+  "source_sha256": {
+    "qualify_cli.py": "e0d2a3fd466c00f83380d01edba7e02441288b365a61512f514819323a57d265",
+    "baseline-tool-names.json": "07494ab847c8133a40cef4fcd40491a5b3cf33bb3d66681bed4ebc8f6d4ce58c",
+    "mcp-schema-fixture.json": "b64cc4384f0a84a17bda36716f326e7fe8391fc5f6c16b76a52cb0951fb5e57f"
+  },
+  "cleanup": [
+    {
+      "id": "0faf5f90aa5aa908c77e3125c0c5dfe2366be057e934ac80378a092d87aa34dc",
+      "exact_owned_container_removed": true,
+      "no_GPU": true,
+      "network": "none"
+    },
+    {
+      "id": "27854700d91f3723245b7a5213e1c615d2d1b73582b2357f99965bdbbba20ac3",
+      "exact_owned_container_removed": true,
+      "no_GPU": true,
+      "network": "none"
+    }
+  ],
+  "next": "Qualify canonical native CLI blocked/budget/failure handling, unfinished-session resume and project-public gates; then predeclare new independent full coding/Gitea case and budgets. No completed case replay or private grader feedback."
+}
