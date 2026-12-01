@@ -6,6 +6,8 @@ Specialize an instruction checkpoint for local coding and the configured Gitea w
 
 ## Current status
 
+- **Actual actor workspace gate now passes:** [eight tests plus read-only and writable Docker/native controls](reports/actor-workspace-qualification.json) reject missing, empty and unadmitted actors, verify40source files/Git/guide inside the actor, and confirm the full guide in the actual scripted request. Production is untouched and all retired inputs preserved. No model gain; next is a fresh comparison using this mandatory gate.
+
 - **LocalAI episode censored:** [a controller variable shadow](reports/localai-redirect-mimo-censored.json) mounts an empty directory instead of the prepared checkout. The guide guard stops MiMo after one request and zero completed responses; original services and full preservation pass. No model verdict; Vibe remains unexposed and the protocol is retired. Actual actor-mount/native-wire qualification must precede a fresh task. All nine reserved families remain excluded.
 
 - **Integrated supervision now qualifies:** [five CPU lifecycle controls and real P100 restoration](reports/supervised-episode-qualification.json) pass using the detached supervisor and durable exec. Original services/configuration, all23models and full Hermes-Codex state are preserved. Scripted native replies establish plumbing only; next is a fresh independent coding/Gitea comparison, not another replay or a model promotion.

@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-01",
+  "passed": true,
+  "scope": "Mandatory actual-actor workspace admission and scripted native transport; no model-quality result",
+  "unit_tests_passed": 8,
+  "implementation": "probes/actor_workspace.py",
+  "retained_supervisor_module_unchanged": true,
+  "controls": [
+    {
+      "control": "missing-bind-source",
+      "refused_before_start": true,
+      "source_not_created": true
+    },
+    {
+      "control": "existing-empty-actor-workspace",
+      "refused_before_any_native_query": true
+    },
+    {
+      "control": "unadmitted-actual-actor",
+      "refused_before_any_native_query": true
+    },
+    {
+      "control": "actual-actor-original-source",
+      "passed": true,
+      "original_files_verified": 40
+    },
+    {
+      "control": "actual-mounted-native-request",
+      "passed": true,
+      "requests": 1,
+      "native_exit": 0,
+      "tools": 39,
+      "raw_MCP_tools": 25,
+      "cap": 4096,
+      "complete_project_guide_in_system": true,
+      "both_guidance_headers": true
+    }
+  ],
+  "actual_actor_workspace": {
+    "passed": true,
+    "cwd": "/workspace",
+    "head": "c0a4cd82229088041b9d6517f7184a119c4c2813",
+    "tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+    "original_files_verified": 40,
+    "guide_sha256": "f9aeb29772fb4157d4297ef33884a9146ecbcc724391e4b82de07544d2e60b72",
+    "credential_free_remote": true,
+    "initial_git_status_clean": true,
+    "actor_id": "b598721e0b81dbe3b93eaf7f11ae9c77e8366b298d3255bd3dc130145aa5373d",
+    "actual_mount_source": "/srv/samba/media/Documents/prodigy/Coding-Programming/docker-containers2/llama.cpp/.git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/workspace",
+    "actual_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c"
+  },
+  "normal_native_requests": 2,
+  "model_inference_requests": 0,
+  "real_forge_calls": 0,
+  "heldout_task_sent": false,
+  "GPU_jobs": 0,
+  "production_stops": 0,
+  "original_workspace_readonly": true,
+  "peak_study_GiB": 0.5354385375976562,
+  "swap_bytes": 0,
+  "preservation": {
+    "containers": true,
+    "profiles": true,
+    "stage_volume_signature": true,
+    "GPU_inventory": true,
+    "files": true,
+    "templates_sha256": true,
+    "owner_pending_source": true
+  },
+  "all1890_retired_case_inputs_unchanged": true,
+  "qualification_source_bindings_unchanged": true,
+  "reserves_GiB": {
+    "models": 109.71218490600586,
+    "docker_root": 101.73800659179688
+  },
+  "cleanup_exact_workers_and_actors_removed": true,
+  "no_prune_or_build": true,
+  "initial_CPU_v2_fixture_path_failure_preserved_and_corrected_before_actor_creation": true,
+  "scope_limits": [
+    "Scripted ACK is not model coding or forge evidence.",
+    "Future model controllers must use StrictEpisode with explicit Mounts and call verify_workspace before run_actor.",
+    "The retired LocalAI redirect case is not replayed; no new training sample or model promotion.",
+    "Read-only and writable workspace modes both qualify; the writable mode also performs and removes an actual file probe before the native ACK."
+  ],
+  "evidence_sha256": {
+    "evaluations/2026-11-27-mimo-local-training/probes/actor_workspace.py": "4a80e573a191d7429186d768962ef91dacffad39064920550a5a9202ddc6028e",
+    "evaluations/2026-11-27-mimo-local-training/probes/test_actor_workspace.py": "b80132a71514807b2cd605d869bf08c37da0bc186f545180902bb97e9a93dcdc",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/control_corrected.py": "7e72d2323b22b97a06dbf0d330d9a71996e6dec25346aac47a468be081265c9f",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/corrected-control-binding.json": "68dc6d201f96e75304b3c43e7f0e65f06a1fa6a81847a474603b08586ee14246",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/out/native_wire.py": "89e47a41ae47c673151c7584cb2622848c4697db9935ba0ff7508428c5ee05a3",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/result.json": "65a7227bcc7857e36a6a8f9cf91bef2ae0d676d3fdfdbcd4ce3746dd702e644a",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/run/workspace-admission.json": "ba721e607b367b28b6681cc255c15b814d2be9c753c20b2e5aada995a1703876",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/run/actor-terminal.json": "304c939554fac3cda278e5f38094d82f27820c30c0e3de76fa91c21adebd66b5",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/preservation-reconciled.json": "22a94a220c43ea931ec28b7ec8917e3206867c7479576dd63ef26dc08dcea87e",
+    ".git/hermes-mimo-local-20261127/actor-workspace-qualification-20261201-v2/source-bindings.json": "5f49536a0df57c1fb530d7832ac80c4f9707fa4052c82174d33c21aad88c54d8",
+    ".git/hermes-mimo-local-20261127/actor-workspace-writable-qualification-20261201/control.py": "599bbabcdaff04775c831898b4e1add4c9e53e37cb769a8b8083ae48f225b441",
+    ".git/hermes-mimo-local-20261127/actor-workspace-writable-qualification-20261201/result.json": "eb8ec590b29b0d6c6476eb740c9566fd4b2dfcda271bf70212132bc90a561d07",
+    ".git/hermes-mimo-local-20261127/actor-workspace-writable-qualification-20261201/run/writable-admission.json": "52cac1afd590c6aa0ed52ddba28f60dbb9aae8af1bae9b09db63c0349e286af8",
+    ".git/hermes-mimo-local-20261127/actor-workspace-writable-qualification-20261201/run/workspace-admission.json": "d0dd4a4b6f457ae708728a7882874f1812ad8b2d63d5e52d824be3f244016b27",
+    ".git/hermes-mimo-local-20261127/actor-workspace-writable-qualification-20261201/preservation-reconciled.json": "aa3f1e0988a9364658f3dd6815f8c4db46de634fca9de2bb64a2308c1fef6e8d"
+  },
+  "next": "Use the qualified strict actor builder/admission for a fresh independent coding/Gitea comparison. Keep the retired LocalAI task/protocol censored and all nine benchmark families excluded.",
+  "writable_actor_qualification": {
+    "passed": true,
+    "controls": [
+      {
+        "control": "missing-bind-source",
+        "refused_before_start": true,
+        "source_not_created": true
+      },
+      {
+        "control": "existing-empty-actor-workspace",
+        "refused_before_any_native_query": true
+      },
+      {
+        "control": "unadmitted-actual-actor",
+        "refused_before_any_native_query": true
+      },
+      {
+        "control": "actual-actor-write-read-delete",
+        "passed": true,
+        "probe_removed": true,
+        "workspace_mount_RW": true
+      },
+      {
+        "control": "actual-actor-original-source",
+        "passed": true,
+        "original_files_verified": 40
+      },
+      {
+        "control": "actual-mounted-native-request",
+        "passed": true,
+        "requests": 1,
+        "native_exit": 0,
+        "tools": 39,
+        "raw_MCP_tools": 25,
+        "cap": 4096,
+        "complete_project_guide_in_system": true,
+        "both_guidance_headers": true
+      }
+    ],
+    "workspace_mount_RW": true,
+    "temporary_write_read_delete_passed": true,
+    "all40_original_files_unchanged_and_Git_clean": true,
+    "native_requests": 1,
+    "model_inference_requests": 0,
+    "full_native_guide_headers_tools_cap_verified": true,
+    "cleanup_exact_workers_and_actors_removed": true,
+    "final_full_preservation": {
+      "containers": true,
+      "profiles": true,
+      "stage_volume_signature": true,
+      "GPU_inventory": true,
+      "files": true,
+      "templates_sha256": true,
+      "owner_pending_source": true
+    }
+  }
+}
