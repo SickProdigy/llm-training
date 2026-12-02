@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "native_tools": 39,
+  "actual_identity": "hermes-agent",
+  "actual_fixture_read": true,
+  "mutation_denied_readonly": true,
+  "actual40file_workspace_Git_guide": true,
+  "terminal_execution": true,
+  "scratch_RW": true,
+  "native_serialized_sampler_thinking_caps_verified": true,
+  "corrected_global_query_only_search_passed": true,
+  "context": 98304,
+  "actual_web_search_and_extract_passed": true,
+  "model_inference_calls": 0,
+  "forge_mutations": 0,
+  "classification": "combined-native-web-and-scoped-MCP-admission-not-model-quality",
+  "web_capabilities": {
+    "search_results": 1,
+    "extracted_pages": 1,
+    "first_page_characters": 2406,
+    "real_native_web_tools": true,
+    "no_private_task_query_sent": true
+  },
+  "same39_native_schemas": true,
+  "actor_networks": "dedicated outbound bridge plus isolated internal MCP network",
+  "actor_not_joined_to_production_homelab": true,
+  "actor_has_no_Docker_socket": true,
+  "owned_helpers_and_networks_removed": true,
+  "production_changed": false,
+  "limitations": [
+    "No model inference or coding workflow",
+    "Browser/vault and optional backend capabilities not qualified",
+    "Does not revise any completed model score"
+  ]
+}
