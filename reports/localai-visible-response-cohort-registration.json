@@ -1,0 +1,39 @@
+{
+  "classification": "prospective-basic-coding-and-forge-comparison-not-general-reliability",
+  "family": "nicotine-localai-visible-response-text-v1",
+  "reserved_families": 15,
+  "software_tests_passed": 94,
+  "cases": 47,
+  "baseline": 33,
+  "reference": 47,
+  "incorrect_variants_rejected": 6,
+  "initial45_case_controls_preserved": true,
+  "extension_before_model_exposure": "Floating-point values cover JSON numeric types",
+  "source_commit": "0e90c8320b473482614992beb1f08a570423b59c",
+  "source_tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+  "same_original_files": 40,
+  "native_arms_passed": [
+    "nemotron",
+    "vibe"
+  ],
+  "native_schemas": 39,
+  "corrected_global_issue_search_passed": true,
+  "CodeAct_kernel_terminal_read_and_persistence_passed_profile": "nemotron",
+  "recorder_retry_rejection_controls": 4,
+  "frozen_input_files": 1947,
+  "protocol_sha256": "ebe3d4c0980a504e635be2187966307827e7e017b8fd7ba1b7b577c532bb0afa",
+  "context": 98304,
+  "output_cap": 4096,
+  "max_turns": 60,
+  "deadline_seconds_per_arm": 2700,
+  "sum_runtime_container_limits_plus_coordinator_MiB": 8192,
+  "minimum_storage_reserve_GiB": 100,
+  "preserve24models": true,
+  "candidate_template": "explicit thinking-keyword adapter; default production unchanged",
+  "known_candidate_limitations": [
+    "Earlier raw JSON output fenced; strict formatting failed",
+    "Earlier exact no-tools summary changed capitalization/punctuation"
+  ],
+  "no_model_exposed_at_registration": true,
+  "semantic_doc_regression_and_final_claim_review_required": true
+}
