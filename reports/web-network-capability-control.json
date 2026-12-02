@@ -1,0 +1,26 @@
+{
+  "completed": true,
+  "results": [
+    {
+      "mode": "internal",
+      "DNS": false,
+      "HTTPS": false,
+      "DNS_error_type": "gaierror",
+      "seconds": 0.012926816940307617
+    },
+    {
+      "mode": "outbound",
+      "DNS": true,
+      "HTTPS": true,
+      "status": 200,
+      "read_bytes": 1024,
+      "seconds": 0.1458742618560791
+    }
+  ],
+  "real_model_calls": 0,
+  "real_MCP_calls": 0,
+  "production_changed": false,
+  "only_fixed_public_primary_documentation_read": true,
+  "all_owned_helpers_and_networks_removed": true,
+  "scope": "Fixed public HTTPS and DNS control only; actual native web_search service still requires admission"
+}
