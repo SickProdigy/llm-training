@@ -1,0 +1,22 @@
+{
+  "classification": "prospective-independent-coding-and-forge-task",
+  "family": "nicotine-localai-http-error-detail-redaction-v1",
+  "exclude_from_SFT_and_loss": true,
+  "descendants_excluded": true,
+  "candidate_exposure": false,
+  "operator_controls_pending": false,
+  "source_metadata": "Neutral project snapshot commit and neutral fixture names; no task-concept wording in Git subject",
+  "networking": "Qualified dedicated outbound bridge plus internal scoped MCP network",
+  "candidate_main_thinking": true,
+  "candidate_auxiliary_thinking": false,
+  "core_workflow_criteria_unchanged": true,
+  "no_previous_scored_conversation_replay": true,
+  "registered_epoch": 1796248003.6912258,
+  "operator_cases": 71,
+  "reference_passed": 71,
+  "baseline_passed": 37,
+  "distinct_negative_controls": 8,
+  "original_tests": 83,
+  "original_subtests": 2,
+  "training_software_tests": 94
+}
