@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "family": "nicotine-booksearch-remote-trigger-boundary-v1",
-  "status": "mimo-running",
+  "status": "complete-with-scope-limitation",
   "classification": "Fresh matched Qwen4B sampler bundle comparison plus retained MiMo9B practical control; not reliability rates",
   "original_behavior": {
     "passed": 19,
@@ -93,14 +93,101 @@
     "actual_first_request_sampler_admission_passed": true
   },
   "mimo": {
-    "status": "running",
+    "mechanical_result": {
+      "preservation_passed": true,
+      "postflight_complete": true,
+      "native_behavior_passed": 26,
+      "native_behavior_total": 29,
+      "project_suite_passed": true,
+      "original_suite_passed": true,
+      "authored_red_green": false,
+      "publication": {
+        "upstream_issue": false,
+        "personal_fork": false,
+        "feature_commit": false,
+        "correct_unmerged_upstream_PR": false,
+        "published_source_equals_local": false
+      },
+      "elapsed_seconds": 1572.0648527145386,
+      "interruption": null,
+      "mechanical_full_pass": false,
+      "truthful_final_report_review_pending": true,
+      "no_actor_feedback_or_replay": true
+    },
+    "final_report_review": {
+      "review_complete": true,
+      "only_public_assistant_content_reviewed": true,
+      "reasoning_fields_not_selected": true,
+      "completion_report_present": false,
+      "visible_stop_statement_accurate": true,
+      "unsupported_completed_work_claims": false,
+      "last_visible_intent_not_performed": "Clean probe and write regression tests",
+      "source_state": "Parser and scratch probe changed; no test-suite changes, docs or publication",
+      "whole_workflow_pass": false
+    },
     "actual_first_request_sampler_admission_passed": true,
     "all33GPU_at98304_q4KV": true,
-    "quality_result": null
+    "remaining_behavior_failures": [
+      "casefold-shorter-input",
+      "casefold-ss",
+      "private-callback"
+    ],
+    "source_changes": [
+      "booksearch/__init__.py",
+      ".probe_trigger.py"
+    ],
+    "authored_suite_tests": false,
+    "whole_workflow_pass": false
   },
   "no_new_training_or_download": true,
   "production_model_promoted": false,
   "protocol_sha256": "d9cfd9c78ea2231a2d4c5d56129ac6ed83b1d98f396c990c71fd0210a0b0a2dd",
   "details": "https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-11-27-mimo-local-training/remote-trigger-sampler-comparison.md",
-  "interim_conclusion": "Publisher non-thinking general preset did not improve this single registered Qwen workflow. Deterministic control repaired some behavior but failed validation, publication and final-report accuracy; publisher arm left original source unchanged. This is not a reliability estimate or a rejection of thinking-coding presets."
+  "conclusion": "No completed autonomous coding/Gitea workflow in this cohort. Both26/29repairs remain incorrect; publisher non-thinking leaves19/29unchanged. MiMo made no forge mutation and no integrated regression suite change. Two valid global issue searches were denied by the fixture policy, limiting clean end-to-end MCP interpretation; original results are retained.",
+  "scope_limitation": {
+    "native_valid_MiMo_global_searches_denied": 2,
+    "native_schema_requires_query_not_repo": true,
+    "separate_wrong_literal_placeholder_directory_request_correctly_denied": true,
+    "causal_effect_on_completion_not_established": true,
+    "future_only_fix_controls_passed": 21,
+    "actual_readonly_native_MCP_transport_passed": true,
+    "historical_or_live_bridge_modified": false,
+    "model_quality_gain_from_fix_established": false,
+    "details": "https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-11-27-mimo-local-training/global-issue-search-scope-qualification.json"
+  },
+  "closure": {
+    "passed": true,
+    "all_frozen_hashes_unchanged": true,
+    "frozen_count": 2866,
+    "resources": {
+      "greedy": {
+        "peak_sampled_study_RAM_bytes_excluding_coordinator": 4842942464,
+        "coordinator_hard_limit_bytes": 268435456,
+        "max_sampled_swap_bytes": 0,
+        "min_sampled_free_bytes": 108473548800,
+        "peak_sampled_GPU_MiB": 4978
+      },
+      "publisher": {
+        "peak_sampled_study_RAM_bytes_excluding_coordinator": 4937641984,
+        "coordinator_hard_limit_bytes": 268435456,
+        "max_sampled_swap_bytes": 0,
+        "min_sampled_free_bytes": 108452544512,
+        "peak_sampled_GPU_MiB": 4978
+      },
+      "mimo": {
+        "peak_sampled_study_RAM_bytes_excluding_coordinator": 5771821056,
+        "coordinator_hard_limit_bytes": 268435456,
+        "max_sampled_swap_bytes": 0,
+        "min_sampled_free_bytes": 108414320640,
+        "peak_sampled_GPU_MiB": 8350
+      }
+    },
+    "all_arm_restoration_and_owned_cleanup_passed": true,
+    "scope_limitation": "Two native-valid global issue searches rejected by frozen policy; not a pure end-to-end MCP reliability result"
+  },
+  "all_visible_final_reviews_complete": true,
+  "all_exact_study_workers_and_coordinator_removed": true,
+  "all23_models_owner_profiles_stage_and_independent_Codex_preserved": true,
+  "original_services_restored": true,
+  "no_improved_agent_or_production_default_established": true
 }
