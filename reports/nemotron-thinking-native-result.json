@@ -1,0 +1,36 @@
+{
+  "classification": "native-thinking-control-compatibility-with-exact-summary-failure",
+  "whole_registered_pass": false,
+  "candidate_template_sha256": "3c2e87cd1287c2aadf21cdf1e2045866d11f782e5431359c86183250dd6dbde5",
+  "source_template_sha256": "b7a3a520a4bc1beae6a25d615f9215580df8eea926f488256c2bef74039433c0",
+  "native_render_controls": {
+    "default_thinking_prefix": true,
+    "true_matches_default": true,
+    "false_closes_prefix": true,
+    "false_matches_native_directive": true,
+    "explicit_think_retains_priority": true,
+    "auxiliary_without_tools_false_prefix": true
+  },
+  "inference_checks": {
+    "structured_lookup": true,
+    "result_completion": true,
+    "dependent_history": true,
+    "auxiliary_no_tools_summary": false
+  },
+  "auxiliary_visible_review": {
+    "requested_exact_code": "capacity-summary-ready",
+    "actual_content": "Capacity-summary-ready.\n",
+    "strict_failure": "Capitalized first letter and added punctuation",
+    "native_false_prefix_correct": true,
+    "not_actual_Hermes_compression": true,
+    "original_scores_unchanged": true
+  },
+  "context": 98304,
+  "all57_layers_GPU": true,
+  "real_MCP_executions": 0,
+  "no_coding_quality_claim": true,
+  "production_installed": false,
+  "production_restored": true,
+  "all24models_preserved": true,
+  "owned_cleanup_passed": true
+}
