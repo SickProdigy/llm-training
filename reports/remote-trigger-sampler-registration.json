@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-02",
+  "classification": "Fresh reserved parsing/callback sampler comparison registration; no actor result",
+  "family": "nicotine-booksearch-remote-trigger-boundary-v1",
+  "reserved_families": 14,
+  "parent_and_slash_descendants_rejected_from_SFT_and_loss": true,
+  "registration_sha256": "2ad724127cc0508c35e3476d9e6f10ba76eda9669a5245caa3ce7ee76f6f270d",
+  "data_validator_sha256": "a55ca5f151149b651799b2b04cc9d841d23b57f63de56c421c1e81e77b47e4e9",
+  "validator_tests": {
+    "passed": true,
+    "count": 94,
+    "seconds": 114.335,
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "environment_note": "uv unavailable in the current shell; used the existing qualified locked virtual environment without dependency resolution"
+  },
+  "operator_control": {
+    "passed": true,
+    "baseline": {
+      "passed": 19,
+      "total": 29
+    },
+    "reference": {
+      "passed": 29,
+      "total": 29
+    },
+    "incorrect_variants_rejected": 6,
+    "original_suite": "83 passed, 2 subtests passed",
+    "actual_Nicotine": "3.3.11",
+    "scope": "Installed BasePlugin and actual plugin parsing/callback methods with provider/UI/network boundary seams; not GUI/catalog integration"
+  },
+  "planned_arms": [
+    "qwen4b-deterministic",
+    "qwen4b-publisher-nonthinking",
+    "mimo9b-publisher-thinking"
+  ],
+  "model_calls": 0,
+  "no_new_training_or_download": true
+}
