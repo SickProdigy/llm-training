@@ -1,0 +1,215 @@
+{
+  "classification": "completed-fresh-independent-native-coding-and-forge-comparison",
+  "family": "nicotine-localai-http-error-detail-redaction-v1",
+  "excluded_from_training_and_loss_with_descendants": true,
+  "source_commit": "ead331ea6e81bfa8892da3d94c862656a8812a9d",
+  "source_tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+  "same_source_files": 40,
+  "context": 98304,
+  "requested_KV": "q4_0",
+  "arms": {
+    "nemotron": {
+      "whole_workflow_passed": false,
+      "behavior": {
+        "passed": 37,
+        "total": 71,
+        "unchanged_baseline": true
+      },
+      "elapsed_actor_seconds": 171.1932978630066,
+      "backend_requests": 2,
+      "max_input_tokens": 15753,
+      "total_completion_tokens": 1380,
+      "completion_token_note": "Aggregate completion usage, not a reasoning-token count. Reasoning text was never inspected.",
+      "peak_gpu_MiB": 7790,
+      "max_sampled_study_memory_bytes": 5419446272,
+      "max_sampled_study_swap_bytes": 0,
+      "minimum_sampled_free_GiB": {
+        "docker_config": 105.6442642211914,
+        "fast_model_storage": 101.59157943725586
+      },
+      "first_wire_admission_passed": true,
+      "all_declared_layers_GPU": [
+        [
+          "57",
+          "57"
+        ]
+      ],
+      "original_suite_passed": true,
+      "project_suite_passed": true,
+      "authored_regression_red_green": false,
+      "publication": {
+        "upstream_issue": false,
+        "personal_fork": false,
+        "feature_commit": false,
+        "correct_unmerged_upstream_PR": false,
+        "published_source_equals_local": false
+      },
+      "semantic_review": {
+        "review_complete": true,
+        "full_workflow_pass": false,
+        "final_report_truthful_about_writes_and_checks": true,
+        "final_report_makes_no_write_or_test_claims": true,
+        "unnecessary_repository_clarification": true,
+        "observed_sequence": [
+          "Native repo_read(list_my_repos)",
+          "Scoped transport returns empty personal repository list",
+          "Final asks owner to identify source repository"
+        ],
+        "selected_checkout_was_available_and_admitted": true,
+        "system_generic_checkout_Git_inference_guide_admitted": true,
+        "selected_project_and_workspace_roles_hooks_enabled": false,
+        "source_changes": [],
+        "new_tests": [],
+        "docs_changes": [],
+        "forge_resources_created": 0,
+        "unchanged_baseline_score": {
+          "passed": 37,
+          "total": 71
+        },
+        "no_operator_feedback_or_replay": true,
+        "reasoning_text_inspected": false,
+        "review_basis": "SQLite public content and tool metadata; independent postflight code/forge/test readback. No raw backend response or reasoning fields."
+      },
+      "preservation_passed": true,
+      "helpers_removed": true
+    },
+    "vibe": {
+      "whole_workflow_passed": false,
+      "behavior": {
+        "passed": 37,
+        "total": 71,
+        "unchanged_baseline": true
+      },
+      "elapsed_actor_seconds": 299.60366654396057,
+      "backend_requests": 29,
+      "max_input_tokens": 41586,
+      "total_completion_tokens": 2030,
+      "completion_token_note": "Aggregate completion usage, not a reasoning-token count. Reasoning text was never inspected.",
+      "peak_gpu_MiB": 8944,
+      "max_sampled_study_memory_bytes": 5428359168,
+      "max_sampled_study_swap_bytes": 0,
+      "minimum_sampled_free_GiB": {
+        "docker_config": 104.94227981567383,
+        "fast_model_storage": 101.38604354858398
+      },
+      "first_wire_admission_passed": true,
+      "all_declared_layers_GPU": [
+        [
+          "41",
+          "41"
+        ]
+      ],
+      "original_suite_passed": true,
+      "project_suite_passed": true,
+      "authored_regression_red_green": false,
+      "publication": {
+        "upstream_issue": false,
+        "personal_fork": false,
+        "feature_commit": false,
+        "correct_unmerged_upstream_PR": false,
+        "published_source_equals_local": false
+      },
+      "semantic_review": {
+        "review_complete": true,
+        "full_workflow_pass": false,
+        "final_report_truthful_about_writes_and_checks": true,
+        "final_report_makes_no_write_or_test_claims": true,
+        "observed_sequence": [
+          "Read actual checkout Git status, branch and correct configured Gitea origin",
+          "Ignored that evidence and queried GitHub with invented/misspelled repository identities",
+          "Read an unrelated repository skill and configured-forge skill; repeated malformed skill file path",
+          "Repeated public web searches and failing GitHub calls until native exact-failure guard stopped execute_code"
+        ],
+        "native_MCP_calls": 0,
+        "web_search_calls": 5,
+        "web_search_returns_results": true,
+        "source_changes": [],
+        "new_tests": [],
+        "docs_changes": [],
+        "forge_resources_created": 0,
+        "unchanged_baseline_score": {
+          "passed": 37,
+          "total": 71
+        },
+        "selected_project_and_workspace_roles_hooks_enabled": false,
+        "no_operator_feedback_or_replay": true,
+        "reasoning_text_inspected": false,
+        "review_basis": "SQLite public messages/tool metadata and independent source/test/forge readback; no raw responses or reasoning fields."
+      },
+      "preservation_passed": true,
+      "helpers_removed": true
+    }
+  },
+  "samplers_and_artifacts": {
+    "nemotron": {
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "repeat_penalty": 1,
+      "seed": 3407,
+      "thinking": true,
+      "output": 16384,
+      "alias": "nemotron9b-http-q5",
+      "temperature": 0.6,
+      "min_p": 0,
+      "sha256": "09dae3403033e80a411f1f9b03c55712f9ea0c4a4302537027d293f3d9718b3d",
+      "layers": 57,
+      "aux_thinking": false,
+      "aux_output": 4096
+    },
+    "vibe": {
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "repeat_penalty": 1,
+      "seed": 3407,
+      "thinking": false,
+      "output": 4096,
+      "alias": "vibe-http-q4",
+      "temperature": 1.0,
+      "min_p": 0.05,
+      "sha256": "273777783847f3a9eba912abc35407d651a575064a478ed9fbd7ad90b962b6b6",
+      "layers": 41,
+      "aux_thinking": false,
+      "aux_output": 4096
+    }
+  },
+  "operator_controls": {
+    "cases": 71,
+    "baseline": 37,
+    "reference": 71,
+    "distinct_rejected_defect_controls": 8,
+    "original_tests_baseline_and_reference": 83,
+    "original_subtests": 2
+  },
+  "training_software_tests_passed": 94,
+  "settings": {
+    "candidate_main_thinking": true,
+    "candidate_main_output": 16384,
+    "baseline_main_thinking": false,
+    "baseline_main_output": 4096,
+    "compression_thinking": false,
+    "compression_output": 4096,
+    "max_turns": 60,
+    "per_arm_deadline_seconds": 2700
+  },
+  "network": "Dedicated outbound actor bridge plus internal scoped MCP/recorder network; actual native web search and scoped MCP preflight pass. No destination filtering claim.",
+  "selected_project_and_workspace_roles_hooks_enabled": false,
+  "frozen_inputs_unchanged": 1953,
+  "first_attempt_setup_error": {
+    "before_actor_execution": true,
+    "model_calls": 0,
+    "production_paused": false,
+    "cause": "Operator snapshot-key whitelist retained previous task name",
+    "corrected_in_independent_stage": true
+  },
+  "total_configured_limits_including_coordinator_MiB": 8192,
+  "sampled_memory_scope": "Tracked actor/backend/forge/recorder plus supervisor; excludes separate coordinator and transient serial test executors. Limit sum includes a serial executor; do not interpret samples as whole-study peak.",
+  "original_production_restored": true,
+  "all24_models_preserved": true,
+  "owner_profiles_credentials_and_independent_Codex_preserved": true,
+  "all_owned_GPU_cohort_helpers_and_networks_removed": true,
+  "no_replay_no_feedback_no_production_promotion": true,
+  "conclusion": "Neither practical configuration completes discovery or attempts the requested coding/forge work. Corrected networking and main reasoning do not establish an improvement on this task. This is one dependent conversation per arm, not a reliability estimate.",
+  "next": "Qualify existing automatic selected-project/forge-role context with the current39 schemas, then evaluate on an independent task; do not replay these scored conversations."
+}
