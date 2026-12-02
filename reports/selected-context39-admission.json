@@ -1,0 +1,62 @@
+{
+  "classification": "isolated-native-registered-project-and-forge-context-admission",
+  "passed": true,
+  "arms": {
+    "nemotron": {
+      "passed": true,
+      "native_tools": 39,
+      "registered_pre_llm_hooks": 2,
+      "actual_selected_Git_facts": true,
+      "actual_account_upstream_and_derived_personal_fork_facts": true,
+      "source_fork_existence_not_implied": true,
+      "same_source_workspace_and_guide_admitted": true,
+      "write_denial_preflight_passed": true,
+      "actual_web_search_passed": true,
+      "main_aux_sampler_mode_caps_serialized_passed": true
+    },
+    "vibe": {
+      "passed": true,
+      "native_tools": 39,
+      "registered_pre_llm_hooks": 2,
+      "actual_selected_Git_facts": true,
+      "actual_account_upstream_and_derived_personal_fork_facts": true,
+      "source_fork_existence_not_implied": true,
+      "same_source_workspace_and_guide_admitted": true,
+      "write_denial_preflight_passed": true,
+      "actual_web_search_passed": true,
+      "main_aux_sampler_mode_caps_serialized_passed": true
+    }
+  },
+  "production_allowlist_failure_reproduced": true,
+  "failure": "Legacy list_my_repos in GITEA_TOOLS enables only repo_read.list_my_repos; repo_read.get is rejected by server allowlist. Git hook works; role hook correctly reports unavailable.",
+  "isolated_correction": "Same-image MCP copy replaces legacy list_my_repos alias with modern repo_read. Existing selected-project/workspace-roles hooks supply verified facts.",
+  "native_tool_count_before_after": 39,
+  "only_changed_tool_schema": "mcp__mcp_gitea_hermes__repo_read",
+  "new_read_methods": [
+    "get",
+    "list_my_repos",
+    "list_org_repos",
+    "list_branch_protections",
+    "get_branch_protection"
+  ],
+  "added_write_methods": 0,
+  "profile_hooks_modified": false,
+  "production_MCP_configuration_identity_and_restart_count_unchanged": true,
+  "production_profiles_credentials_owner_source_stage_and_Codex_unchanged": true,
+  "all24_models_preserved": true,
+  "original_backend_healthy_idle_at98304": true,
+  "minimum_final_free_GiB": {
+    "fast_model_storage": 101.36186218261719,
+    "docker_config": 103.56206130981445
+  },
+  "all_owned_CPU_helpers_networks_and_isolated_MCP_removed": true,
+  "actual_model_inference_calls": 0,
+  "actual_forge_mutations": 0,
+  "scope": "Actual registered native pre_llm context collection, native MCP read/denial, local workspace/tools, web search and serialized model request settings. No complete CLI wire-injection or model-quality claim.",
+  "training_corpus_and_frozen_prior_evaluations_changed": false,
+  "production_deployed": false,
+  "next": "Before a fresh quality task, qualify exact full CLI request injection with these hooks and corrected isolated MCP schema. Then freeze the prospective task and configuration; never replay completed scored conversations.",
+  "pinned_MCP_image": "sha256:0907ccba289ea3cff2faead8aeaee83311e680437f5c0408550fbcdcc461de34",
+  "pinned_Hermes_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c",
+  "isolated_tool_allowlist": "get_me,search_users,search_repos,repo_read,get_repository_tree,get_dir_contents,get_file_contents,list_branches,create_branch,delete_branch,create_or_update_file,delete_file,fork_repo,list_commits,get_commit,search_issues,list_issues,issue_read,issue_write,label_read,label_write,list_pull_requests,pull_request_read,pull_request_write,pull_request_review_write,wiki_read,wiki_write"
+}
