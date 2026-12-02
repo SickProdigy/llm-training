@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "native_web_search_returned_results": true,
+  "result_count": 1,
+  "top_level_result_keys": [
+    "data",
+    "success"
+  ],
+  "elapsed_seconds": 1.1303035869495943,
+  "configured_backend": "",
+  "no_model_calls": true,
+  "no_real_MCP_calls": true,
+  "production_changed": false,
+  "classification": "actual-native-web-search-outbound-admission-not-model-quality",
+  "same_test_profile_and_pinned_runtime": true,
+  "owned_helper_and_network_removed": true,
+  "limitations": [
+    "No model query or coding workflow",
+    "Combined internal MCP plus outbound actor topology not yet qualified",
+    "Native extraction and other optional web/browser capabilities not yet qualified"
+  ]
+}
