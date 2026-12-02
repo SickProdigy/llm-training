@@ -1,0 +1,30 @@
+# Current status — December 2, 2026
+
+This page summarizes what is established. Detailed receipts remain in [reports](../reports/README.md); they are evidence for specific configurations, not a general model ranking.
+
+| Area | What we know | What remains unproven |
+| --- | --- | --- |
+| Coding model | Several models fit the P100 and call tools. No replacement production model is validated. | Reliable completion of code, tests, documentation and the Gitea contribution workflow |
+| Training data | Twelve reviewed components: eleven training records across five families, plus one development-loss component | A broad corpus of complete successful coding trajectories |
+| Data isolation | Seventeen behavioral task families and their descendants are excluded from training and loss | Generalization to genuinely new work |
+| P100 training | The separate CUDA 12.6 Qwen 4B route passes bounded updates and checkpoint resume | Longer-run stability, larger models and other GPUs |
+| GGUF export | The unmerged adapter route passes packaging and native application checks | A useful agent-quality improvement from training/export |
+| Pilot | The fixed 16-update pilot completed; the paired echo comparison found no gain | A trained model that improves the owner's workflow |
+
+## Latest comparison
+
+MiMo Q6 reached the URL-fix test's 45-minute deadline. Independent checks found **17/69**, below the unchanged baseline's **31/69**, and two original request tests failed. A personal fork was created, but no upstream issue, committed feature branch or PR was completed. This is not a usable coding result.
+
+Vibe's attempt was stopped by the storage-reserve guard. Treat that interruption separately from model capability. The complete comparison still needs its final review and report in the [serving repository](https://github.com/SickProdigy/llama.cpp).
+
+Automatic repository context and a real compression/resume cycle were observed. These show that parts of the infrastructure work; they do not establish coding correctness.
+
+## Current direction
+
+The owner is reconsidering the experiment process because long waits have not produced useful results. No further model experiments should be launched while the pause decision is pending. The repository readability cleanup does not move runtime inputs or discard evidence.
+
+For a possible different application, see the [SickGaming assistant roadmap](sickgaming-assistant-roadmap.md). Community knowledge and bot-command assistance are a separate use case from autonomous coding.
+
+## Preservation
+
+Keep all 24 retained serving models, production credentials and services, useful checkpoints and the 100 GiB storage reserves. Do not train on failed attempts, held-out tasks or hidden reasoning. Only the P100 has been physically qualified for the documented experimental training route; the 2070 and 5080 need their own checks.
