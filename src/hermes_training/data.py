@@ -26,6 +26,7 @@ RESERVED_BEHAVIORAL_FAMILIES = frozenset({
     "nicotine-booksearch-provider-response-shape-v1",
     "nicotine-example-local-echo-command-v1",
     "nicotine-booksearch-remote-trigger-boundary-v1",
+    "nicotine-localai-visible-response-text-v1",
 })
 
 

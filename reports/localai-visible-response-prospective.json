@@ -1,0 +1,27 @@
+{
+  "classification": "prospective-basic-coding-and-forge-gate-not-general-reliability",
+  "family": "nicotine-localai-visible-response-text-v1",
+  "exclude_from_SFT_and_loss": true,
+  "descendants_excluded": true,
+  "models_proposed": [
+    "Nemotron Nano9B v2 Q5 with declared thinking-control adapter",
+    "retained VibeForged Q4 baseline"
+  ],
+  "source": "fresh private copies of same pinned40-file Nicotine plugins baseline",
+  "candidate_exposure": false,
+  "operator_controls_pending": true,
+  "actual_native_profile_preflight_pending": true,
+  "scoped_MCP_bridge": "v2, qualified global issue search contract",
+  "full_workflow_required": [
+    "correct behavior and original tests",
+    "genuine new baseline-failing regression",
+    "accurate documentation",
+    "upstream issue",
+    "personal fork",
+    "feature commit",
+    "unmerged upstream PR",
+    "exact published bytes and truthful final report"
+  ],
+  "no_winner_from_one_basic_task": true,
+  "registration_epoch": 1796243043.583187
+}

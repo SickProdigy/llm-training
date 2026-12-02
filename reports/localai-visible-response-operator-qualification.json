@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "operator_cases": 45,
+  "scores": {
+    "allow-booleans": 41,
+    "baseline": 33,
+    "coerce-nontext": 33,
+    "later-choice-fallback": 44,
+    "null-is-malformed": 41,
+    "reasoning-fallback": 39,
+    "reference": 45,
+    "string-as-answer-raw": 39
+  },
+  "original_suites": {
+    "baseline": {
+      "passed": true,
+      "summary": "83 passed, 2 subtests passed in 3.17s"
+    },
+    "reference": {
+      "passed": true,
+      "summary": "83 passed, 2 subtests passed in 3.15s"
+    }
+  },
+  "grader_sha256": "49337e753e8bb805520c2893411ab0586cc24957f73cef0eb8aee1f77dae7562",
+  "models_exposed": false,
+  "model_calls": 0,
+  "forge_mutations": 0,
+  "scope": "Actual installed BasePlugin and LocalAIClient through _post_json JSON decoding; urlopen boundary fixture only, no server/GUI/Soulseek connection",
+  "training_reservation_software_tests": {
+    "passed": true,
+    "test_methods": 94,
+    "seconds": 139.935,
+    "reserved_families": 15
+  },
+  "owned_control_helper_removed": true
+}
