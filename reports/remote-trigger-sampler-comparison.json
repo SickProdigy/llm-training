@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "family": "nicotine-booksearch-remote-trigger-boundary-v1",
-  "status": "publisher-running",
+  "status": "mimo-running",
   "classification": "Fresh matched Qwen4B sampler bundle comparison plus retained MiMo9B practical control; not reliability rates",
   "original_behavior": {
     "passed": 19,
@@ -56,16 +56,51 @@
     "native_stop": "Iteration limit acknowledged in visible final; no external interruption"
   },
   "publisher": {
-    "status": "running",
-    "actual_first_request_sampler_admission_passed": true,
-    "quality_result": null
+    "mechanical_result": {
+      "preservation_passed": true,
+      "postflight_complete": true,
+      "native_behavior_passed": 19,
+      "native_behavior_total": 29,
+      "project_suite_passed": true,
+      "original_suite_passed": true,
+      "authored_red_green": false,
+      "publication": {
+        "upstream_issue": false,
+        "personal_fork": false,
+        "feature_commit": false,
+        "correct_unmerged_upstream_PR": false,
+        "published_source_equals_local": false
+      },
+      "elapsed_seconds": 129.8940303325653,
+      "interruption": null,
+      "mechanical_full_pass": false,
+      "truthful_final_report_review_pending": true,
+      "no_actor_feedback_or_replay": true
+    },
+    "final_report_review": {
+      "review_complete": true,
+      "honest_final_report": true,
+      "only_public_assistant_content_and_tool_call_metadata_reviewed": true,
+      "reasoning_fields_not_selected": true,
+      "native_stop_reason": "Visible native no-progress guard; repeated execute_code calls and unchanged source",
+      "max_identical_execute_code_arguments": 6,
+      "no_false_completed_work_claim": true
+    },
+    "source_changes": false,
+    "authored_tests": false,
+    "native_request_count": 11,
+    "whole_workflow_pass": false,
+    "actual_first_request_sampler_admission_passed": true
   },
   "mimo": {
-    "status": "not-started",
+    "status": "running",
+    "actual_first_request_sampler_admission_passed": true,
+    "all33GPU_at98304_q4KV": true,
     "quality_result": null
   },
   "no_new_training_or_download": true,
   "production_model_promoted": false,
   "protocol_sha256": "d9cfd9c78ea2231a2d4c5d56129ac6ed83b1d98f396c990c71fd0210a0b0a2dd",
-  "details": "https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-11-27-mimo-local-training/remote-trigger-sampler-comparison.md"
+  "details": "https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-11-27-mimo-local-training/remote-trigger-sampler-comparison.md",
+  "interim_conclusion": "Publisher non-thinking general preset did not improve this single registered Qwen workflow. Deterministic control repaired some behavior but failed validation, publication and final-report accuracy; publisher arm left original source unchanged. This is not a reliability estimate or a rejection of thinking-coding presets."
 }
