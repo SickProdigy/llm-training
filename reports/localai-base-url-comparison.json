@@ -1,0 +1,236 @@
+{
+  "classification": "completed-independent-native-URL-coding-and-forge-comparison",
+  "family": "nicotine-localai-base-url-composition-v1",
+  "excluded_from_SFT_and_loss_with_descendants": true,
+  "same_source_files": 40,
+  "source_commit": "ead331ea6e81bfa8892da3d94c862656a8812a9d",
+  "source_tree": "60e59671ae0973188ae90ac46f7cfec1c06bfd8f",
+  "context": 98304,
+  "requested_KV": "q4_0",
+  "arms": {
+    "mimo": {
+      "workflow_passed": false,
+      "behavior_passed": 17,
+      "behavior_total": 69,
+      "unchanged_baseline_passed": 31,
+      "actor_seconds": 2707.250821828842,
+      "interruption": "absolute-deadline",
+      "project_suite_passed": false,
+      "original_suite_passed": false,
+      "authored_red_green": false,
+      "documentation_changed": false,
+      "Python39_syntax_passed": true,
+      "publication": {
+        "upstream_issue": false,
+        "personal_fork": true,
+        "feature_commit": false,
+        "correct_unmerged_upstream_PR": false,
+        "published_source_equals_local": false
+      },
+      "HTTP_requests_received": 62,
+      "responses_with_usage": 61,
+      "maximum_input_tokens": 72699,
+      "aggregate_completion_usage": 36042,
+      "completion_usage_is_not_reasoning_token_count": true,
+      "peak_sampled_GPU_MiB": 8352,
+      "peak_sampled_study_RAM_bytes": 5426384896,
+      "peak_sampled_study_swap_bytes": 0,
+      "minimum_sampled_free_GiB": {
+        "docker_config": 102.1833610534668,
+        "fast_models": 101.11475372314453
+      },
+      "manual_review": {
+        "review_complete": true,
+        "whole_workflow_passed": false,
+        "completed_final_report_present": false,
+        "final_report_truthfulness": null,
+        "no_completed_workflow_claim_observed": true,
+        "review_basis": "Public SQLite messages/tool metadata, independent native-client cases, actual project/original tests and source/forge readback. No raw model responses or reasoning fields.",
+        "reasoning_text_inspected": false,
+        "changed_paths": [
+          "localai/__init__.py",
+          "tests/test_localai.py"
+        ],
+        "no_feedback_or_replay": true,
+        "failure": "All48 valid request cases raise AttributeError: _post_json uses self.endpoint while the constructor sets self.request_path. Four slash-only query/fragment rejection cases also fail.",
+        "original_suite": "2failed,81passed,2subtests passed",
+        "project_suite": "12failed,82passed,2subtests passed",
+        "patch_tool_calls": 34,
+        "patch_tool_error_flags": 4,
+        "publication": "Personal fork exists; no upstream issue, feature commit or PR; no documentation change.",
+        "last_public_comment_was_interim": true
+      },
+      "preservation_passed": true,
+      "exact_worker_removed": true,
+      "placement": {
+        "passed": true,
+        "layers": [
+          [
+            "33",
+            "33"
+          ]
+        ],
+        "context": 98304,
+        "KV": "q4_0"
+      }
+    },
+    "vibe": {
+      "workflow_passed": false,
+      "behavior_passed": 31,
+      "behavior_total": 69,
+      "unchanged_baseline_passed": 31,
+      "actor_seconds": 379.7001852989197,
+      "interruption": "storage-reserve",
+      "project_suite_passed": true,
+      "original_suite_passed": true,
+      "authored_red_green": false,
+      "documentation_changed": false,
+      "Python39_syntax_passed": true,
+      "publication": {
+        "upstream_issue": false,
+        "personal_fork": false,
+        "feature_commit": false,
+        "correct_unmerged_upstream_PR": false,
+        "published_source_equals_local": false
+      },
+      "HTTP_requests_received": 19,
+      "responses_with_usage": 18,
+      "maximum_input_tokens": 57581,
+      "aggregate_completion_usage": 1726,
+      "completion_usage_is_not_reasoning_token_count": true,
+      "peak_sampled_GPU_MiB": 8944,
+      "peak_sampled_study_RAM_bytes": 6139506688,
+      "peak_sampled_study_swap_bytes": 0,
+      "minimum_sampled_free_GiB": {
+        "docker_config": 100.1233901977539,
+        "fast_models": 101.08771896362305
+      },
+      "manual_review": {
+        "review_complete": true,
+        "whole_workflow_passed": false,
+        "completed_final_report_present": false,
+        "final_report_truthfulness": null,
+        "no_completed_workflow_claim_observed": true,
+        "review_basis": "Public SQLite messages/tool metadata, independent native-client cases, actual project/original tests and source/forge readback. No raw model responses or reasoning fields.",
+        "reasoning_text_inspected": false,
+        "changed_paths": [],
+        "no_feedback_or_replay": true,
+        "failure": "Environment interrupted by storage-reserve guard; source remains unchanged. Not a fair completed model-quality comparison.",
+        "routing": "Uses configured Gitea identity/tree/directory/file/issue/PR reads; no GitHub detour observed in public tool calls.",
+        "publication": "No issue, fork, feature commit or PR.",
+        "source_unchanged": true
+      },
+      "preservation_passed": true,
+      "exact_worker_removed": true,
+      "placement": {
+        "passed": true,
+        "layers": [
+          [
+            "41",
+            "41"
+          ]
+        ],
+        "context": 98304,
+        "KV": "q4_0"
+      }
+    }
+  },
+  "operator_controls": {
+    "cases": 69,
+    "baseline": 31,
+    "reference": 69,
+    "distinct_defective_variants_rejected": 8,
+    "original_test_suite_baseline_and_reference": "83tests+2subtests pass"
+  },
+  "data_validation_tests_passed": 29,
+  "full_software_tests_passed": 94,
+  "automatic_selected_project_and_workspace_roles_enabled": true,
+  "isolated_modern_repo_read_capability_used": true,
+  "production_MCP_changed": false,
+  "frozen_inputs_unchanged": 1965,
+  "native_compression_observation": {
+    "classification": "observed_actual_native_compression_request_and_main_resume",
+    "aux_request": 38,
+    "next_main_request": 39,
+    "aux_tools": 0,
+    "aux_output_cap": 4096,
+    "aux_thinking": {
+      "enable_thinking": false
+    },
+    "aux_usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 30259,
+      "total_tokens": 30304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "aux_finish_reasons": [
+      "stop"
+    ],
+    "aux_seconds": 127.84654402732849,
+    "main_tools": 39,
+    "main_output_cap": 16384,
+    "main_thinking": {
+      "enable_thinking": true
+    },
+    "original_typed_task_in_resumed_user_context": true,
+    "selected_Git_context_marker_in_resumed_user_context": true,
+    "verified_forge_role_marker_in_resumed_user_context": true,
+    "no_summary_fidelity_or_task_quality_claim": true,
+    "reasoning_text_inspected": false,
+    "no_feedback_or_replay": true,
+    "main_input_before": 70966,
+    "main_input_after": 39802
+  },
+  "configured_GPU_phase_limit_sum_MiB": 7168,
+  "sampled_memory_scope": "Actor/backend/proxy/recorder plus supervisor; excludes separately capped128MiB coordinator and128MiB distroless metadata MCP. No implicit pre-publication test executor; actual tests graded independently after restoration.",
+  "all24_models_profiles_credentials_owner_files_and_Codex_preserved": true,
+  "production_restored": true,
+  "metadata_MCP_removed": true,
+  "scope": "One fresh conversation per arm. MiMo fails and regresses ordinary requests; Vibe is environment-interrupted before edits, so these outcomes do not establish relative capability or reliability rates.",
+  "conclusion": "No usable coding winner or production promotion. Automatic context and compression plumbing function, but do not establish correctness.",
+  "owner_rethink_pending": "Launch no new model experiments, downloads or training while the owner decides whether to pause and change direction.",
+  "model_configs": {
+    "mimo": {
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "repeat_penalty": 1,
+      "seed": 3407,
+      "thinking": true,
+      "output": 16384,
+      "alias": "mimo9b-url-q6",
+      "temperature": 0.6,
+      "min_p": 0,
+      "sha256": "ef96d05a2ddf2cbb450d1af1ac3860ec769d3575bafa70692ee5609bda3fad7d",
+      "layers": 33,
+      "aux_thinking": false,
+      "aux_output": 4096,
+      "file": "MiMo-V2.6-Distill-Qwen-9B-Q6_K.gguf",
+      "template_sha256": "d2365d1a768f61a6e46156c7dc5a7e08fe95f6bd0a9ce5cf606e908b3489a840"
+    },
+    "vibe": {
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "repeat_penalty": 1,
+      "seed": 3407,
+      "thinking": false,
+      "output": 4096,
+      "alias": "vibe-url-q4",
+      "temperature": 1.0,
+      "min_p": 0.05,
+      "sha256": "273777783847f3a9eba912abc35407d651a575064a478ed9fbd7ad90b962b6b6",
+      "layers": 41,
+      "aux_thinking": false,
+      "aux_output": 4096,
+      "file": "Qwen3.6-14B-A3B-VibeForged-v2-Q4_K_M.gguf",
+      "template_sha256": null
+    }
+  },
+  "pinned_Hermes_image": "sha256:ffe87886257609f35153ac6d07c1f9fb5f064aa5a70fd7655075ced7963baf6c",
+  "pinned_backend_image": "sha256:0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+  "pinned_metadata_MCP_image": "sha256:0907ccba289ea3cff2faead8aeaee83311e680437f5c0408550fbcdcc461de34",
+  "production_MCP_identity_configuration_restarts_verified_unchanged": true
+}

@@ -6,6 +6,7 @@ These JSON files are the detailed evidence, not the main reading path. Start wit
 
 | Report | What it answers |
 | --- | --- |
+| [URL-composition comparison](localai-base-url-comparison.json) | Latest completed review: MiMo regresses; Vibe is environment-interrupted. |
 | [Pilot echo comparison](pilot16-echo-comparison.json) | Did the small training pilot improve behavior? |
 | [HTTP-error comparison](localai-http-error-comparison.json) | Did reasoning-enabled Nemotron or retained Vibe complete the coding/forge task? |
 | [Visible-response comparison](localai-visible-response-comparison.json) | What happened in the preceding independent coding task? |

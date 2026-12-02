@@ -15,7 +15,7 @@ This page summarizes what is established. Detailed receipts remain in [reports](
 
 MiMo Q6 reached the URL-fix test's 45-minute deadline. Independent checks found **17/69**, below the unchanged baseline's **31/69**, and two original request tests failed. A personal fork was created, but no upstream issue, committed feature branch or PR was completed. This is not a usable coding result.
 
-Vibe's attempt was stopped by the storage-reserve guard. Treat that interruption separately from model capability. The complete comparison still needs its final review and report in the [serving repository](https://github.com/SickProdigy/llama.cpp).
+Vibe's attempt was stopped by the storage-reserve guard after about six minutes, with source unchanged at 31/69. Treat that interruption separately from model capability. The [completed comparison report](../reports/localai-base-url-comparison.json) preserves both outcomes; neither establishes a usable coding winner. All test helpers have been removed and normal services are restored.
 
 Automatic repository context and a real compression/resume cycle were observed. These show that parts of the infrastructure work; they do not establish coding correctness.
 
