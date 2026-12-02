@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "actual_Docker_internal_and_outbound_modes_checked": true,
+  "actual_ownership_labels_checked": true,
+  "same_actor_joined_both_networks": true,
+  "public_network_read": {
+    "DNS": true,
+    "HTTPS_status": 200,
+    "read_bytes": 1024
+  },
+  "production_never_paused": true,
+  "no_model_or_MCP_calls": true,
+  "classification": "operator-owned-outbound-network-lifecycle-qualification",
+  "unit_controls_passed": 6,
+  "actual_Docker_episode_cleanup_passed": true,
+  "all_owned_helpers_removed": true,
+  "unchanged_historical_or_live_controllers": true,
+  "scope": "Ownership/cleanup and two-network public-read lifecycle; does not implement outbound destination filtering"
+}

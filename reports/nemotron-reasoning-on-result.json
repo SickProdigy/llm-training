@@ -1,0 +1,95 @@
+{
+  "classification": "reasoning-on-structured-compatibility-not-coding-quality",
+  "passed": true,
+  "model": "Nemotron Nano9B v2 Q5_K_M",
+  "model_sha256": "09dae3403033e80a411f1f9b03c55712f9ea0c4a4302537027d293f3d9718b3d",
+  "candidate_template_sha256": "3c2e87cd1287c2aadf21cdf1e2045866d11f782e5431359c86183250dd6dbde5",
+  "context": 98304,
+  "GPU_layers": [
+    [
+      57,
+      57
+    ]
+  ],
+  "main_thinking": true,
+  "reasoning_format": "deepseek",
+  "reasoning_budget": -1,
+  "output_cap": 16384,
+  "sampler": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1,
+    "seed": 3407
+  },
+  "native_render_controls": {
+    "default_thinking_prefix": true,
+    "true_matches_default": true,
+    "false_closes_prefix": true,
+    "false_matches_native_directive": true,
+    "explicit_think_retains_priority": true,
+    "auxiliary_without_tools_false_prefix": true
+  },
+  "checks": {
+    "structured_lookup": true,
+    "result_completion": true,
+    "dependent_history": true
+  },
+  "requests": {
+    "tool-call": {
+      "elapsed_seconds": 86.94533810403664,
+      "usage": {
+        "completion_tokens": 584,
+        "prompt_tokens": 12426,
+        "total_tokens": 13010,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reasoning_channel_key_present": true,
+      "structured_call_valid": true,
+      "exact_public_code_matches": null
+    },
+    "tool-result": {
+      "elapsed_seconds": 5.822092012036592,
+      "usage": {
+        "completion_tokens": 157,
+        "prompt_tokens": 12504,
+        "total_tokens": 12661,
+        "prompt_tokens_details": {
+          "cached_tokens": 12422
+        }
+      },
+      "reasoning_channel_key_present": true,
+      "structured_call_valid": false,
+      "exact_public_code_matches": true
+    },
+    "tool-history": {
+      "elapsed_seconds": 5.6944030720042065,
+      "usage": {
+        "completion_tokens": 167,
+        "prompt_tokens": 12528,
+        "total_tokens": 12695,
+        "prompt_tokens_details": {
+          "cached_tokens": 12500
+        }
+      },
+      "reasoning_channel_key_present": true,
+      "structured_call_valid": false,
+      "exact_public_code_matches": true
+    }
+  },
+  "reasoning_text_not_inspected_or_exported": true,
+  "API_results_filtered_to_structured_calls_and_known_public_code": true,
+  "real_MCP_executions": 0,
+  "earlier_auxiliary_exact_summary_failure_unchanged": true,
+  "actual_Hermes_coding_workflow_not_tested_in_this_mode": true,
+  "peak_sampled_GPU_MiB": 7790,
+  "maximum_sampled_swap_bytes": 0,
+  "minimum_sampled_free_bytes": 109697421312,
+  "production_restored": true,
+  "all24models_and_owner_profiles_Codex_preserved": true,
+  "owned_cleanup_passed": true
+}
