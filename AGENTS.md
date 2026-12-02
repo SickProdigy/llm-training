@@ -27,3 +27,7 @@ The first16-update exploratory NF4 pilot is prospectively registered in docs/pil
 ## Public documentation links
 
 Use verified public `https://github.com/SickProdigy/` mirrors for project links in public documentation. Do not publish private forge URLs or assume issue numbers are mirrored. Keep configured Git remotes, actual Gitea tool routing and frozen machine-readable evaluation evidence unchanged.
+
+Current held-out reservation is17families, including HTTP-error detail/redaction. The fresh reasoning-on Nemotron/Vibe HTTP-error comparison completes without edits or forge work, both unchanged37/71. Do not replay or train on these scored conversations. The separate selected-context39-admission passes actual registered Git/role hooks only after a same-image isolated MCP copy replaces the legacy list_my_repos alias with modern repo_read; production remains unchanged. This is metadata capability admission, not model effectiveness or a new training result. All24models and original production state are preserved.
+
+The full native CLI context-wire admission now passes with static streamed responses (zero actual model inference), correct39schemas and main/aux modes. The independent URL-composition family is reserved and operator-qualified69/69 versus31/69unchanged baseline, eight distinct rejected defect controls and83original tests plus2subtests preserved. Twenty-nine data-validator tests pass; the full94-test run passes in757.539seconds, including slow CPU-library reads. No new model training occurs.

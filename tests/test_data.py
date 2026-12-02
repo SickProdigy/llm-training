@@ -176,7 +176,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-localai-visible-response-text-v1",
                       "nicotine-localai-visible-response-text-v1/malformed-and-empty-content",
                       "nicotine-localai-http-error-detail-redaction-v1",
-                      "nicotine-localai-http-error-detail-redaction-v1/nested-error-and-key-redaction"):
+                      "nicotine-localai-http-error-detail-redaction-v1/nested-error-and-key-redaction",
+                      "nicotine-localai-base-url-composition-v1",
+                      "nicotine-localai-base-url-composition-v1/proxy-path-and-api-prefix"):
             row = self.record(); row["task_group"] = group
             with self.subTest(group=group), self.assertRaisesRegex(DataError, "Reserved behavioral"):
                 validate(self.seal(row), allow_synthetic=True)
@@ -212,7 +214,9 @@ class DataTests(unittest.TestCase):
                       "nicotine-localai-visible-response-text-v1",
                       "nicotine-localai-visible-response-text-v1/malformed-and-empty-content",
                       "nicotine-localai-http-error-detail-redaction-v1",
-                      "nicotine-localai-http-error-detail-redaction-v1/nested-error-and-key-redaction"):
+                      "nicotine-localai-http-error-detail-redaction-v1/nested-error-and-key-redaction",
+                      "nicotine-localai-base-url-composition-v1",
+                      "nicotine-localai-base-url-composition-v1/proxy-path-and-api-prefix"):
             for split in ("train_groups", "eval_groups"):
                 with self.subTest(group=group, split=split), tempfile.TemporaryDirectory() as directory:
                     output = Path(directory)/"prepared"

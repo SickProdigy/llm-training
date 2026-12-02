@@ -1,0 +1,30 @@
+{
+  "classification": "prospective-independent-coding-and-forge-task",
+  "family": "nicotine-localai-base-url-composition-v1",
+  "exclude_from_SFT_and_loss": true,
+  "descendants_excluded": true,
+  "models_exposed": false,
+  "operator_controls_pending": false,
+  "source_metadata": "Neutral source import and neutral repository names",
+  "context": "Existing selected-project and workspace-roles hooks with isolated same-image modern repo_read capability; production unchanged",
+  "proposed_arms": [
+    "retained MiMo9B Q6 thinking",
+    "retained Vibe Q4 nonthinking"
+  ],
+  "context_length": 98304,
+  "all_layers_GPU_required": true,
+  "no_prior_scored_conversation_replay": true,
+  "registered_epoch": 1796251111.0241897,
+  "operator_cases": 69,
+  "reference_passed": 69,
+  "baseline_passed": 31,
+  "eight_distinct_negative_controls_rejected": true,
+  "original_test_suites_baseline_and_reference": "83tests+2subtests pass",
+  "training_data_validator_tests_passed": 29,
+  "full_training_software_suite": "94passed in757.539s; original full-suite log, distinct from copied-v2 log",
+  "native39_new_fixture_identity_workspace_and_context_admission_passed": true,
+  "full_native_CLI_context_injection_general_admission_passed": true,
+  "model_exposure_at_registration": false,
+  "model_comparison_started": false,
+  "training_suite_measured_after_cohort_registration": true
+}
