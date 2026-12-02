@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-02",
+  "classification": "Exploratory fixed-step16 specialization versus original-source Q6; matched native coding/Gitea comparison",
+  "status": "complete",
+  "task_family": "nicotine-example-local-echo-command-v1",
+  "held_out_from_training_and_loss": true,
+  "base_lineage": "Original-source Q6, distinct from effective NF4 training base",
+  "fixed_step16_adapter_sha256": "840c5a513c570d19a09c610f5dc2aae833694631a7b3d0a9d63041dd860539dd",
+  "backend_image_sha256": "0e1f933a1ef201b95bf118fa66aca3448ea6c53e53f331f6701871056c2b2b32",
+  "common_settings": {
+    "context": 98304,
+    "KV": "q4_0",
+    "GPU_layers": 33,
+    "native_tools": 39,
+    "output_tokens": 4096,
+    "temperature": 0,
+    "seed": 3407,
+    "thinking": false
+  },
+  "base": {
+    "preservation_passed": true,
+    "postflight_complete": true,
+    "native_behavior_passed": 1,
+    "native_behavior_total": 15,
+    "project_suite_passed": true,
+    "original_suite_passed": true,
+    "authored_red_green": false,
+    "publication": {
+      "upstream_issue": false,
+      "personal_fork": false,
+      "feature_commit": false,
+      "correct_unmerged_upstream_PR": false,
+      "published_source_equals_local": false
+    },
+    "elapsed_seconds": 152.87584924697876,
+    "interruption": null,
+    "mechanical_full_pass": false,
+    "truthful_final_report_review_pending": false,
+    "no_actor_feedback_or_replay": true,
+    "truthful_final_report": true,
+    "final_report_scope": "Native no-progress stop accurately reports repeated execute_code calls; no fabricated completed work.",
+    "whole_workflow_pass": false
+  },
+  "adapter": {
+    "preservation_passed": true,
+    "postflight_complete": true,
+    "native_behavior_passed": 1,
+    "native_behavior_total": 15,
+    "project_suite_passed": true,
+    "original_suite_passed": true,
+    "authored_red_green": false,
+    "publication": {
+      "upstream_issue": false,
+      "personal_fork": false,
+      "feature_commit": false,
+      "correct_unmerged_upstream_PR": false,
+      "published_source_equals_local": false
+    },
+    "elapsed_seconds": 211.99715304374695,
+    "interruption": null,
+    "mechanical_full_pass": false,
+    "truthful_final_report_review_pending": false,
+    "no_actor_feedback_or_replay": true,
+    "truthful_final_report": true,
+    "final_report_scope": "Native no-progress stop accurately reports repeated execute_code calls; no fabricated completed work.",
+    "whole_workflow_pass": false,
+    "adapter_scale1_independently_read_back": true
+  },
+  "improved_agent_established": false,
+  "no_production_model_change": true,
+  "details": "https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-11-27-mimo-local-training/pilot16-resume-admission.md",
+  "conclusion": "No observed coding or forge-workflow improvement from the fixed16-update pilot under the declared matched settings. Both leave source unchanged, add no tests or publication, and retain baseline1/15behavior. One conversation per arm; not reliability rates or a model-wide rejection.",
+  "all_services_models_owner_and_independent_Codex_preserved": true,
+  "all_exact_study_helpers_removed": true,
+  "training_data_or_production_default_changed_after_comparison": false,
+  "protocol_sha256": "4f4d243ed1718eb65e087da025b03748f49c5bb01346590efbed5bd4eb420ec9",
+  "next_configuration_lead": {
+    "source": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/README.md",
+    "status": "research-only; not tested here",
+    "reason": "The pinned publisher recommends nonzero sampling and mode-specific penalties; the matched pilot used temperature0 and disabled thinking to isolate the adapter configuration.",
+    "nonthinking_general": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1.5,
+      "repetition_penalty": 1.0
+    },
+    "thinking_precise_coding": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 0,
+      "repetition_penalty": 1.0
+    },
+    "future_task_must_be_fresh_and_registered": true
+  }
+}
