@@ -28,3 +28,7 @@ The two invalid direct-conversion GGUFs were retired only after full checksum ve
 ## Measured P100 runtime follow-up
 
 The [matched Q6 GPU controls](../reports/qwen4b-matched-pair-GPU-qualification.json) now complete: both artifacts load 98,304 context with all 33 layers on GPU, F16 KV cache and no swap. Three synthetic tool/history checks pass for each. At 15,984/79,929 input tokens both return the correct value with an extra assignment prefix, failing the frozen exact-value comparison. Those failures remain unchanged. The probes use direct llama.cpp HTTP, one synthetic tool and nonthinking rendering; native Hermes/Gitea quality and useful training benefit remain unproven. Full owner/Codex/model/profile/source preservation and service restoration pass.
+
+## Full-precision intermediate storage — December 2
+
+The original-source full-precision GGUF intermediate is now archived on the HDD under `artifacts/archived-intermediates/qwen4b-original-source-f16-20261202/` in this repository. Its [verified relocation receipt](../reports/fullprecision-intermediate-archive.json) records exact bytes and SHA256. The old private fast-disk path contains a relocation receipt; historical export receipts remain unchanged. The runtime Q6, adapter and original checkpoints are retained. This recovered fast storage for candidate inference without deleting a useful model. Restoring the full-precision file to the old fast path requires checking the100GiB reserve first. This changes storage only, with no training, quantization or new quality result.

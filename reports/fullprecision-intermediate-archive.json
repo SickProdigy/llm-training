@@ -1,0 +1,16 @@
+{
+  "classification": "storage-relocation-only",
+  "passed": true,
+  "artifact": "original-source Qwen4B full-precision GGUF conversion intermediate",
+  "archive_relative_to_training_repo": "artifacts/archived-intermediates/qwen4b-original-source-f16-20261202/model-f16.gguf",
+  "bytes": 8424390528,
+  "sha256": "a79d2e54a339a707ce2614d76b1acc5028b02a12b034c2833d93ebc2b6f16718",
+  "copy_digest_and_final_source_reread_match": true,
+  "old_fast_path_has_relocation_receipt": true,
+  "fast_copy_removed_only_after_verification": true,
+  "runtime_Q6_and_23_serving_models_retained": true,
+  "fast_disk_free_bytes_after_archive": 116837023744,
+  "elapsed_seconds": 1309.1758151054382,
+  "new_training_or_quantization": false,
+  "production_changed": false
+}
