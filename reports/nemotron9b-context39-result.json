@@ -1,0 +1,82 @@
+{
+  "classification": "39-schema-and-long-synthetic-capacity-not-coding-quality",
+  "strict_registered_pass": false,
+  "registered_checks": {
+    "structured_lookup": true,
+    "result_completion": true,
+    "dependent_history": true,
+    "long_distributed_markers": false
+  },
+  "independent_visible_output_review": {
+    "all_three_marker_values_correct": true,
+    "raw_JSON_contract_failed": true,
+    "failure": "Added Markdown JSON fences",
+    "original_score_and_raw_receipts_unchanged": true,
+    "no_replay": true
+  },
+  "model": "Nemotron Nano9B v2 Q5_K_M",
+  "model_sha256": "09dae3403033e80a411f1f9b03c55712f9ea0c4a4302537027d293f3d9718b3d",
+  "template": "original embedded; native /no_think",
+  "loaded_context": 98304,
+  "GPU_layers": [
+    [
+      57,
+      57
+    ]
+  ],
+  "long_input_tokens": 79986,
+  "long_completion_tokens": 48,
+  "long_elapsed_seconds": 498.6241356530227,
+  "short_requests": {
+    "tool-call": {
+      "seconds": 71.30470992496703,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 12429,
+        "total_tokens": 12466,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "tool-result": {
+      "seconds": 1.510976188001223,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 12507,
+        "total_tokens": 12515,
+        "prompt_tokens_details": {
+          "cached_tokens": 12384
+        }
+      }
+    },
+    "tool-history": {
+      "seconds": 1.1930521898902953,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 12531,
+        "total_tokens": 12539,
+        "prompt_tokens_details": {
+          "cached_tokens": 12462
+        }
+      }
+    }
+  },
+  "schema_count": 39,
+  "real_MCP_executions": 0,
+  "forge_mutations": 0,
+  "peak_sampled_GPU_MiB": 7790,
+  "peak_sampled_study_RAM_bytes": 2154295296,
+  "max_sampled_study_swap_bytes": 0,
+  "min_sampled_free_bytes": 109765963776,
+  "preservation_passed": true,
+  "all24models_preserved": true,
+  "production_restored": true,
+  "owned_cleanup_passed": true,
+  "limitations": [
+    "synthetic repeated padding and three markers; not representative coding accuracy",
+    "tool-result execution simulated; no real MCP workflow",
+    "reasoning-on configuration not tested",
+    "strict format requirement failed despite correct marker values"
+  ]
+}
