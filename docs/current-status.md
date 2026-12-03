@@ -11,11 +11,17 @@ This page summarizes what is established. Detailed receipts remain in [reports](
 | GGUF export | The unmerged adapter route passes packaging and native application checks | A useful agent-quality improvement from training/export |
 | Pilot | The fixed 16-update pilot completed; the paired echo comparison found no gain | A trained model that improves the owner's workflow |
 
-## Latest comparison
+## Latest coding evidence
+
+Start with the [model pass/fail matrix](https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-12-03-hermes-models/README.md#model-passfail-matrix). With the checked PR handoff, stock Qwen3.5 9B Q5 completed a verified Book Search repair in 4m 57s. VibeForged v2 Q4 published a real linked PR and fixed the requested behavior, but its submitted change also broke ordinary searches. In the [separate project-build test](../reports/greenfield-catalog-handoff-20261203.md), VibeForged produced a working, tested catalog program. Codex published the program unchanged after the operator supplied a correctly initialized checkout.
+
+The [64K repeatability trial](https://github.com/SickProdigy/llama.cpp/blob/main/evaluations/2026-12-03-hermes-models/repeatability-64k.md) tests whether the checked profile can handle fresh repairs, same-PR follow-ups and temporary publication failures. M3 requires eight successes out of nine and truthful reports. The [milestone board](coding-agent-milestones.md) reserves near-250K work for configurations that pass M2 and M3.
+
+## Earlier MiMo comparison
 
 MiMo Q6 reached the URL-fix test's 45-minute deadline. Independent checks found **17/69**, below the unchanged baseline's **31/69**, and two original request tests failed. A personal fork was created, but no upstream issue, committed feature branch or PR was completed. This is not a usable coding result.
 
-Vibe's attempt was stopped by the storage-reserve guard after about six minutes, with source unchanged at 31/69. Treat that interruption separately from model capability. The [completed comparison report](../reports/localai-base-url-comparison.json) preserves both outcomes; neither establishes a usable coding winner. All test helpers have been removed and normal services are restored.
+Vibe's attempt was stopped by the storage-reserve guard after about six minutes, with source unchanged at 31/69. Treat that interruption separately from model capability. The [completed comparison report](../reports/localai-base-url-comparison.json) preserves both outcomes; neither establishes a usable coding winner. The operator removed the helpers and restored normal services after that comparison.
 
 Automatic repository context and a real compression/resume cycle were observed. These show that parts of the infrastructure work; they do not establish coding correctness.
 
@@ -23,7 +29,7 @@ Automatic repository context and a real compression/resume cycle were observed. 
 
 The owner prefers **Qwen, DeepSeek and gpt-oss**, less restrictive behavior on legitimate tasks, and practical programming/Gitea completion. Official instruction checkpoints and documented community fine-tunes are both candidates. The main target is a local agent harness with a Codex-like working loop and configured Gitea, open to any model family or agent client. See the [milestone board](coding-agent-milestones.md) for the staged plan and [model direction](model-direction.md) for preferences; exact model/client choices remain open.
 
-Long coding evaluations are welcome when they produce useful results and reusable evidence; elapsed time is recorded alongside correctness. Short compatibility checks remain useful before expensive trials. Granite 4.2 8B Q6 has finished downloading from IBM with size and SHA256 verified, but is not GPU/agent-qualified or the chosen training base. No new training or production-model switch has started. The [serving evaluation guidance](https://github.com/SickProdigy/llama.cpp/blob/main/docs/official-publisher-screening-20261203.md) describes the proposed gates; historical plans do not automatically restart old trials.
+Long coding evaluations are welcome when they produce useful results and reusable evidence; elapsed time is recorded alongside correctness. Short compatibility checks remain useful before expensive trials. Granite 4.2 8B Q6 passed local coding checks on the P100 and completed neither matched Gitea contribution. No new training or production-model switch has started. The [serving evaluation guidance](https://github.com/SickProdigy/llama.cpp/blob/main/docs/official-publisher-screening-20261203.md) describes the proposed gates; historical plans do not automatically restart old trials.
 
 For a possible different application, see the [SickGaming assistant roadmap](sickgaming-assistant-roadmap.md). Community knowledge and bot-command assistance are a separate use case from autonomous coding.
 
