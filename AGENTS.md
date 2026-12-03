@@ -1,3 +1,7 @@
+## Persistent model issue tracking
+
+The owner requests research/testing progress tracked in actual configured Gitea issues plus committed sanitized evidence. Read https://github.com/SickProdigy/llama.cpp/blob/main/docs/p100-candidate-tracker.md and docs/candidate-issues.json in llama.cpp for the mapping. Reuse model issues; update at material stage completion with report path, configuration/result/limits, next decision and commit SHA. llm-training Gitea #1 coordinates milestones; model-specific issues are in llama.cpp. GitHub mirrors do not imply mirrored issue numbers. Preserve failures and avoid per-poll comments. New candidates require triangulated evidence and explicit admission, not a popularity claim.
+
 # Active coding-agent milestones — December 3, 2026
 
 The owner defined the main target as a local agent usable from VS Code/code-server for code, tests and configured Gitea contributions, with little repeated instruction. Read https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md and https://github.com/SickProdigy/llama.cpp/blob/main/docs/coding-agent-research-20261203.md before new planning. Model preferences are not restrictions; community fine-tunes, alternate clients and better context/tool integration are in scope. Training is optional. Exact model/client selection remains open; use fresh prospectively registered tasks and milestone gates, preserve completed evidence and never replay scored tasks. This documentation/research update launches no GPU runs or services.

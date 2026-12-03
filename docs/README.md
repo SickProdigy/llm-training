@@ -16,6 +16,8 @@ Start with [current status](current-status.md) or [getting started](getting-star
 
 ## Direction and research
 
+- [P100 candidate evidence and issue tracking](https://github.com/SickProdigy/llama.cpp/blob/main/docs/p100-candidate-tracker.md)
+
 - [Coding-agent milestone board](coding-agent-milestones.md)
 - [Community models and agent-client research](https://github.com/SickProdigy/llama.cpp/blob/main/docs/coding-agent-research-20261203.md)
 

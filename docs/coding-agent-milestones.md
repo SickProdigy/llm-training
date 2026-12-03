@@ -4,6 +4,10 @@ Updated December 3, 2026. This is the owner-defined main target for llama.cpp an
 
 Qwen, DeepSeek and gpt-oss are preferences, not limits. Choose any model or agent client that produces better measured results. Fine-tuning is an optional means; a working unmodified checkpoint plus better tools/context is a successful route. [Research and candidate routes](https://github.com/SickProdigy/llama.cpp/blob/main/docs/coding-agent-research-20261203.md).
 
+## Tracking work
+
+The coordination issue is `sickprodigy/llm-training` on configured Gitea, #1. Model-specific research and results live in llama.cpp Gitea #1–#6; use the [versioned candidate index](https://github.com/SickProdigy/llama.cpp/blob/main/docs/p100-candidate-tracker.md) for exact candidate mapping and stages. These numbers are not GitHub mirror issue numbers. Update the model issue and sanitized committed evidence after each material stage; preserve failures, limits and commit references.
+
 ## Milestone board
 
 The gates below are the initial working protocol. Freeze exact tasks, caps and configuration before exposure; change thresholds only prospectively with a stated reason. Passing one stage does not imply later stages pass. Status applies to the new target, not a denial of older narrow successes.
@@ -33,7 +37,7 @@ Record unnecessary refusals on legitimate coding/admin tasks, error recovery, ow
 ## Next bounded part
 
 1. Audit retained GPT-OSS parsing and existing Qwen/Vibe/Fable controls; resolve compatibility without replaying scored tasks.
-2. Review SWE-Lego 8B as a new software-engineering fine-tune lead and OpenHands LM 7B as a lower-priority historical comparison. Pin artifact provenance, available GGUF/conversion route and license before acquisition; no fit claim from parameter count alone.
+2. Review original Ornith 9B Q6 as the strongest new acquisition lead from triangulated evidence and SWE-Lego 8B as an agent-SFT research lead and OpenHands LM 7B as a lower-priority historical comparison. Pin artifact provenance, available GGUF/conversion route and license before acquisition; no fit claim from parameter count alone.
 3. Admit one alternate client: Continue first because its documented llama.cpp/MCP path offers an editor workflow and a different tool representation; Cline is another candidate. A model trained around OpenHands may warrant its matching harness rather than judging it only through Hermes.
 4. Register the first fresh M2 comparison once M1 passes. Use its outcome to decide the next acquisition or training step.
 

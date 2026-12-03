@@ -27,6 +27,10 @@ Long coding evaluations are welcome when they produce useful results and reusabl
 
 For a possible different application, see the [SickGaming assistant roadmap](sickgaming-assistant-roadmap.md). Community knowledge and bot-command assistance are a separate use case from autonomous coding.
 
+## Research tracking
+
+Model-specific investigations now have persistent llama.cpp Gitea issues #1–#6; llm-training Gitea #1 coordinates milestones and adaptation. See the [P100 candidate tracker](https://github.com/SickProdigy/llama.cpp/blob/main/docs/p100-candidate-tracker.md) for mapping, sources and known limits. This research update performed no new model inference, download or training.
+
 ## Preservation
 
 Keep all 24 retained serving models, production credentials and services, useful checkpoints and the 100 GiB storage reserves. Do not train on failed attempts, held-out tasks or hidden reasoning. Only the P100 has been physically qualified for the documented experimental training route; the 2070 and 5080 need their own checks.
