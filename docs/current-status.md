@@ -1,4 +1,4 @@
-# Current status — December 2, 2026
+# Current status — December 3, 2026
 
 This page summarizes what is established. Detailed receipts remain in [reports](../reports/README.md); they are evidence for specific configurations, not a general model ranking.
 
@@ -21,7 +21,7 @@ Automatic repository context and a real compression/resume cycle were observed. 
 
 ## Current direction
 
-The owner is reconsidering the experiment process because long waits have not produced useful results. No further model experiments should be launched while the pause decision is pending. The repository readability cleanup does not move runtime inputs or discard evidence.
+On December 3, the owner chose a narrower direction: compare official model-developer releases as starting checkpoints for owner-specific adaptation. Begin with short usability screens rather than the previous 45-minute coding episodes. Granite 4.2 8B Q6 is being staged from IBM; no new training or production-model switch has started. The [official-publisher screening direction](https://github.com/SickProdigy/llama.cpp/blob/main/docs/official-publisher-screening-20261203.md) describes provenance, limits and the next gates. The former broad experiment goal is not a reason to automatically resume long trials.
 
 For a possible different application, see the [SickGaming assistant roadmap](sickgaming-assistant-roadmap.md). Community knowledge and bot-command assistance are a separate use case from autonomous coding.
 
