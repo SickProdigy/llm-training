@@ -2,6 +2,8 @@
 
 Tools and experiments for adapting local language models to coding workflows, personal preferences and a future SickGaming assistant. Training work lives here; model serving and Hermes integration live in [llama.cpp](https://github.com/SickProdigy/llama.cpp).
 
+**Direction under discussion:** prioritize Qwen, DeepSeek and gpt-oss; compare official instruction checkpoints and documented community adaptations. See [owner preferences and next decisions](docs/model-direction.md). The next experiment goal is not finalized.
+
 **Current position:** training, checkpoint resume and GGUF export have passed bounded checks. A replacement production coding model has not been validated. See [current status](docs/current-status.md) for the limits of those results.
 
 ## Start here

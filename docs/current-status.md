@@ -21,7 +21,9 @@ Automatic repository context and a real compression/resume cycle were observed. 
 
 ## Current direction
 
-On December 3, the owner chose a narrower direction: compare official model-developer releases as starting checkpoints for owner-specific adaptation. Use short compatibility and usability screens first, followed by longer coding evaluations when they produce useful results and reusable evidence. The owner explicitly accepts long runs for that purpose; speed is measured alongside correctness rather than used as a universal cutoff. Granite 4.2 8B Q6 has finished downloading from IBM with size and SHA256 verified; no new training or production-model switch has started. The [official-publisher screening direction](https://github.com/SickProdigy/llama.cpp/blob/main/docs/official-publisher-screening-20261203.md) describes provenance, limits and the next gates. The former broad experiment goal is not a reason to automatically resume long trials.
+The owner prefers **Qwen, DeepSeek and gpt-oss**, less restrictive behavior on legitimate tasks, and practical programming/Gitea completion. Official instruction checkpoints and documented community fine-tunes are both candidates. The next goal is still being decided; see [model direction](model-direction.md) for preferences, candidate roles and evaluation principles.
+
+Long coding evaluations are welcome when they produce useful results and reusable evidence; elapsed time is recorded alongside correctness. Short compatibility checks remain useful before expensive trials. Granite 4.2 8B Q6 has finished downloading from IBM with size and SHA256 verified, but is not GPU/agent-qualified or the chosen training base. No new training or production-model switch has started. The [serving evaluation guidance](https://github.com/SickProdigy/llama.cpp/blob/main/docs/official-publisher-screening-20261203.md) describes the proposed gates; historical plans do not automatically restart old trials.
 
 For a possible different application, see the [SickGaming assistant roadmap](sickgaming-assistant-roadmap.md). Community knowledge and bot-command assistance are a separate use case from autonomous coding.
 

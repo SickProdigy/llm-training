@@ -16,6 +16,8 @@ Start with [current status](current-status.md) or [getting started](getting-star
 
 ## Direction and research
 
+- [Current owner preferences and model direction](model-direction.md)
+
 - [SickGaming assistant roadmap](sickgaming-assistant-roadmap.md)
 - [Project roadmap](roadmap.md)
 - [Independent data candidates](independent-data-candidates.md)
