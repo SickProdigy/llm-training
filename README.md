@@ -2,7 +2,7 @@
 
 Tools and experiments for adapting local language models to coding workflows, personal preferences and a future SickGaming assistant. Training work lives here; model serving and Hermes integration live in [llama.cpp](https://github.com/SickProdigy/llama.cpp).
 
-**Main target:** a local coding agent usable from VS Code/code-server that edits, tests and completes Gitea contributions with little repeated instruction. Follow the [milestones](docs/coding-agent-milestones.md) and [model direction](docs/model-direction.md). Model families and clients remain open; training is optional.
+**Main target:** a local coding-agent harness with a Codex-like working loop that edits, tests and completes Gitea contributions with little repeated instruction. Follow the [milestones](docs/coding-agent-milestones.md) and [model direction](docs/model-direction.md). Model families and clients remain open; training is optional.
 
 **Current position:** training, checkpoint resume and GGUF export have passed bounded checks. A replacement production coding model has not been validated. See [current status](docs/current-status.md) for the limits of those results.
 
