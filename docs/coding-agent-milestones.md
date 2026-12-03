@@ -28,7 +28,8 @@ M2 must pass before treating a combination as a complete contribution candidate.
 
 ## Comparison design
 
-Treat a candidate as model + quantization + backend/parser + client + tools/context. First compare two clients using the same retained model and equivalent fresh tasks: keep Hermes as a reference and choose an alternate harness only when it can test a measured interface/context limitation. A different tool interface is a configuration comparison, not a weight-only improvement. Then compare models on the strongest admitted client. Introduce one intentional change at a time where feasible; preserve unavoidable differences and publisher settings.
+Treat a candidate as model + quantization + backend/parser + harness + tools/context. **Hermes Agent is primary.** First compare suitable model/template/settings/context/tool combinations in Hermes. Investigate other harnesses later if documented Hermes/P100 limitations or failure across the planned candidates justify them. When activated, compare the same retained model with equivalent fresh tasks where feasible; a changed interface is a configuration comparison, not a weight-only improvement. Introduce one intentional change at a time where feasible and disclose unavoidable differences.
+
 
 Use native checkout tools for code and tests; configured Gitea MCP handles forge actions. Prefer correct repository/account context, concise error feedback and appropriate tool discovery over asking the owner to restate routine facts. Compare a smaller relevant tool surface with the full surface only as a declared separate arm, never secretly simplify a scored run. No model needs Gitea facts baked into its weights to qualify.
 
@@ -40,7 +41,7 @@ Record unnecessary refusals on legitimate coding/admin tasks, error recovery, ow
 
 1. Audit retained GPT-OSS parsing and existing Qwen/Vibe/Fable controls; resolve compatibility without replaying scored tasks.
 2. Review original Ornith 9B Q6 as the strongest new acquisition lead from triangulated evidence and SWE-Lego 8B as an agent-SFT research lead and OpenHands LM 7B as a lower-priority historical comparison. Pin artifact provenance, available GGUF/conversion route and license before acquisition; no fit claim from parameter count alone.
-3. Keep Hermes as the familiar harness reference. Admit an alternate harness when its tool/context behavior or alignment with a candidate model addresses a specific weakness; OpenHands is a training-aligned research route for SWE-Lego. Continue and Cline remain optional alternatives, without an editor requirement or automatic priority.
+3. Continue model/configuration qualification in Hermes. Keep [Pi/OpenCode/OpenHands fallback research](https://github.com/SickProdigy/llama.cpp/blob/main/docs/harness-alternatives.md) deferred until a documented Hermes/P100 limitation warrants a comparison.
 4. Register the first fresh M2 comparison once M1 passes. Use its outcome to decide the next acquisition or training step.
 
 This plan does not claim new model tests or authorize an automatic production switch. It replaces the old undecided goal wording with a concrete target and staged evaluation plan; it does not restart previous queues or require training before trying better inference/client configurations.

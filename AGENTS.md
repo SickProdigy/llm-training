@@ -1,3 +1,7 @@
+## Hermes-first sequencing
+
+Hermes Agent is the primary harness. Prioritize suitable models/templates/settings/Gitea context and tools on P100. Research alternatives without automatically installing or switching; compare later only after documented Hermes/P100 limitations or unsuccessful planned candidates justify it. Deferred llama.cpp Gitea#7(Pi),#8(OpenCode),existing#2(OpenHands/SWE-Lego) are indexed at https://github.com/SickProdigy/llama.cpp/blob/main/docs/harness-alternatives.md . Read full issues with issue_read.get before changing bodies; list_issues returns summaries without body and must never be used as a body replacement source. Preserve existing research/status/acceptance details and comments.
+
 ## Persistent model issue tracking
 
 The owner requests research/testing progress tracked in actual configured Gitea issues plus committed sanitized evidence. Read https://github.com/SickProdigy/llama.cpp/blob/main/docs/p100-candidate-tracker.md and docs/candidate-issues.json in llama.cpp for the mapping. Reuse model issues; update at material stage completion with report path, configuration/result/limits, next decision and commit SHA. llm-training Gitea #1 coordinates milestones; model-specific issues are in llama.cpp. GitHub mirrors do not imply mirrored issue numbers. Preserve failures and avoid per-poll comments. New candidates require triangulated evidence and explicit admission, not a popularity claim.

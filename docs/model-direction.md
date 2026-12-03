@@ -4,7 +4,7 @@
 
 Qwen, DeepSeek and gpt-oss are the owner's preferred model families, based on assistant/chat experience. They do not restrict the search: investigate any family, community fine-tune or client that better serves the coding-agent target. This is a preference, not a claim that they have passed the coding evaluations. The owner prefers less restrictive responses: measure unnecessary refusals on legitimate programming and administration requests separately from coding correctness, tool reliability and truthful completion. An “uncensored” label alone is not a quality or trust rating.
 
-The intended application is practical programming in local checkouts with configured Gitea for upstream issues, personal forks, feature branches, commits and upstream pull requests. Infer the current repository and authenticated roles from available context rather than repeatedly asking the owner or defaulting to GitHub. Public documentation links use the GitHub mirrors; actual forge operations use configured Gitea. Hermes is the familiar evaluation client, not the only eventual client.
+The intended application is practical programming in local checkouts with configured Gitea for upstream issues, personal forks, feature branches, commits and upstream pull requests. Infer the current repository and authenticated roles from available context rather than repeatedly asking the owner or defaulting to GitHub. Public documentation links use the GitHub mirrors; actual forge operations use configured Gitea. Hermes Agent is the primary harness. Alternatives may be researched now and tested later if documented Hermes/P100 limitations or unsuccessful planned candidates justify a comparison.
 
 ## Candidate approach
 
