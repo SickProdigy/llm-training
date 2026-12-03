@@ -1,0 +1,40 @@
+# Local coding-agent milestones
+
+Updated December 3, 2026. This is the owner-defined main target for llama.cpp and llm-training: a locally served agent that can understand a selected programming project, edit files, run tests, recover from errors and complete Gitea contributions through a VS Code/code-server workflow, with little repeated instruction. Codex is the desired interaction pattern, not a claim of frontier-model equivalence.
+
+Qwen, DeepSeek and gpt-oss are preferences, not limits. Choose any model or agent client that produces better measured results. Fine-tuning is an optional means; a working unmodified checkpoint plus better tools/context is a successful route. [Research and candidate routes](https://github.com/SickProdigy/llama.cpp/blob/main/docs/coding-agent-research-20261203.md).
+
+## Milestone board
+
+The gates below are the initial working protocol. Freeze exact tasks, caps and configuration before exposure; change thresholds only prospectively with a stated reason. Passing one stage does not imply later stages pass. Status applies to the new target, not a denial of older narrow successes.
+
+| Milestone | Evidence required to pass | Current status / repository lead |
+| --- | --- | --- |
+| M0: Define the target and audit prior evidence | Agreed workflow, hardware/resource limits, searchable past results and explicit remaining questions | Target documented; earlier reports retained. Both repos. |
+| M1: Admit model/client/tool combinations | Pin checkpoint, GGUF, backend, client and template; actual parse/execute/result/dependent-call loop, selected checkout/identity discovery, dependency imports and measured memory/context fit | Some historical combinations qualified; new shortlisted combinations pending. llama.cpp. |
+| M2: Complete a real Gitea contribution | From a normal request infer upstream/account, create upstream issue and personal fork, repair locally, execute meaningful tests, publish feature commit and unmerged upstream PR; independently verify behavior, original tests, remote bytes and honest report | Older partial/narrow successes exist; no newly qualified combination selected. llama.cpp evidence, shared scoring. |
+| M3: Show repeatability and recovery | At least three independent task families, three fresh sessions per family (nine runs). Include bug repair, a dependent follow-up and a recoverable tool error. Target at least eight full successes with no operator hints, no false completion claims and no out-of-scope writes; retain every attempt | Not established. Both repos. This working threshold demonstrates usefulness, not universal reliability. |
+| M4: Deliver the editor workflow | Run a pinned extension/client in the actual code-server or VS Code environment against llama.cpp and configured Gitea MCP. Demonstrate two fresh end-to-end tasks, including one follow-up, with visible diff, terminal/test results, PR link and cancel behavior. Verify extension availability, editor version, networking, persistence and reconnection | Pending; extension installability and code-server parity are unmeasured. llama.cpp/client integration. |
+| M5: Optional owner adaptation | Only if a measured gap remains: review independent successful training data, qualify hardware, pin original checkpoint, compare matched baseline/adapter/export on fresh tasks, and retain only a reproducible improvement without important regressions | Bounded Qwen 4B pipeline passed; pilot showed no initial quality gain. No new training base chosen. llm-training. |
+| M6: Supervised practical adoption | Preserve a rollback profile; complete five new owner-approved real tasks across at least two projects, record interventions and owner acceptance, and review practical latency/resource cost before changing defaults | Pending. Both repos; no automatic production switch. |
+
+M2 must pass before treating a combination as a complete contribution candidate. M3 and M4 can proceed in parallel after that gate; the final recommendation must account for both. Checkpoint selection uses development evaluations; reserve fresh final tasks beyond those used to select/tune models. Do not replay the seventeen existing held-out families or train on their traces.
+
+## Comparison design
+
+Treat a candidate as model + quantization + backend/parser + client + tools/context. First compare two clients using the same retained model and equivalent fresh tasks: keep Hermes as a reference and choose an editor-oriented client after admission. A different tool interface is a configuration comparison, not a weight-only improvement. Then compare models on the strongest admitted client. Introduce one intentional change at a time where feasible; preserve unavoidable differences and publisher settings.
+
+Use native checkout tools for code and tests; configured Gitea MCP handles forge actions. Prefer correct repository/account context, concise error feedback and appropriate tool discovery over asking the owner to restate routine facts. Compare a smaller relevant tool surface with the full surface only as a declared separate arm, never secretly simplify a scored run. No model needs Gitea facts baked into its weights to qualify.
+
+Long runs are welcome if they answer a defined question. Freeze task-appropriate time/turn/output limits, retain progress checkpoints, and report loading, agent work, independent grading, restoration and total elapsed time separately. Record actual context/cache, GPU placement/VRAM, host buffers/RAM and swap; preserve 100 GiB free per participating filesystem. Prefer mostly GPU-resident operation on the 16 GiB P100; quantify spillover explicitly. A model file under roughly 8 GB does not prove useful-context fit. Other PCs require separate qualification.
+
+Record unnecessary refusals on legitimate coding/admin tasks, error recovery, owner interventions, truthful completion and useful follow-up retention alongside correctness. Correct authored tests or a published PR alone do not pass a task. A harness/transport/storage interruption is not a completed quality failure; keep partial evidence and termination reason. Close benchmark issues after preserving outcomes and retain unmerged PR evidence rather than cluttering unrelated projects.
+
+## Next bounded part
+
+1. Audit retained GPT-OSS parsing and existing Qwen/Vibe/Fable controls; resolve compatibility without replaying scored tasks.
+2. Review SWE-Lego 8B as a new software-engineering fine-tune lead and OpenHands LM 7B as a lower-priority historical comparison. Pin artifact provenance, available GGUF/conversion route and license before acquisition; no fit claim from parameter count alone.
+3. Admit one alternate client: Continue first because its documented llama.cpp/MCP path offers an editor workflow and a different tool representation; Cline is another candidate. A model trained around OpenHands may warrant its matching harness rather than judging it only through Hermes.
+4. Register the first fresh M2 comparison once M1 passes. Use its outcome to decide the next acquisition or training step.
+
+This plan does not claim new model tests or authorize an automatic production switch. It replaces the old undecided goal wording with a concrete target and staged evaluation plan; it does not restart previous queues or require training before trying better inference/client configurations.

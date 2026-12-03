@@ -2,11 +2,11 @@
 
 ## Owner preferences and intended use
 
-Qwen, DeepSeek and gpt-oss are the owner's preferred model families, based on assistant/chat experience. This is a preference, not a claim that they have passed the coding evaluations. The owner prefers less restrictive responses: measure unnecessary refusals on legitimate programming and administration requests separately from coding correctness, tool reliability and truthful completion. An “uncensored” label alone is not a quality or trust rating.
+Qwen, DeepSeek and gpt-oss are the owner's preferred model families, based on assistant/chat experience. They do not restrict the search: investigate any family, community fine-tune or client that better serves the coding-agent target. This is a preference, not a claim that they have passed the coding evaluations. The owner prefers less restrictive responses: measure unnecessary refusals on legitimate programming and administration requests separately from coding correctness, tool reliability and truthful completion. An “uncensored” label alone is not a quality or trust rating.
 
 The intended application is practical programming in local checkouts with configured Gitea for upstream issues, personal forks, feature branches, commits and upstream pull requests. Infer the current repository and authenticated roles from available context rather than repeatedly asking the owner or defaulting to GitHub. Public documentation links use the GitHub mirrors; actual forge operations use configured Gitea. Hermes is the familiar evaluation client, not the only eventual client.
 
-## Candidate approach, not a finalized goal
+## Candidate approach
 
 Compare official developer instruction checkpoints with documented community fine-tunes of appealing families. Official Instruct is already instruction-trained and can be the starting point for our own adaptation; raw pretrained Base is a different training commitment. Quantization labels such as Q4/Q6 describe compression, not instruction training. Community quantization and additional community fine-tuning are distinct provenance steps.
 
@@ -30,6 +30,6 @@ Use fresh tasks and independently verify behavior, immutable original tests, mea
 
 ## Training and next decision
 
-Choose whether and what to adapt after comparing useful candidates. Reviewed successful workflow examples may become training candidates after provenance and exclusion review. Failed attempts remain diagnostic evidence, not positive targets; hidden reasoning stays excluded. Retrieve changing repository facts and bot-command documentation from current sources. Inference fit does not qualify training hardware. No new training, production switch, model deletion or experiment launch follows from this documentation update.
+Choose whether and what to adapt after comparing useful candidates. Reviewed successful workflow examples may become training candidates after provenance and exclusion review. Failed attempts remain diagnostic evidence, not positive targets; hidden reasoning stays excluded. Retrieve changing repository facts and bot-command documentation from current sources. Inference fit does not qualify training hardware. The [coding-agent milestones](coding-agent-milestones.md) define the next staged work; this documentation update itself launches no model runs or training.
 
-The next goal has not been agreed. The starting proposal is to identify exact candidates in the preferred families, resolve compatibility blockers, then compare real Gitea coding tasks before choosing further training. This supersedes wording that implied an official-only selection, Granite-first priority or universal five-minute coding limit. Historical reports and frozen protocols remain evidence for their original runs, not active queues.
+The main target is now explicit: a local coding agent usable through VS Code/code-server that completes programming tasks and configured Gitea contributions with little repeated instruction. The [milestone board](coding-agent-milestones.md) defines compatibility, contribution, repeatability, editor delivery and optional training gates. Exact model/client selection remains open. Historical reports and frozen protocols remain evidence for their original runs, not active queues.

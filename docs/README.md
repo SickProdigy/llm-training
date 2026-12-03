@@ -16,6 +16,9 @@ Start with [current status](current-status.md) or [getting started](getting-star
 
 ## Direction and research
 
+- [Coding-agent milestone board](coding-agent-milestones.md)
+- [Community models and agent-client research](https://github.com/SickProdigy/llama.cpp/blob/main/docs/coding-agent-research-20261203.md)
+
 - [Current owner preferences and model direction](model-direction.md)
 
 - [SickGaming assistant roadmap](sickgaming-assistant-roadmap.md)

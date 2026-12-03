@@ -1,3 +1,7 @@
+# Active coding-agent milestones — December 3, 2026
+
+The owner defined the main target as a local agent usable from VS Code/code-server for code, tests and configured Gitea contributions, with little repeated instruction. Read https://github.com/SickProdigy/llm-training/blob/main/docs/coding-agent-milestones.md and https://github.com/SickProdigy/llama.cpp/blob/main/docs/coding-agent-research-20261203.md before new planning. Model preferences are not restrictions; community fine-tunes, alternate clients and better context/tool integration are in scope. Training is optional. Exact model/client selection remains open; use fresh prospectively registered tasks and milestone gates, preserve completed evidence and never replay scored tasks. This documentation/research update launches no GPU runs or services.
+
 # Working on Hermes tool training
 
 Keep this project separate from the owner's production Hermes/llama.cpp and Hermes-Codex. Never start a training job on the production GPU alongside inference. Qualify the actual training PC before a real run. Preserve the owner's 100 GiB storage floor.

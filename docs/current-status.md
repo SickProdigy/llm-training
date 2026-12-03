@@ -21,7 +21,7 @@ Automatic repository context and a real compression/resume cycle were observed. 
 
 ## Current direction
 
-The owner prefers **Qwen, DeepSeek and gpt-oss**, less restrictive behavior on legitimate tasks, and practical programming/Gitea completion. Official instruction checkpoints and documented community fine-tunes are both candidates. The next goal is still being decided; see [model direction](model-direction.md) for preferences, candidate roles and evaluation principles.
+The owner prefers **Qwen, DeepSeek and gpt-oss**, less restrictive behavior on legitimate tasks, and practical programming/Gitea completion. Official instruction checkpoints and documented community fine-tunes are both candidates. The main target is a Codex-like local coding workflow through VS Code/code-server and configured Gitea, open to any model family or agent client. See the [milestone board](coding-agent-milestones.md) for the staged plan and [model direction](model-direction.md) for preferences; exact model/client choices remain open.
 
 Long coding evaluations are welcome when they produce useful results and reusable evidence; elapsed time is recorded alongside correctness. Short compatibility checks remain useful before expensive trials. Granite 4.2 8B Q6 has finished downloading from IBM with size and SHA256 verified, but is not GPU/agent-qualified or the chosen training base. No new training or production-model switch has started. The [serving evaluation guidance](https://github.com/SickProdigy/llama.cpp/blob/main/docs/official-publisher-screening-20261203.md) describes the proposed gates; historical plans do not automatically restart old trials.
 
